@@ -26,7 +26,7 @@ keywords:
   - benchmark
 identifiers:
   - type: doi
-    value: "ZENODO_DOI"
+    value: "10.5281/zenodo.25034761"
     description: "Per-message records (Zenodo)"
 preferred-citation:
   type: article

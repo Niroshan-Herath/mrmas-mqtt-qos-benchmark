@@ -1,7 +1,7 @@
 # Per-message records (Zenodo)
 
 The per-message records are too large for GitHub (about 0.9 GB) and are
-archived on Zenodo: **https://doi.org/ZENODO_DOI**
+archived on Zenodo: **https://doi.org/10.5281/zenodo.25034761**
 
 | Archive | Size | SHA-256 |
 |---|---|---|

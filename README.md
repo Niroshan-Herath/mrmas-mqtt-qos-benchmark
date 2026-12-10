@@ -39,7 +39,7 @@ here and the per-message records on Zenodo.
 
 The per-message records (`recv.csv.gz`, `pub.csv.gz`, and `decomp.csv.gz` for
 the decomposition runs), about 0.9 GB, are archived on Zenodo:
-**https://doi.org/ZENODO_DOI**. Unzip the archives in the repository root; they
+**https://doi.org/10.5281/zenodo.25034761**. Unzip the archives in the repository root; they
 fill `results/` with the same layout. See `data/README.md`.
 
 ## Reproducing the tables
