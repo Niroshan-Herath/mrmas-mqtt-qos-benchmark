@@ -1,0 +1,10 @@
+# per-message records live on Zenodo (see data/README.md)
+*.csv.gz
+*.zip
+# build outputs
+board-kit/bin/
+mqbench/mqbench
+wlanemu/wlanemu
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

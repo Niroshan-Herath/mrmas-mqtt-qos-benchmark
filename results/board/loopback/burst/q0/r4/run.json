@@ -1,0 +1,25 @@
+{
+ "broker": "172.17.0.2:1883",
+ "bind_ip": "",
+ "qos": 0,
+ "clean_session": true,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": false,
+ "workloads": [
+  {
+   "name": "burst",
+   "type": "burst",
+   "publishers": 1001,
+   "per_publisher": 10,
+   "interval_s": 0.1
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/home/orangepi/mqbench/lb/out",
+ "run_id": "loopbackburstq0r4c77ddd"
+}

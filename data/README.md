@@ -1,0 +1,41 @@
+# Per-message records (Zenodo)
+
+The per-message records are too large for GitHub (about 0.9 GB) and are
+archived on Zenodo: **https://doi.org/ZENODO_DOI**
+
+| Archive | Size | SHA-256 |
+|---|---|---|
+| `emulated-per-message.zip` | 373 MB | `4a701134d0292928a797c4545ffe9707d58838f20fed15cdb4813906864ce238` |
+| `board-main-per-message.zip` | 230 MB | `1134fc299c9de11988531501f61ba8ad577b71a61fd310792b4895e2e50d8f65` |
+| `board-extended-per-message.zip` | 255 MB | `28a8fff00db6a26e6fc36c84e7a92ced00e09759c48a4f7b68c7b9e27d351ecb` |
+| `board-failover-pilot.zip` | 20 MB | `afb9e8d8d48138de40a0365eb0b2ebb2b8edfe76f3571fb2fb1e1c424ec6dd4a` |
+
+* `emulated-per-message.zip`: `recv.csv.gz` and `pub.csv.gz` of every run on the
+  emulated node, and `decomp.csv.gz` of the decomposition runs
+  (`results/emulated/...`).
+* `board-main-per-message.zip`: the board campaign of 9 Dec 2026 (rate sweep,
+  burst cells, co-location, broker comparison, window test; `results/board/...`).
+* `board-extended-per-message.zip`: the 20-minute runs, the second-station runs,
+  the PeraSwarm co-location runs and the two-board failover
+  (`results/board/...`, `results/board-failover/...`).
+* `board-failover-pilot.zip`: the complete first two-board failover attempt,
+  not used in the paper (`results/board-failover-pilot/...`).
+
+Download the archives into the repository root and unzip them there; each
+file lands next to the `summary.json` of its run:
+
+```bash
+for f in emulated-per-message.zip board-main-per-message.zip board-extended-per-message.zip; do unzip -n "$f"; done
+```
+
+File formats (one row per message, nanosecond timestamps from one clock):
+
+* `pub.csv.gz`: `pub, seq, app_ns` (scheduled send time, also in the payload),
+  `call_ns` (publish call), `write_ns` (socket write), `ack_ns` (PUBACK/PUBCOMP,
+  QoS 1/2), `resent`.
+* `recv.csv.gz`: `sub, pub, seq, send_ns, recv_ns, qos, mqtt_dup`.
+* `decomp.csv.gz`: per message, `pub, seq, app_ns`, the capture times of the
+  PUBLISH leaving the client, reaching and leaving the broker and reaching the
+  subscriber's connection (`dep_client_ns, arr_broker_ns, dep_broker_ns,
+  arr_client_ns`), `recv_ns`, and the latency components `Q_ns, B_ns, N_ns, R_ns,
+  L_ns` (Section III-H of the paper).

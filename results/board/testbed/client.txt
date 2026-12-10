@@ -1,0 +1,195 @@
+===== uname: uname -a
+Linux orangepizero2w 6.1.31-sun50iw9 #1.0.4 SMP Wed Oct  9 13:39:53 CST 2024 aarch64 aarch64 aarch64 GNU/Linux
+
+===== os: cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+===== cpu: lscpu
+Architecture:                    aarch64
+CPU op-mode(s):                  32-bit, 64-bit
+Byte Order:                      Little Endian
+CPU(s):                          4
+On-line CPU(s) list:             0-3
+Vendor ID:                       ARM
+Model name:                      Cortex-A53
+Model:                           4
+Thread(s) per core:              1
+Core(s) per cluster:             4
+Socket(s):                       -
+Cluster(s):                      1
+Stepping:                        r0p4
+CPU(s) scaling MHz:              100%
+CPU max MHz:                     1512.0000
+CPU min MHz:                     480.0000
+BogoMIPS:                        48.00
+Flags:                           fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+NUMA node(s):                    1
+NUMA node0 CPU(s):               0-3
+Vulnerability Itlb multihit:     Not affected
+Vulnerability L1tf:              Not affected
+Vulnerability Mds:               Not affected
+Vulnerability Meltdown:          Not affected
+Vulnerability Mmio stale data:   Not affected
+Vulnerability Retbleed:          Not affected
+Vulnerability Spec store bypass: Not affected
+Vulnerability Spectre v1:        Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:        Not affected
+Vulnerability Srbds:             Not affected
+Vulnerability Tsx async abort:   Not affected
+
+===== mem: free -m
+               total        used        free      shared  buff/cache   available
+Mem:            3930         311        3375           5         382        3618
+Swap:           1965           0        1965
+
+===== docker: docker version --format '{.Server.Version}' 2>/dev/null
+{.Server.Version}
+
+===== ip: ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end0             DOWN           
+wlan0            UP             192.168.1.20/24 2402:d000:810c:78fd:fb64:b29:277:6a1a/64 2402:d000:810c:78fd:429b:cad8:fe19:2215/64 fe80::b5cf:adf4:e6f8:cdfb/64 
+
+===== iw_dev: iw dev
+phy#0
+	Unnamed/non-netdev interface
+		wdev 0x2
+		addr xx:xx:xx:xx:xx:xx
+		type P2P-device
+	Interface wlan0
+		ifindex 3
+		wdev 0x1
+		addr xx:xx:xx:xx:xx:xx
+		ssid SLT-FIBER
+		type managed
+
+===== iw_link: iw dev wlan0 link
+Connected to xx:xx:xx:xx:xx:xx (on wlan0)
+	SSID: <redacted>
+	freq: 2437.0
+	RX: 6682799 bytes (8920 packets)
+	TX: 787430 bytes (6879 packets)
+	signal: -42 dBm
+	tx bitrate: 65.0 MBit/s MCS 7
+
+===== iw_info: iw dev wlan0 info
+Interface wlan0
+	ifindex 3
+	wdev 0x1
+	addr xx:xx:xx:xx:xx:xx
+	ssid SLT-FIBER
+	type managed
+	wiphy 0
+
+===== scan: sudo -n iw dev wlan0 scan 2>/dev/null | grep -E '^BSS|freq:|signal:|SSID:<redacted>
+
+===== ethtool: sudo -n ethtool end0 2>/dev/null | grep -E 'Speed|Duplex|Link detected'
+
+===== chrony: chronyc tracking 2>/dev/null; chronyc sources 2>/dev/null
+Reference ID    : 84D4A5D0 (2402:1f00:8300:82c::123)
+Stratum         : 3
+Ref time (UTC)  : Wed Dec 09 08:07:55 2026
+System time     : 0.001443093 seconds fast of NTP time
+Last offset     : +0.001428229 seconds
+RMS offset      : 0.002463694 seconds
+Frequency       : 3.178 ppm fast
+Residual freq   : +0.415 ppm
+Skew            : 5.002 ppm
+Root delay      : 0.039387099 seconds
+Root dispersion : 0.008325556 seconds
+Update interval : 128.5 seconds
+Leap status     : Normal
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^- alphyn.canonical.com          2   7   377   244    +35ms[  +37ms] +/-  168ms
+^- prod-ntp-5.ntp4.ps5.cano>     2   8   377    51  -1921us[-1921us] +/-   81ms
+^- prod-ntp-4.ntp4.ps5.cano>     2   8   377   250  -7647us[-6228us] +/-   80ms
+^- prod-ntp-3.ntp4.ps5.cano>     2   8   377    54  -6561us[-6561us] +/-   82ms
+^- time.cloudflare.com           3   7   377    49    -14ms[  -14ms] +/-   64ms
+^+ ns5022859.ip-148-113-16.>     2   8   377   179  -3813us[-3813us] +/-   23ms
+^+ 2402:1f00:8300:821::123       2   7   377    45    -99us[  -99us] +/-   19ms
+^* 2402:1f00:8300:82c::123       2   8   177   244    +11ms[  +13ms] +/-   38ms
+
+===== services: systemctl list-units --type=service --state=running --no-pager --plain 2>/dev/null | head -80
+UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+bluetooth.service           loaded active running Bluetooth service
+chrony.service              loaded active running chrony, an NTP client/server
+containerd.service          loaded active running containerd container runtime
+cron.service                loaded active running Regular background program processing daemon
+dbus.service                loaded active running D-Bus System Message Bus
+getty@tty1.service          loaded active running Getty on tty1
+haveged.service             loaded active running Entropy Daemon based on the HAVEGE algorithm
+lircd.service               loaded active running Flexible IR remote input/output application support
+networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+NetworkManager.service      loaded active running Network Manager
+rpcbind.service             loaded active running RPC bind portmap service
+rsyslog.service             loaded active running System Logging Service
+serial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0
+ssh.service                 loaded active running OpenBSD Secure Shell server
+systemd-journald.service    loaded active running Journal Service
+systemd-logind.service      loaded active running User Login Management
+systemd-resolved.service    loaded active running Network Name Resolution
+systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+user@1000.service           loaded active running User Manager for UID 1000
+vnstat.service              loaded active running vnStat network traffic monitor
+wpa_supplicant.service      loaded active running WPA supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+22 loaded units listed.
+
+===== top: top -b -n 1 | head -25
+top - 08:11:59 up 34 min,  3 users,  load average: 1.15, 1.07, 0.98
+Tasks: 141 total,   1 running, 139 sleeping,   0 stopped,   1 zombie
+%Cpu(s):  3.6 us,  3.6 sy,  0.0 ni, 92.9 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   3930.5 total,   3376.8 free,    311.0 used,    382.3 buff/cache     
+MiB Swap:   1965.3 total,   1965.3 free,      0.0 used.   3619.5 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   4033 orangepi  20   0   11616   4748   2868 R   7.1   0.1   0:00.05 top
+      1 root      20   0   22076  12360   8680 S   0.0   0.3   0:03.97 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 kthreadd
+      3 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rcu_gp
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 rcu_par+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 slub_fl+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 netns
+      7 root      20   0       0      0      0 I   0.0   0.0   0:00.23 kworker+
+     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 mm_perc+
+     11 root      20   0       0      0      0 I   0.0   0.0   0:00.00 rcu_tas+
+     12 root      20   0       0      0      0 S   0.0   0.0   0:00.04 ksoftir+
+     13 root      20   0       0      0      0 I   0.0   0.0   0:00.21 rcu_sch+
+     14 root      rt   0       0      0      0 S   0.0   0.0   0:00.00 migrati+
+     15 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0
+     16 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1
+     17 root      rt   0       0      0      0 S   0.0   0.0   0:00.00 migrati+
+     18 root      20   0       0      0      0 S   0.0   0.0   0:00.04 ksoftir+
+     21 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/2
+
+===== kernel_net: sysctl net.core.rmem_max net.core.wmem_max net.ipv4.tcp_congestion_control 2>/dev/null
+net.core.rmem_max = 212992
+net.core.wmem_max = 212992
+net.ipv4.tcp_congestion_control = cubic
+
+===== tcpdump: tcpdump --version 2>&1 | head -2
+/bin/sh: 1: tcpdump: not found
+
+===== python: python3 --version
+Python 3.12.3
+
+===== containers: docker ps -a 2>/dev/null
+

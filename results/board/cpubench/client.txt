@@ -1,0 +1,11 @@
+host orangepizero2w model OrangePi Zero2 W cores 4
+Model name:                      Cortex-A53
+CPU max MHz:                     1512.0000
+temp_before_mC 48662
+== openssl sha256, 1 process
+sha256           11771.23k    45452.99k   150979.99k   359319.14k   605446.14k   634667.01k
+== openssl sha256, 4 processes
+sha256           47647.16k   181985.29k   605153.02k  1437247.28k  2422007.40k  2539900.11k
+== python loop (1 process, 2e7 additions)
+pyloop_s 18.154
+temp_after_mC 54980

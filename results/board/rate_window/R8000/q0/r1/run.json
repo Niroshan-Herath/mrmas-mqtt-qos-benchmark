@@ -1,0 +1,27 @@
+{
+ "broker": "192.168.1.14:1883",
+ "bind_ip": "192.168.1.20",
+ "qos": 0,
+ "clean_session": true,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 100,
+   "rate": 8000,
+   "warmup_s": 5,
+   "duration_s": 20,
+   "start_s": 0.0
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/home/orangepi/mqbench-results/rate_window/R8000/q0/r1",
+ "run_id": "ratewindowR8000q0r118c1d9"
+}

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper and the dataset."
+title: "MQTT QoS benchmark for Mixed-Reality Multi-Agent Systems (code and data)"
+type: software
+authors:
+  - family-names: Herath
+    given-names: Niroshan
+    orcid: "https://orcid.org/0009-0003-5363-6096"
+    affiliation: "Department of Computer Engineering, University of Peradeniya"
+  - family-names: Nawinne
+    given-names: Isuru
+    orcid: "https://orcid.org/0009-0001-4760-3533"
+    affiliation: "Department of Computer Engineering, University of Peradeniya"
+  - family-names: Ragel
+    given-names: Roshan G.
+    orcid: "https://orcid.org/0000-0002-4511-2335"
+    affiliation: "Department of Computer Engineering, University of Peradeniya"
+repository-code: "https://github.com/Niroshan-Herath/mrmas-mqtt-qos-benchmark"
+license: MIT
+keywords:
+  - MQTT
+  - EMQX
+  - quality of service
+  - edge computing
+  - multi-agent systems
+  - benchmark
+identifiers:
+  - type: doi
+    value: "ZENODO_DOI"
+    description: "Per-message records (Zenodo)"
+preferred-citation:
+  type: article
+  title: "Empirical Evaluation of EMQX MQTT QoS Performance Under Mixed-Reality Multi-Agent Burst Loads on a Resource-Constrained Edge Node"
+  authors:
+    - family-names: Herath
+      given-names: Niroshan
+    - family-names: Nawinne
+      given-names: Isuru
+    - family-names: Ragel
+      given-names: Roshan G.
+  journal: "IEEE Access"
+  year: 2026
+  notes: "Under review."

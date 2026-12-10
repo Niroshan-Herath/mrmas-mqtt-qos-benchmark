@@ -1,0 +1,27 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 0,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 1001,
+   "rate": 1001,
+   "warmup_s": 0,
+   "duration_s": 10,
+   "start_s": 0.0,
+   "total": 10010
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "clean_session": true,
+ "out_dir": "labresults/paced_burst/spread10s/q0/r1",
+ "run_id": "paced_burstspread10sq0r10d9b2"
+}

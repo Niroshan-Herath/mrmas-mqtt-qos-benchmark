@@ -1,0 +1,237 @@
+mqbench 1.0.0
+{
+ "BROKER_SSH": "orangepi@192.168.1.14",
+ "CLIENT_WIFI_IFACE": "wlan0",
+ "BROKER_WIFI_IFACE": "wlan0",
+ "BG_SSH": "",
+ "NODE2_SSH": "",
+ "CLIENT_ETH_IFACE": "end0",
+ "BROKER_ETH_IFACE": "eth0",
+ "PERASWARM_UP_OFFHOST": "",
+ "PERASWARM_DOWN_OFFHOST": "",
+ "PERASWARM_UP_BROKERHOST": "",
+ "PERASWARM_DOWN_BROKERHOST": "",
+ "EMQX_IMAGE": "emqx/emqx:5.8.0",
+ "MOSQUITTO_IMAGE": "eclipse-mosquitto:2.0.22",
+ "NANOMQ_IMAGE": "emqx/nanomq:0.24.11",
+ "EMQX_DASHBOARD_USER": "admin",
+ "RESULTS_DIR": "~/mqbench-results",
+ "REPS_SCALE": "1",
+ "KEEP_PCAP": "0"
+}
+PLAN={
+ "client_inflight": 20,
+ "payload": 19,
+ "drain_s": 15,
+ "late_s": 5,
+ "default_limits": {
+  "max_inflight": 32,
+  "max_mqueue_len": 1000
+ },
+ "raised_limits": {
+  "max_inflight": 128,
+  "max_mqueue_len": 200000
+ },
+ "baseline": {
+  "reps": 10,
+  "rate": 100,
+  "total": 100
+ },
+ "burst": {
+  "reps": 20,
+  "publishers": 1001,
+  "per_publisher": 10,
+  "interval_s": 0.1
+ },
+ "paced_burst": {
+  "reps": 10,
+  "publishers": 1001,
+  "spread_s": 10
+ },
+ "burst_raised": {
+  "reps": 20
+ },
+ "rate": {
+  "reps": 3,
+  "publishers": 100,
+  "rates": [
+   500,
+   1000,
+   2000,
+   4000,
+   8000,
+   16000
+  ],
+  "warmup_s": 5,
+  "duration_s": 20
+ },
+ "pubs": {
+  "reps": 3,
+  "counts": [
+   10,
+   100,
+   250,
+   500,
+   1001
+  ],
+  "rate": 2000,
+  "warmup_s": 5,
+  "duration_s": 20
+ },
+ "payload_sweep": {
+  "reps": 3,
+  "sizes": [
+   19,
+   256,
+   1024,
+   4096
+  ],
+  "rate": 2000,
+  "publishers": 100,
+  "warmup_s": 5,
+  "duration_s": 20
+ },
+ "fanout": {
+  "reps": 3,
+  "variants": [
+   [
+    "sub1",
+    1,
+    ""
+   ],
+   [
+    "sub2",
+    2,
+    ""
+   ],
+   [
+    "sub4",
+    4,
+    ""
+   ],
+   [
+    "shared4",
+    4,
+    "g"
+   ]
+  ],
+  "rate": 1000,
+  "publishers": 100,
+  "warmup_s": 5,
+  "duration_s": 20
+ },
+ "decomp": {
+  "reps": 3,
+  "rates": [
+   500,
+   2000,
+   8000
+  ],
+  "publishers": 100,
+  "warmup_s": 5,
+  "duration_s": 15
+ },
+ "network": {
+  "reps": 3,
+  "conditions": [
+   "wired",
+   "wifi",
+   "wifi_bg",
+   "wifi_netem"
+  ],
+  "rate": 1000,
+  "publishers": 100,
+  "warmup_s": 5,
+  "duration_s": 20,
+  "bg_mbps": 25,
+  "netem": "delay 5ms 1ms distribution normal loss 0.5%"
+ },
+ "brokers": {
+  "reps": 3,
+  "brokers": [
+   "emqx",
+   "mosquitto",
+   "nanomq"
+  ],
+  "rates": [
+   1000,
+   4000,
+   16000
+  ],
+  "publishers": 100,
+  "warmup_s": 5,
+  "duration_s": 20
+ },
+ "coloc": {
+  "reps": 5,
+  "record_s": 600,
+  "run_s": 600,
+  "burst_at_s": 300,
+  "burst_qos": 1,
+  "warm_s": 60
+ },
+ "failover": {
+  "trials": 6,
+  "publishers": 1001,
+  "duration_s": 30,
+  "stop_at_s": 10,
+  "modes": [
+   "paced",
+   "paced_sub",
+   "between",
+   "mid"
+  ],
+  "burst_trials": 5,
+  "bursts": 3,
+  "gap_s": 10,
+  "per_publisher": 10,
+  "interval_s": 0.1,
+  "mid_offset_s": 0.5
+ },
+ "coloc_synth": {
+  "reps": 3,
+  "paced_rate": 1000,
+  "publishers": 100,
+  "warmup_s": 5,
+  "duration_s": 20
+ },
+ "cpubench": {
+  "seconds": 5
+ },
+ "etsi_load": {
+  "reps": 10,
+  "rate": 2000,
+  "publishers": 100,
+  "warmup_s": 10,
+  "duration_s": 600
+ },
+ "overhead": {
+  "seconds": 120
+ }
+}
+ping:
+PING 192.168.1.14 (192.168.1.14) 56(84) bytes of data.
+64 bytes from 192.168.1.14: icmp_seq=1 ttl=64 time=6.48 ms
+64 bytes from 192.168.1.14: icmp_seq=2 ttl=64 time=2.64 ms
+64 bytes from 192.168.1.14: icmp_seq=3 ttl=64 time=2.48 ms
+64 bytes from 192.168.1.14: icmp_seq=4 ttl=64 time=2.49 ms
+64 bytes from 192.168.1.14: icmp_seq=5 ttl=64 time=2.97 ms
+64 bytes from 192.168.1.14: icmp_seq=6 ttl=64 time=2.82 ms
+64 bytes from 192.168.1.14: icmp_seq=7 ttl=64 time=2.89 ms
+64 bytes from 192.168.1.14: icmp_seq=8 ttl=64 time=2.86 ms
+64 bytes from 192.168.1.14: icmp_seq=9 ttl=64 time=2.86 ms
+64 bytes from 192.168.1.14: icmp_seq=10 ttl=64 time=3.00 ms
+64 bytes from 192.168.1.14: icmp_seq=11 ttl=64 time=3.01 ms
+64 bytes from 192.168.1.14: icmp_seq=12 ttl=64 time=2.93 ms
+64 bytes from 192.168.1.14: icmp_seq=13 ttl=64 time=2.77 ms
+64 bytes from 192.168.1.14: icmp_seq=14 ttl=64 time=2.85 ms
+64 bytes from 192.168.1.14: icmp_seq=15 ttl=64 time=3.02 ms
+64 bytes from 192.168.1.14: icmp_seq=16 ttl=64 time=2.76 ms
+64 bytes from 192.168.1.14: icmp_seq=17 ttl=64 time=3.09 ms
+64 bytes from 192.168.1.14: icmp_seq=18 ttl=64 time=3.22 ms
+64 bytes from 192.168.1.14: icmp_seq=19 ttl=64 time=2.82 ms
+64 bytes from 192.168.1.14: icmp_seq=20 ttl=64 time=3.06 ms
+
+--- 192.168.1.14 ping statistics ---
+20 packets transmitted, 20 received, 0% packet loss, time 3816ms
+rtt min/avg/max/mdev = 2.483/3.051/6.482/0.807 ms

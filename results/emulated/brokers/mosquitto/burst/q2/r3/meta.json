@@ -1,0 +1,53 @@
+{
+ "key": "brokers/mosquitto/burst/q2/r3",
+ "started": 1796650840.0477538,
+ "clock": {
+  "offset_ms": 0.0,
+  "bound_ms": 0.0
+ },
+ "broker_kind": "mosquitto",
+ "broker_limits": "default",
+ "metrics_before": {},
+ "cg_before": {
+  "cpu_edge": 1443891344005,
+  "cpu_clients": 2874163003658,
+  "mem": 4677632
+ },
+ "events": [
+  [
+   "release",
+   "1796650847489959548"
+  ],
+  [
+   "burst",
+   "0",
+   "0",
+   "1796650847489959548"
+  ],
+  [
+   "publish_end",
+   "1796650848405188664"
+  ],
+  [
+   "done",
+   "1796650863433951816"
+  ]
+ ],
+ "metrics_after": {},
+ "finished": 1796650863.5672076,
+ "returncode": 0,
+ "stderr": "",
+ "cg_after": {
+  "cpu_edge": 1444101092717,
+  "cpu_clients": 2875514687605,
+  "mem": 4915200
+ },
+ "channel": {
+  "elapsed_s": 370.1,
+  "airtime_frac": 0.2535,
+  "txops": 911569,
+  "retries": 0,
+  "frames": 7794678,
+  "mean_txop_bytes": 373
+ }
+}

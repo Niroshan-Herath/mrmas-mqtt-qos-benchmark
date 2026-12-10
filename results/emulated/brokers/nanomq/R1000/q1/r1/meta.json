@@ -1,0 +1,47 @@
+{
+ "key": "brokers/nanomq/R1000/q1/r1",
+ "started": 1796650872.1210692,
+ "clock": {
+  "offset_ms": 0.0,
+  "bound_ms": 0.0
+ },
+ "broker_kind": "nanomq",
+ "broker_limits": "default",
+ "metrics_before": {},
+ "cg_before": {
+  "cpu_edge": 1444109633557,
+  "cpu_clients": 2875542468425,
+  "mem": 3280896
+ },
+ "events": [
+  [
+   "release",
+   "1796650873595494882"
+  ],
+  [
+   "publish_end",
+   "1796650898594635373"
+  ],
+  [
+   "done",
+   "1796650899845279927"
+  ]
+ ],
+ "metrics_after": {},
+ "finished": 1796650899.9654534,
+ "returncode": 0,
+ "stderr": "",
+ "cg_after": {
+  "cpu_edge": 1445789819552,
+  "cpu_clients": 2884018083822,
+  "mem": 4591616
+ },
+ "channel": {
+  "elapsed_s": 25.0,
+  "airtime_frac": 0.3492,
+  "txops": 96432,
+  "retries": 0,
+  "frames": 173889,
+  "mean_txop_bytes": 63
+ }
+}

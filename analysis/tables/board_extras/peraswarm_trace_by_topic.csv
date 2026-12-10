@@ -1,0 +1,6 @@
+kind,messages,payload_mean_B,payload_max_B,qos,msg_per_s,share_pct
+localization/update,6665,75.66,89,0,22.21,59.17
+sensor/distance/{id},2245,2.92,3,2,7.48,19.93
+sensor/distance,2245,22.0,22,0,7.48,19.93
+robot/live,100,22.0,22,0,0.33,0.89
+robot/msg/broadcast,10,6.0,6,1,0.03,0.09

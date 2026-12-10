@@ -1,0 +1,27 @@
+{
+ "broker": "192.168.1.14:1883",
+ "bind_ip": "192.168.1.20",
+ "qos": 2,
+ "clean_session": true,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": false,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 100,
+   "rate": 16000,
+   "warmup_s": 5,
+   "duration_s": 20,
+   "start_s": 0.0
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/home/orangepi/mqbench-results/rate/R16000/q2/r3",
+ "run_id": "rateR16000q2r3bec56e"
+}

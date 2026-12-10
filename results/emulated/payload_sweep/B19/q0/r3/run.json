@@ -1,0 +1,27 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 0,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": false,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 100,
+   "rate": 2000,
+   "warmup_s": 5,
+   "duration_s": 20,
+   "start_s": 0.0,
+   "payload": 19
+  }
+ ],
+ "payload": 19,
+ "client_inflight": 20,
+ "late_s": 5,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "clean_session": true,
+ "out_dir": "labresults/payload_sweep/B19/q0/r3",
+ "run_id": "payload_sweepB19q0r334e22"
+}

@@ -1,0 +1,809 @@
+[08:11:56]   check/smoke: sent 600 recv [600] lost [0] p50 3.74 p99 62.26 ms gen-host CPU 5%
+[08:12:23] testbed description written to /home/orangepi/mqbench-results/testbed
+[08:12:24] starting phases: cpubench burst rate coloc_synth burst_raised baseline paced_burst
+[08:12:24] === phase cpubench
+[08:15:44] cpubench: done
+[08:15:44] === phase burst
+[08:15:44] burst: rep 1/20 (restarting emqx)
+[08:16:51]   burst/default/q1/r1: sent 10010 recv [1199] lost [8811] p50 2141.00 p99 2417.16 ms gen-host CPU 3%
+[08:17:29]   burst/default/q2/r1: sent 10010 recv [2107] lost [7903] p50 3112.52 p99 4549.42 ms gen-host CPU 5%
+[08:18:07]   burst/default/q0/r1: sent 10010 recv [4218] lost [5792] p50 543.87 p99 1262.06 ms gen-host CPU 2%
+[08:18:16] burst: rep 2/20 (restarting emqx)
+[08:19:24]   burst/default/q0/r2: sent 10010 recv [6023] lost [3987] p50 622.55 p99 1252.10 ms gen-host CPU 2%
+[08:20:02]   burst/default/q1/r2: sent 10010 recv [1291] lost [8719] p50 2095.22 p99 2240.12 ms gen-host CPU 3%
+[08:20:40]   burst/default/q2/r2: sent 10010 recv [1438] lost [8572] p50 3289.89 p99 3718.82 ms gen-host CPU 5%
+[08:20:48] burst: rep 3/20 (restarting emqx)
+[08:21:56]   burst/default/q2/r3: sent 10010 recv [1533] lost [8477] p50 3397.57 p99 3951.44 ms gen-host CPU 5%
+[08:22:34]   burst/default/q0/r3: sent 10010 recv [10010] lost [0] p50 783.14 p99 1504.72 ms gen-host CPU 2%
+[08:23:12]   burst/default/q1/r3: sent 10010 recv [1279] lost [8731] p50 2368.71 p99 3291.56 ms gen-host CPU 4%
+[08:23:20] burst: rep 4/20 (restarting emqx)
+[08:24:28]   burst/default/q0/r4: sent 10010 recv [4736] lost [5274] p50 1003.25 p99 1204.75 ms gen-host CPU 3%
+[08:25:06]   burst/default/q2/r4: sent 10010 recv [1348] lost [8662] p50 3578.54 p99 4062.96 ms gen-host CPU 5%
+[08:25:44]   burst/default/q1/r4: sent 10010 recv [498] lost [9512] p50 1631.85 p99 2119.27 ms gen-host CPU 3%
+[08:25:53] burst: rep 5/20 (restarting emqx)
+[08:27:00]   burst/default/q2/r5: sent 10010 recv [1589] lost [8421] p50 3914.52 p99 6310.88 ms gen-host CPU 5%
+[08:27:38]   burst/default/q0/r5: sent 10010 recv [7010] lost [3000] p50 785.90 p99 1231.21 ms gen-host CPU 2%
+[08:28:16]   burst/default/q1/r5: sent 10010 recv [1171] lost [8839] p50 2202.87 p99 2512.18 ms gen-host CPU 3%
+[08:28:24] burst: rep 6/20 (restarting emqx)
+[08:29:32]   burst/default/q1/r6: sent 10010 recv [1407] lost [8603] p50 2115.73 p99 2574.91 ms gen-host CPU 3%
+[08:30:10]   burst/default/q0/r6: sent 10010 recv [2536] lost [7474] p50 706.28 p99 1104.69 ms gen-host CPU 2%
+[08:30:48]   burst/default/q2/r6: sent 10010 recv [1890] lost [8120] p50 3917.74 p99 6759.89 ms gen-host CPU 5%
+[08:30:57] burst: rep 7/20 (restarting emqx)
+[08:32:05]   burst/default/q0/r7: sent 10010 recv [10010] lost [0] p50 699.40 p99 1522.02 ms gen-host CPU 2%
+[08:32:43]   burst/default/q1/r7: sent 10010 recv [1082] lost [8928] p50 2260.22 p99 2425.44 ms gen-host CPU 3%
+[08:33:22]   burst/default/q2/r7: sent 10010 recv [1832] lost [8178] p50 3484.04 p99 4429.17 ms gen-host CPU 5%
+[08:33:30] burst: rep 8/20 (restarting emqx)
+[08:34:37]   burst/default/q2/r8: sent 10010 recv [1994] lost [8016] p50 3401.55 p99 4571.93 ms gen-host CPU 5%
+[08:35:16]   burst/default/q1/r8: sent 10010 recv [1275] lost [8735] p50 2264.40 p99 2589.31 ms gen-host CPU 3%
+[08:35:54]   burst/default/q0/r8: sent 10010 recv [6933] lost [3077] p50 870.47 p99 1204.83 ms gen-host CPU 2%
+[08:36:02] burst: rep 9/20 (restarting emqx)
+[08:37:10]   burst/default/q1/r9: sent 10010 recv [1291] lost [8719] p50 2120.17 p99 2325.94 ms gen-host CPU 5%
+[08:37:48]   burst/default/q0/r9: sent 10010 recv [5958] lost [4052] p50 721.90 p99 1249.21 ms gen-host CPU 2%
+[08:38:27]   burst/default/q2/r9: sent 10010 recv [1872] lost [8138] p50 3470.88 p99 4199.15 ms gen-host CPU 5%
+[08:38:35] burst: rep 10/20 (restarting emqx)
+[08:39:44]   burst/default/q1/r10: sent 10010 recv [1117] lost [8893] p50 2531.92 p99 2864.20 ms gen-host CPU 3%
+[08:40:22]   burst/default/q2/r10: sent 10010 recv [1215] lost [8795] p50 3302.95 p99 3848.55 ms gen-host CPU 4%
+[08:41:01]   burst/default/q0/r10: sent 10010 recv [3768] lost [6242] p50 793.20 p99 1194.65 ms gen-host CPU 2%
+[08:41:10] burst: rep 11/20 (restarting emqx)
+[08:42:19]   burst/default/q0/r11: sent 10010 recv [2731] lost [7279] p50 426.90 p99 1185.58 ms gen-host CPU 2%
+[08:42:57]   burst/default/q1/r11: sent 10010 recv [1314] lost [8696] p50 2222.76 p99 2777.92 ms gen-host CPU 3%
+[08:43:36]   burst/default/q2/r11: sent 10010 recv [1700] lost [8310] p50 4008.55 p99 4631.56 ms gen-host CPU 5%
+[08:43:44] burst: rep 12/20 (restarting emqx)
+[08:44:53]   burst/default/q0/r12: sent 10010 recv [5501] lost [4509] p50 855.41 p99 1318.90 ms gen-host CPU 2%
+[08:45:32]   burst/default/q1/r12: sent 10010 recv [1222] lost [8788] p50 2239.63 p99 2406.21 ms gen-host CPU 5%
+[08:46:11]   burst/default/q2/r12: sent 10010 recv [1444] lost [8566] p50 3970.53 p99 4368.71 ms gen-host CPU 5%
+[08:46:19] burst: rep 13/20 (restarting emqx)
+[08:47:27]   burst/default/q1/r13: sent 10010 recv [1474] lost [8536] p50 2128.22 p99 3233.27 ms gen-host CPU 4%
+[08:48:05]   burst/default/q2/r13: sent 10010 recv [1191] lost [8819] p50 3815.87 p99 4274.78 ms gen-host CPU 4%
+[08:48:45]   burst/default/q0/r13: sent 10010 recv [5872] lost [4138] p50 636.22 p99 1187.09 ms gen-host CPU 2%
+[08:48:53] burst: rep 14/20 (restarting emqx)
+[08:50:01]   burst/default/q2/r14: sent 10010 recv [1401] lost [8609] p50 4074.98 p99 4608.24 ms gen-host CPU 5%
+[08:50:40]   burst/default/q0/r14: sent 10010 recv [6182] lost [3828] p50 935.48 p99 1389.54 ms gen-host CPU 3%
+[08:51:18]   burst/default/q1/r14: sent 10010 recv [1249] lost [8761] p50 2386.27 p99 2816.61 ms gen-host CPU 3%
+[08:51:26] burst: rep 15/20 (restarting emqx)
+[08:52:34]   burst/default/q1/r15: sent 10010 recv [1226] lost [8784] p50 2424.35 p99 2954.23 ms gen-host CPU 3%
+[08:53:12]   burst/default/q0/r15: sent 10010 recv [6023] lost [3987] p50 874.74 p99 1335.26 ms gen-host CPU 2%
+[08:53:51]   burst/default/q2/r15: sent 10010 recv [1872] lost [8138] p50 3874.93 p99 4786.92 ms gen-host CPU 5%
+[08:53:59] burst: rep 16/20 (restarting emqx)
+[08:55:07]   burst/default/q0/r16: sent 10010 recv [5519] lost [4491] p50 902.19 p99 1296.73 ms gen-host CPU 2%
+[08:55:46]   burst/default/q2/r16: sent 10010 recv [1255] lost [8755] p50 4207.20 p99 6914.24 ms gen-host CPU 5%
+[08:56:25]   burst/default/q1/r16: sent 10010 recv [2042] lost [7968] p50 2037.36 p99 3408.20 ms gen-host CPU 3%
+[08:56:33] burst: rep 17/20 (restarting emqx)
+[08:57:42]   burst/default/q0/r17: sent 10010 recv [5435] lost [4575] p50 789.72 p99 1279.37 ms gen-host CPU 2%
+[08:58:21]   burst/default/q1/r17: sent 10010 recv [1601] lost [8409] p50 2390.61 p99 3465.22 ms gen-host CPU 4%
+[08:59:00]   burst/default/q2/r17: sent 10010 recv [2090] lost [7920] p50 3029.63 p99 4562.60 ms gen-host CPU 5%
+[08:59:08] burst: rep 18/20 (restarting emqx)
+[09:00:16]   burst/default/q1/r18: sent 10010 recv [1183] lost [8827] p50 2376.68 p99 2736.05 ms gen-host CPU 3%
+[09:00:55]   burst/default/q0/r18: sent 10010 recv [989] lost [9021] p50 460.92 p99 1027.79 ms gen-host CPU 1%
+[09:01:34]   burst/default/q2/r18: sent 10010 recv [1159] lost [8851] p50 3468.90 p99 4103.61 ms gen-host CPU 4%
+[09:01:42] burst: rep 19/20 (restarting emqx)
+[09:02:50]   burst/default/q0/r19: sent 10010 recv [2525] lost [7485] p50 584.78 p99 1085.82 ms gen-host CPU 2%
+[09:03:28]   burst/default/q2/r19: sent 10010 recv [1133] lost [8877] p50 4134.83 p99 4558.49 ms gen-host CPU 5%
+[09:04:07]   burst/default/q1/r19: sent 10010 recv [1552] lost [8458] p50 1905.94 p99 2391.01 ms gen-host CPU 4%
+[09:04:15] burst: rep 20/20 (restarting emqx)
+[09:05:24]   burst/default/q0/r20: sent 10010 recv [1809] lost [8201] p50 336.91 p99 1039.48 ms gen-host CPU 2%
+[09:06:02]   burst/default/q1/r20: sent 10010 recv [1305] lost [8705] p50 1749.81 p99 2278.27 ms gen-host CPU 3%
+[09:06:41]   burst/default/q2/r20: sent 10010 recv [1352] lost [8658] p50 4065.22 p99 4715.63 ms gen-host CPU 5%
+[09:06:51] === phase rate
+[09:06:51] rate: rep 1/3 (restarting emqx)
+[09:07:57]   rate/R500/q0/r1: sent 12500 recv [12500] lost [0] p50 5.84 p99 12.74 ms gen-host CPU 10%
+[09:08:35]   rate/R500/q2/r1: sent 12501 recv [12501] lost [0] p50 7.49 p99 13.67 ms gen-host CPU 9%
+[09:09:12]   rate/R500/q1/r1: sent 12500 recv [12500] lost [0] p50 6.54 p99 12.28 ms gen-host CPU 12%
+[09:09:50]   rate/R1000/q1/r1: sent 25001 recv [25001] lost [0] p50 8.00 p99 15.51 ms gen-host CPU 11%
+[09:10:27]   rate/R1000/q0/r1: sent 25001 recv [25001] lost [0] p50 7.39 p99 14.44 ms gen-host CPU 11%
+[09:11:05]   rate/R1000/q2/r1: sent 25001 recv [25001] lost [0] p50 155.17 p99 222.76 ms gen-host CPU 15%
+[09:11:43]   rate/R2000/q0/r1: sent 50000 recv [50000] lost [0] p50 9.17 p99 17.28 ms gen-host CPU 15%
+[09:12:22]   rate/R2000/q1/r1: sent 50001 recv [50001] lost [0] p50 11.73 p99 42.63 ms gen-host CPU 16%
+[09:13:14]   rate/R2000/q2/r1: sent 50000 recv [7672] lost [42328] p50 3386.90 p99 4049.68 ms gen-host CPU 11%
+[09:13:54]   rate/R4000/q0/r1: sent 100000 recv [100000] lost [0] p50 16.34 p99 48.88 ms gen-host CPU 17%
+[09:14:48]   rate/R4000/q2/r1: sent 100000 recv [2718] lost [97282] p50 17519.94 p99 25428.22 ms gen-host CPU 15%
+[09:15:42]   rate/R4000/q1/r1: sent 100001 recv [18438] lost [81563] p50 1377.84 p99 1801.25 ms gen-host CPU 14%
+[09:16:41] phase rate aborted: JSONDecodeError('Expecting value: line 1 column 1 (char 0)') (continuing with the next phase)
+[09:16:41] === phase coloc_synth
+[09:16:44] coloc_synth/none: rep 1/3 (restarting emqx)
+[09:17:20] coloc_synth/none: 0 hog process(es) on 4 cores
+[09:17:54]   coloc_synth/none/paced/q2/r1: sent 25000 recv [25000] lost [0] p50 316.48 p99 363.45 ms gen-host CPU 15%
+[09:18:32]   coloc_synth/none/paced/q1/r1: sent 25000 recv [25000] lost [0] p50 7.78 p99 13.91 ms gen-host CPU 11%
+[09:19:09]   coloc_synth/none/paced/q0/r1: sent 25001 recv [25001] lost [0] p50 7.18 p99 13.33 ms gen-host CPU 11%
+[09:19:48]   coloc_synth/none/burst/q2/r1: sent 10010 recv [1942] lost [8068] p50 4060.98 p99 4977.93 ms gen-host CPU 5%
+[09:20:26]   coloc_synth/none/burst/q1/r1: sent 10010 recv [1297] lost [8713] p50 1946.88 p99 2450.80 ms gen-host CPU 3%
+[09:21:04]   coloc_synth/none/burst/q0/r1: sent 10010 recv [10010] lost [0] p50 871.36 p99 1596.99 ms gen-host CPU 2%
+[09:21:13] coloc_synth/none: rep 2/3 (restarting emqx)
+[09:21:47] coloc_synth/none: 0 hog process(es) on 4 cores
+[09:22:21]   coloc_synth/none/paced/q2/r2: sent 25000 recv [25000] lost [0] p50 11.11 p99 44.29 ms gen-host CPU 16%
+[09:22:58]   coloc_synth/none/paced/q1/r2: sent 25000 recv [25000] lost [0] p50 7.45 p99 12.73 ms gen-host CPU 16%
+[09:23:36]   coloc_synth/none/paced/q0/r2: sent 25001 recv [25001] lost [0] p50 6.98 p99 12.21 ms gen-host CPU 9%
+[09:24:15]   coloc_synth/none/burst/q0/r2: sent 10010 recv [5844] lost [4166] p50 537.91 p99 1237.34 ms gen-host CPU 2%
+[09:24:53]   coloc_synth/none/burst/q1/r2: sent 10010 recv [1517] lost [8493] p50 2413.79 p99 3240.94 ms gen-host CPU 3%
+[09:25:31]   coloc_synth/none/burst/q2/r2: sent 10010 recv [1278] lost [8732] p50 3835.76 p99 4121.49 ms gen-host CPU 5%
+[09:25:40] coloc_synth/none: rep 3/3 (restarting emqx)
+[09:26:14] coloc_synth/none: 0 hog process(es) on 4 cores
+[09:26:48]   coloc_synth/none/paced/q2/r3: sent 25000 recv [25000] lost [0] p50 10.64 p99 20.06 ms gen-host CPU 15%
+[09:27:25]   coloc_synth/none/paced/q0/r3: sent 25001 recv [25001] lost [0] p50 6.90 p99 13.00 ms gen-host CPU 9%
+[09:28:03]   coloc_synth/none/paced/q1/r3: sent 25000 recv [25000] lost [0] p50 7.33 p99 13.62 ms gen-host CPU 11%
+[09:28:42]   coloc_synth/none/burst/q0/r3: sent 10010 recv [6470] lost [3540] p50 821.52 p99 1338.14 ms gen-host CPU 2%
+[09:29:21]   coloc_synth/none/burst/q1/r3: sent 10010 recv [1316] lost [8694] p50 2356.34 p99 2961.61 ms gen-host CPU 3%
+[09:29:59]   coloc_synth/none/burst/q2/r3: sent 10010 recv [1096] lost [8914] p50 3951.44 p99 4204.93 ms gen-host CPU 4%
+[09:30:12] coloc_synth/half: rep 1/3 (restarting emqx)
+[09:30:48] coloc_synth/half: 4 hog process(es) on 4 cores
+[09:31:22]   coloc_synth/half/paced/q0/r1: sent 25001 recv [25001] lost [0] p50 7.94 p99 15.68 ms gen-host CPU 11%
+[09:32:14]   coloc_synth/half/paced/q2/r1: sent 25001 recv [24980] lost [21] p50 673.15 p99 1018.91 ms gen-host CPU 9%
+[09:32:52]   coloc_synth/half/paced/q1/r1: sent 25000 recv [25000] lost [0] p50 8.28 p99 16.43 ms gen-host CPU 14%
+[09:33:31]   coloc_synth/half/burst/q1/r1: sent 10010 recv [1206] lost [8804] p50 2419.09 p99 3399.54 ms gen-host CPU 5%
+[09:34:10]   coloc_synth/half/burst/q0/r1: sent 10010 recv [4229] lost [5781] p50 932.17 p99 1245.49 ms gen-host CPU 2%
+[09:34:49]   coloc_synth/half/burst/q2/r1: sent 10010 recv [1665] lost [8345] p50 3640.27 p99 4269.50 ms gen-host CPU 5%
+[09:34:59] coloc_synth/half: rep 2/3 (restarting emqx)
+[09:35:37] coloc_synth/half: 4 hog process(es) on 4 cores
+[09:36:13]   coloc_synth/half/paced/q1/r2: sent 25000 recv [25000] lost [0] p50 8.57 p99 16.76 ms gen-host CPU 12%
+[09:37:04]   coloc_synth/half/paced/q2/r2: sent 25000 recv [23335] lost [1665] p50 1049.92 p99 1473.24 ms gen-host CPU 9%
+[09:37:43]   coloc_synth/half/paced/q0/r2: sent 25001 recv [25001] lost [0] p50 8.13 p99 120.72 ms gen-host CPU 13%
+[09:38:22]   coloc_synth/half/burst/q0/r2: sent 10010 recv [3384] lost [6626] p50 474.96 p99 1235.38 ms gen-host CPU 2%
+[09:39:01]   coloc_synth/half/burst/q2/r2: sent 10010 recv [2197] lost [7813] p50 3316.41 p99 4218.08 ms gen-host CPU 5%
+[09:39:39]   coloc_synth/half/burst/q1/r2: sent 10010 recv [1181] lost [8829] p50 2475.82 p99 2635.63 ms gen-host CPU 4%
+[09:39:49] coloc_synth/half: rep 3/3 (restarting emqx)
+[09:40:28] coloc_synth/half: 4 hog process(es) on 4 cores
+[09:41:02]   coloc_synth/half/paced/q0/r3: sent 25001 recv [25001] lost [0] p50 7.51 p99 13.89 ms gen-host CPU 11%
+[09:41:40]   coloc_synth/half/paced/q1/r3: sent 25001 recv [25001] lost [0] p50 8.20 p99 16.65 ms gen-host CPU 10%
+[09:42:18]   coloc_synth/half/paced/q2/r3: sent 25001 recv [25001] lost [0] p50 208.34 p99 323.41 ms gen-host CPU 14%
+[09:42:57]   coloc_synth/half/burst/q2/r3: sent 10010 recv [1442] lost [8568] p50 4059.98 p99 4504.05 ms gen-host CPU 5%
+[09:43:36]   coloc_synth/half/burst/q1/r3: sent 10010 recv [1561] lost [8449] p50 2192.63 p99 3299.27 ms gen-host CPU 3%
+[09:44:15]   coloc_synth/half/burst/q0/r3: sent 10010 recv [4907] lost [5103] p50 804.80 p99 1330.68 ms gen-host CPU 2%
+[09:44:28] coloc_synth/full: rep 1/3 (restarting emqx)
+[09:45:05] coloc_synth/full: 8 hog process(es) on 4 cores
+[09:45:45]   coloc_synth/full/paced/q0/r1: sent 25001 recv [25001] lost [0] p50 8.64 p99 28.80 ms gen-host CPU 10%
+[09:46:41]   coloc_synth/full/paced/q2/r1: sent 25000 recv [11313] lost [13687] p50 2233.25 p99 2717.68 ms gen-host CPU 8%
+[09:47:24]   coloc_synth/full/paced/q1/r1: sent 25001 recv [25001] lost [0] p50 12.14 p99 737.91 ms gen-host CPU 10%
+[09:48:07]   coloc_synth/full/burst/q2/r1: sent 10010 recv [1053] lost [8957] p50 7239.02 p99 7565.91 ms gen-host CPU 7%
+[09:48:50]   coloc_synth/full/burst/q1/r1: sent 10010 recv [1083] lost [8927] p50 4532.82 p99 4695.29 ms gen-host CPU 4%
+[09:49:33]   coloc_synth/full/burst/q0/r1: sent 10010 recv [1659] lost [8351] p50 536.69 p99 1233.66 ms gen-host CPU 2%
+[09:49:49] coloc_synth/full: rep 2/3 (restarting emqx)
+[09:50:27] coloc_synth/full: 8 hog process(es) on 4 cores
+[09:51:07]   coloc_synth/full/paced/q0/r2: sent 25000 recv [25000] lost [0] p50 8.61 p99 47.44 ms gen-host CPU 10%
+[09:51:49]   coloc_synth/full/paced/q1/r2: sent 25001 recv [25001] lost [0] p50 12.91 p99 917.90 ms gen-host CPU 11%
+[09:52:44]   coloc_synth/full/paced/q2/r2: sent 25000 recv [12232] lost [12768] p50 2077.40 p99 2786.99 ms gen-host CPU 9%
+[09:53:28]   coloc_synth/full/burst/q0/r2: sent 10010 recv [829] lost [9181] p50 439.71 p99 734.83 ms gen-host CPU 2%
+[09:54:11]   coloc_synth/full/burst/q2/r2: sent 10010 recv [1096] lost [8914] p50 6687.78 p99 7110.88 ms gen-host CPU 7%
+[09:54:53]   coloc_synth/full/burst/q1/r2: sent 10010 recv [1099] lost [8911] p50 4522.71 p99 4742.44 ms gen-host CPU 5%
+[09:55:09] coloc_synth/full: rep 3/3 (restarting emqx)
+[09:55:48] coloc_synth/full: 8 hog process(es) on 4 cores
+[09:56:41]   coloc_synth/full/paced/q2/r3: sent 25000 recv [10242] lost [14758] p50 2452.20 p99 3639.42 ms gen-host CPU 9%
+[09:57:24]   coloc_synth/full/paced/q0/r3: sent 25000 recv [25000] lost [0] p50 8.78 p99 39.43 ms gen-host CPU 11%
+[09:58:06]   coloc_synth/full/paced/q1/r3: sent 25001 recv [25001] lost [0] p50 11.75 p99 55.30 ms gen-host CPU 13%
+[09:58:49]   coloc_synth/full/burst/q0/r3: sent 10010 recv [288] lost [9722] p50 1445.69 p99 1445.97 ms gen-host CPU 2%
+[09:59:33]   coloc_synth/full/burst/q2/r3: sent 10010 recv [1055] lost [8955] p50 6720.29 p99 6929.04 ms gen-host CPU 6%
+[10:00:16]   coloc_synth/full/burst/q1/r3: sent 10010 recv [101] lost [9909] p50 135.77 p99 3942.18 ms gen-host CPU 6%
+[10:00:35] === phase burst_raised
+[10:00:35] burst_raised: rep 1/20 (restarting emqx)
+[10:01:41]   burst_raised/raised/q2/r1: sent 10010 recv [10010] lost [0] p50 3865.01 p99 5426.58 ms gen-host CPU 6%
+[10:02:20]   burst_raised/raised/q1/r1: sent 10010 recv [10010] lost [0] p50 2512.81 p99 3508.61 ms gen-host CPU 4%
+[10:02:58]   burst_raised/raised/q0/r1: sent 10010 recv [10010] lost [0] p50 867.59 p99 1357.24 ms gen-host CPU 2%
+[10:03:06] burst_raised: rep 2/20 (restarting emqx)
+[10:04:14]   burst_raised/raised/q1/r2: sent 10010 recv [10010] lost [0] p50 2350.64 p99 3124.01 ms gen-host CPU 4%
+[10:04:52]   burst_raised/raised/q2/r2: sent 10010 recv [202] lost [9808] p50 362.52 p99 1490.53 ms gen-host CPU 5%
+[10:05:30]   burst_raised/raised/q0/r2: sent 10010 recv [6167] lost [3843] p50 668.89 p99 1249.20 ms gen-host CPU 3%
+[10:05:39] burst_raised: rep 3/20 (restarting emqx)
+[10:06:46]   burst_raised/raised/q2/r3: sent 10010 recv [10010] lost [0] p50 4137.74 p99 5682.28 ms gen-host CPU 7%
+[10:07:24]   burst_raised/raised/q1/r3: sent 10010 recv [10010] lost [0] p50 3605.25 p99 4774.69 ms gen-host CPU 4%
+[10:08:02]   burst_raised/raised/q0/r3: sent 10010 recv [4998] lost [5012] p50 868.39 p99 1363.70 ms gen-host CPU 2%
+[10:08:11] burst_raised: rep 4/20 (restarting emqx)
+[10:09:18]   burst_raised/raised/q1/r4: sent 10010 recv [10010] lost [0] p50 2387.71 p99 3135.06 ms gen-host CPU 4%
+[10:09:56]   burst_raised/raised/q2/r4: sent 10010 recv [10010] lost [0] p50 3836.41 p99 5434.74 ms gen-host CPU 6%
+[10:10:35]   burst_raised/raised/q0/r4: sent 10010 recv [2742] lost [7268] p50 686.48 p99 1379.67 ms gen-host CPU 2%
+[10:10:43] burst_raised: rep 5/20 (restarting emqx)
+[10:11:50]   burst_raised/raised/q2/r5: sent 10010 recv [10010] lost [0] p50 4182.97 p99 5666.98 ms gen-host CPU 6%
+[10:12:28]   burst_raised/raised/q0/r5: sent 10010 recv [10010] lost [0] p50 886.20 p99 1544.62 ms gen-host CPU 5%
+[10:13:07]   burst_raised/raised/q1/r5: sent 10010 recv [777] lost [9233] p50 273.09 p99 2232.19 ms gen-host CPU 3%
+[10:13:16] burst_raised: rep 6/20 (restarting emqx)
+[10:14:23]   burst_raised/raised/q2/r6: sent 10010 recv [10010] lost [0] p50 4492.41 p99 5775.79 ms gen-host CPU 6%
+[10:15:02]   burst_raised/raised/q0/r6: sent 10010 recv [10010] lost [0] p50 772.93 p99 1346.84 ms gen-host CPU 2%
+[10:15:40]   burst_raised/raised/q1/r6: sent 10010 recv [829] lost [9181] p50 324.09 p99 1784.31 ms gen-host CPU 3%
+[10:15:48] burst_raised: rep 7/20 (restarting emqx)
+[10:16:56]   burst_raised/raised/q0/r7: sent 10010 recv [5190] lost [4820] p50 814.84 p99 1133.50 ms gen-host CPU 2%
+[10:17:34]   burst_raised/raised/q2/r7: sent 10010 recv [10010] lost [0] p50 3815.30 p99 5430.15 ms gen-host CPU 6%
+[10:18:12]   burst_raised/raised/q1/r7: sent 10010 recv [10010] lost [0] p50 2104.21 p99 2811.42 ms gen-host CPU 4%
+[10:18:21] burst_raised: rep 8/20 (restarting emqx)
+[10:19:28]   burst_raised/raised/q2/r8: sent 10010 recv [10010] lost [0] p50 4540.68 p99 5889.99 ms gen-host CPU 6%
+[10:20:06]   burst_raised/raised/q0/r8: sent 10010 recv [331] lost [9679] p50 1074.49 p99 1242.36 ms gen-host CPU 2%
+[10:20:45]   burst_raised/raised/q1/r8: sent 10010 recv [10010] lost [0] p50 2242.05 p99 3246.81 ms gen-host CPU 4%
+[10:20:53] burst_raised: rep 9/20 (restarting emqx)
+[10:22:01]   burst_raised/raised/q2/r9: sent 10010 recv [10010] lost [0] p50 5045.88 p99 6595.38 ms gen-host CPU 9%
+[10:22:39]   burst_raised/raised/q0/r9: sent 10010 recv [5844] lost [4166] p50 707.05 p99 1283.75 ms gen-host CPU 2%
+[10:23:17]   burst_raised/raised/q1/r9: sent 10010 recv [10010] lost [0] p50 2177.37 p99 3411.15 ms gen-host CPU 4%
+[10:23:25] burst_raised: rep 10/20 (restarting emqx)
+[10:24:33]   burst_raised/raised/q1/r10: sent 10010 recv [382] lost [9628] p50 316.20 p99 1005.19 ms gen-host CPU 4%
+[10:25:11]   burst_raised/raised/q2/r10: sent 10010 recv [10010] lost [0] p50 4092.93 p99 5522.33 ms gen-host CPU 6%
+[10:25:50]   burst_raised/raised/q0/r10: sent 10010 recv [5536] lost [4474] p50 933.47 p99 1366.66 ms gen-host CPU 2%
+[10:25:58] burst_raised: rep 11/20 (restarting emqx)
+[10:27:05]   burst_raised/raised/q1/r11: sent 10010 recv [10010] lost [0] p50 2382.28 p99 3152.56 ms gen-host CPU 4%
+[10:27:44]   burst_raised/raised/q0/r11: sent 10010 recv [10010] lost [0] p50 817.81 p99 1472.17 ms gen-host CPU 3%
+[10:28:22]   burst_raised/raised/q2/r11: sent 10010 recv [10010] lost [0] p50 4369.87 p99 5691.74 ms gen-host CPU 6%
+[10:28:30] burst_raised: rep 12/20 (restarting emqx)
+[10:29:38]   burst_raised/raised/q0/r12: sent 10010 recv [1921] lost [8089] p50 692.93 p99 999.61 ms gen-host CPU 2%
+[10:30:16]   burst_raised/raised/q2/r12: sent 10010 recv [10010] lost [0] p50 4260.88 p99 5712.40 ms gen-host CPU 7%
+[10:30:55]   burst_raised/raised/q1/r12: sent 10010 recv [10010] lost [0] p50 2298.40 p99 3164.86 ms gen-host CPU 4%
+[10:31:03] burst_raised: rep 13/20 (restarting emqx)
+[10:32:11]   burst_raised/raised/q0/r13: sent 10010 recv [5748] lost [4262] p50 570.48 p99 1289.60 ms gen-host CPU 2%
+[10:32:50]   burst_raised/raised/q1/r13: sent 10010 recv [608] lost [9402] p50 1542.78 p99 2083.39 ms gen-host CPU 3%
+[10:33:28]   burst_raised/raised/q2/r13: sent 10010 recv [10010] lost [0] p50 3966.69 p99 5809.04 ms gen-host CPU 7%
+[10:33:37] burst_raised: rep 14/20 (restarting emqx)
+[10:34:44]   burst_raised/raised/q1/r14: sent 10010 recv [10010] lost [0] p50 2281.59 p99 3109.19 ms gen-host CPU 4%
+[10:35:23]   burst_raised/raised/q2/r14: sent 10010 recv [10010] lost [0] p50 4249.62 p99 5995.41 ms gen-host CPU 7%
+[10:36:02]   burst_raised/raised/q0/r14: sent 10010 recv [10010] lost [0] p50 1000.06 p99 1402.20 ms gen-host CPU 2%
+[10:36:10] burst_raised: rep 15/20 (restarting emqx)
+[10:37:18]   burst_raised/raised/q1/r15: sent 10010 recv [10010] lost [0] p50 2384.22 p99 3195.20 ms gen-host CPU 4%
+[10:37:56]   burst_raised/raised/q0/r15: sent 10010 recv [10010] lost [0] p50 864.30 p99 1446.11 ms gen-host CPU 2%
+[10:38:35]   burst_raised/raised/q2/r15: sent 10010 recv [10010] lost [0] p50 4376.39 p99 5690.55 ms gen-host CPU 6%
+[10:38:43] burst_raised: rep 16/20 (restarting emqx)
+[10:39:51]   burst_raised/raised/q2/r16: sent 10010 recv [10010] lost [0] p50 3889.31 p99 5456.78 ms gen-host CPU 6%
+[10:40:29]   burst_raised/raised/q0/r16: sent 10010 recv [10010] lost [0] p50 768.69 p99 1607.29 ms gen-host CPU 2%
+[10:41:07]   burst_raised/raised/q1/r16: sent 10010 recv [10010] lost [0] p50 2284.17 p99 3167.11 ms gen-host CPU 5%
+[10:41:16] burst_raised: rep 17/20 (restarting emqx)
+[10:42:23]   burst_raised/raised/q2/r17: sent 10010 recv [1616] lost [8394] p50 2650.34 p99 3329.49 ms gen-host CPU 5%
+[10:43:01]   burst_raised/raised/q0/r17: sent 10010 recv [5340] lost [4670] p50 688.99 p99 1268.29 ms gen-host CPU 2%
+[10:43:39]   burst_raised/raised/q1/r17: sent 10010 recv [404] lost [9606] p50 1532.54 p99 2128.72 ms gen-host CPU 3%
+[10:43:48] burst_raised: rep 18/20 (restarting emqx)
+[10:44:56]   burst_raised/raised/q2/r18: sent 10010 recv [768] lost [9242] p50 2732.75 p99 3081.48 ms gen-host CPU 6%
+[10:45:34]   burst_raised/raised/q1/r18: sent 10010 recv [10010] lost [0] p50 2332.45 p99 3299.88 ms gen-host CPU 4%
+[10:46:12]   burst_raised/raised/q0/r18: sent 10010 recv [3359] lost [6651] p50 971.98 p99 1107.65 ms gen-host CPU 5%
+[10:46:20] burst_raised: rep 19/20 (restarting emqx)
+[10:47:28]   burst_raised/raised/q0/r19: sent 10010 recv [5686] lost [4324] p50 929.46 p99 1184.85 ms gen-host CPU 2%
+[10:48:06]   burst_raised/raised/q2/r19: sent 10010 recv [10010] lost [0] p50 3970.20 p99 5571.58 ms gen-host CPU 6%
+[10:48:44]   burst_raised/raised/q1/r19: sent 10010 recv [128] lost [9882] p50 173.64 p99 174.66 ms gen-host CPU 3%
+[10:48:53] burst_raised: rep 20/20 (restarting emqx)
+[10:50:01]   burst_raised/raised/q1/r20: sent 10010 recv [10010] lost [0] p50 2598.07 p99 3325.98 ms gen-host CPU 4%
+[10:50:39]   burst_raised/raised/q2/r20: sent 10010 recv [10010] lost [0] p50 3901.48 p99 5481.15 ms gen-host CPU 6%
+[10:51:18]   burst_raised/raised/q0/r20: sent 10010 recv [10010] lost [0] p50 898.54 p99 1340.05 ms gen-host CPU 2%
+[10:51:28] === phase baseline
+[10:51:28] baseline: rep 1/10 (restarting emqx)
+[10:52:21]   baseline/low/q0/r1: sent 100 recv [100] lost [0] p50 3.19 p99 7.63 ms gen-host CPU 0%
+[10:52:46]   baseline/low/q1/r1: sent 100 recv [100] lost [0] p50 4.08 p99 181.41 ms gen-host CPU 0%
+[10:53:11]   baseline/low/q2/r1: sent 100 recv [100] lost [0] p50 3.87 p99 22.53 ms gen-host CPU 0%
+[10:53:20] baseline: rep 2/10 (restarting emqx)
+[10:54:14]   baseline/low/q0/r2: sent 100 recv [100] lost [0] p50 3.36 p99 17.89 ms gen-host CPU 0%
+[10:54:39]   baseline/low/q2/r2: sent 100 recv [100] lost [0] p50 3.94 p99 30.89 ms gen-host CPU 0%
+[10:55:05]   baseline/low/q1/r2: sent 100 recv [100] lost [0] p50 3.80 p99 69.28 ms gen-host CPU 0%
+[10:55:13] baseline: rep 3/10 (restarting emqx)
+[10:56:07]   baseline/low/q1/r3: sent 100 recv [100] lost [0] p50 3.99 p99 112.61 ms gen-host CPU 0%
+[10:56:33]   baseline/low/q2/r3: sent 100 recv [100] lost [0] p50 3.94 p99 9.40 ms gen-host CPU 0%
+[10:56:58]   baseline/low/q0/r3: sent 100 recv [100] lost [0] p50 3.35 p99 10.87 ms gen-host CPU 0%
+[10:57:06] baseline: rep 4/10 (restarting emqx)
+[10:58:00]   baseline/low/q0/r4: sent 100 recv [100] lost [0] p50 3.57 p99 74.79 ms gen-host CPU 0%
+[10:58:26]   baseline/low/q2/r4: sent 100 recv [100] lost [0] p50 4.00 p99 41.81 ms gen-host CPU 0%
+[10:58:51]   baseline/low/q1/r4: sent 100 recv [100] lost [0] p50 3.89 p99 66.41 ms gen-host CPU 0%
+[10:58:59] baseline: rep 5/10 (restarting emqx)
+[10:59:53]   baseline/low/q0/r5: sent 100 recv [100] lost [0] p50 3.42 p99 38.79 ms gen-host CPU 0%
+[11:00:19]   baseline/low/q1/r5: sent 100 recv [100] lost [0] p50 3.71 p99 158.36 ms gen-host CPU 1%
+[11:00:45]   baseline/low/q2/r5: sent 100 recv [100] lost [0] p50 4.37 p99 253.65 ms gen-host CPU 0%
+[11:00:53] baseline: rep 6/10 (restarting emqx)
+[11:01:47]   baseline/low/q0/r6: sent 100 recv [100] lost [0] p50 3.28 p99 74.56 ms gen-host CPU 0%
+[11:02:12]   baseline/low/q1/r6: sent 100 recv [100] lost [0] p50 4.02 p99 57.49 ms gen-host CPU 0%
+[11:02:37]   baseline/low/q2/r6: sent 100 recv [100] lost [0] p50 4.09 p99 86.31 ms gen-host CPU 0%
+[11:02:46] baseline: rep 7/10 (restarting emqx)
+[11:03:40]   baseline/low/q1/r7: sent 100 recv [100] lost [0] p50 3.96 p99 6.75 ms gen-host CPU 0%
+[11:04:06]   baseline/low/q0/r7: sent 100 recv [100] lost [0] p50 3.52 p99 56.48 ms gen-host CPU 0%
+[11:04:31]   baseline/low/q2/r7: sent 100 recv [100] lost [0] p50 3.82 p99 26.88 ms gen-host CPU 0%
+[11:04:39] baseline: rep 8/10 (restarting emqx)
+[11:05:34]   baseline/low/q0/r8: sent 100 recv [100] lost [0] p50 3.36 p99 7.34 ms gen-host CPU 0%
+[11:05:59]   baseline/low/q2/r8: sent 100 recv [100] lost [0] p50 3.87 p99 167.29 ms gen-host CPU 0%
+[11:06:24]   baseline/low/q1/r8: sent 100 recv [100] lost [0] p50 3.81 p99 22.29 ms gen-host CPU 0%
+[11:06:32] baseline: rep 9/10 (restarting emqx)
+[11:07:26]   baseline/low/q2/r9: sent 100 recv [100] lost [0] p50 4.04 p99 163.75 ms gen-host CPU 0%
+[11:07:51]   baseline/low/q1/r9: sent 100 recv [100] lost [0] p50 3.85 p99 63.41 ms gen-host CPU 0%
+[11:08:17]   baseline/low/q0/r9: sent 100 recv [100] lost [0] p50 3.48 p99 41.51 ms gen-host CPU 0%
+[11:08:25] baseline: rep 10/10 (restarting emqx)
+[11:09:19]   baseline/low/q0/r10: sent 100 recv [100] lost [0] p50 3.55 p99 81.10 ms gen-host CPU 0%
+[11:09:44]   baseline/low/q2/r10: sent 100 recv [100] lost [0] p50 4.04 p99 33.36 ms gen-host CPU 0%
+[11:10:10]   baseline/low/q1/r10: sent 100 recv [100] lost [0] p50 3.88 p99 7.97 ms gen-host CPU 0%
+[11:10:20] === phase paced_burst
+[11:10:20] paced_burst: rep 1/10 (restarting emqx)
+[11:11:36]   paced_burst/spread10s/q1/r1: sent 10010 recv [10010] lost [0] p50 7.89 p99 15.07 ms gen-host CPU 5%
+[11:12:24]   paced_burst/spread10s/q0/r1: sent 10010 recv [10010] lost [0] p50 7.09 p99 128.17 ms gen-host CPU 4%
+[11:13:11]   paced_burst/spread10s/q2/r1: sent 10010 recv [10010] lost [0] p50 12.24 p99 267.61 ms gen-host CPU 6%
+[11:13:19] paced_burst: rep 2/10 (restarting emqx)
+[11:14:36]   paced_burst/spread10s/q0/r2: sent 10010 recv [10010] lost [0] p50 7.21 p99 17.02 ms gen-host CPU 5%
+[11:15:24]   paced_burst/spread10s/q2/r2: sent 10010 recv [10010] lost [0] p50 12.26 p99 208.60 ms gen-host CPU 6%
+[11:16:12]   paced_burst/spread10s/q1/r2: sent 10010 recv [10010] lost [0] p50 7.54 p99 61.38 ms gen-host CPU 5%
+[11:16:20] paced_burst: rep 3/10 (restarting emqx)
+[11:17:37]   paced_burst/spread10s/q2/r3: sent 10010 recv [10010] lost [0] p50 11.05 p99 35.68 ms gen-host CPU 6%
+[11:18:24]   paced_burst/spread10s/q0/r3: sent 10010 recv [10010] lost [0] p50 7.08 p99 420.85 ms gen-host CPU 4%
+[11:19:12]   paced_burst/spread10s/q1/r3: sent 10010 recv [10010] lost [0] p50 7.42 p99 13.11 ms gen-host CPU 5%
+[11:19:20] paced_burst: rep 4/10 (restarting emqx)
+[11:20:36]   paced_burst/spread10s/q0/r4: sent 10010 recv [10010] lost [0] p50 7.03 p99 13.66 ms gen-host CPU 5%
+[11:21:24]   paced_burst/spread10s/q2/r4: sent 10010 recv [10010] lost [0] p50 11.55 p99 218.56 ms gen-host CPU 7%
+[11:22:12]   paced_burst/spread10s/q1/r4: sent 10010 recv [10010] lost [0] p50 7.42 p99 13.92 ms gen-host CPU 5%
+[11:22:20] paced_burst: rep 5/10 (restarting emqx)
+[11:23:37]   paced_burst/spread10s/q1/r5: sent 10010 recv [10010] lost [0] p50 7.56 p99 21.08 ms gen-host CPU 5%
+[11:24:24]   paced_burst/spread10s/q2/r5: sent 10010 recv [10010] lost [0] p50 11.66 p99 121.28 ms gen-host CPU 6%
+[11:25:12]   paced_burst/spread10s/q0/r5: sent 10010 recv [10010] lost [0] p50 7.14 p99 13.36 ms gen-host CPU 5%
+[11:25:20] paced_burst: rep 6/10 (restarting emqx)
+[11:26:36]   paced_burst/spread10s/q2/r6: sent 10010 recv [10010] lost [0] p50 11.11 p99 126.54 ms gen-host CPU 6%
+[11:27:24]   paced_burst/spread10s/q1/r6: sent 10010 recv [10010] lost [0] p50 7.42 p99 13.54 ms gen-host CPU 5%
+[11:28:11]   paced_burst/spread10s/q0/r6: sent 10010 recv [10010] lost [0] p50 7.04 p99 12.63 ms gen-host CPU 4%
+[11:28:20] paced_burst: rep 7/10 (restarting emqx)
+[11:29:37]   paced_burst/spread10s/q2/r7: sent 10010 recv [10010] lost [0] p50 11.44 p99 141.66 ms gen-host CPU 6%
+[11:30:24]   paced_burst/spread10s/q0/r7: sent 10010 recv [10010] lost [0] p50 7.06 p99 12.49 ms gen-host CPU 4%
+[11:31:11]   paced_burst/spread10s/q1/r7: sent 10010 recv [10010] lost [0] p50 7.44 p99 13.50 ms gen-host CPU 5%
+[11:31:20] paced_burst: rep 8/10 (restarting emqx)
+[11:32:36]   paced_burst/spread10s/q0/r8: sent 10010 recv [10010] lost [0] p50 6.98 p99 12.95 ms gen-host CPU 4%
+[11:33:24]   paced_burst/spread10s/q2/r8: sent 10010 recv [10010] lost [0] p50 11.10 p99 53.02 ms gen-host CPU 7%
+[11:34:11]   paced_burst/spread10s/q1/r8: sent 10010 recv [10010] lost [0] p50 7.31 p99 43.22 ms gen-host CPU 5%
+[11:34:20] paced_burst: rep 9/10 (restarting emqx)
+[11:35:37]   paced_burst/spread10s/q0/r9: sent 10010 recv [10010] lost [0] p50 7.31 p99 17.78 ms gen-host CPU 5%
+[11:36:24]   paced_burst/spread10s/q2/r9: sent 10010 recv [10010] lost [0] p50 12.98 p99 205.22 ms gen-host CPU 6%
+[11:37:12]   paced_burst/spread10s/q1/r9: sent 10010 recv [10010] lost [0] p50 7.40 p99 15.87 ms gen-host CPU 4%
+[11:37:20] paced_burst: rep 10/10 (restarting emqx)
+[11:38:38]   paced_burst/spread10s/q2/r10: sent 10010 recv [10010] lost [0] p50 12.00 p99 129.26 ms gen-host CPU 7%
+[11:39:25]   paced_burst/spread10s/q0/r10: sent 10010 recv [10010] lost [0] p50 7.06 p99 14.23 ms gen-host CPU 4%
+[11:40:13]   paced_burst/spread10s/q1/r10: sent 10010 recv [10010] lost [0] p50 7.46 p99 29.50 ms gen-host CPU 5%
+[11:40:23] finished. Now run:  python3 run.py package
+[11:57:16] starting phases: rate
+[11:57:16] === phase rate
+[11:57:16] rate: rep 1/3 (restarting emqx)
+[11:59:41]   rate/R8000/q0/r1: sent 200001 recv [41227] lost [158774] p50 8597.13 p99 8772.05 ms gen-host CPU 14%
+[12:00:38]   rate/R8000/q1/r1: sent 200001 recv [4182] lost [195819] p50 12632.44 p99 15555.81 ms gen-host CPU 17%
+[12:01:34]   rate/R8000/q2/r1: sent 200000 recv [1922] lost [198078] p50 31088.46 p99 32843.75 ms gen-host CPU 21%
+[12:02:25]   rate/R16000/q2/r1: sent 400000 recv [2272] lost [397728] p50 34625.48 p99 34677.09 ms gen-host CPU 23%
+[12:03:16]   rate/R16000/q1/r1: sent 400001 recv [101] lost [399900] p50 n/a p99 n/a ms gen-host CPU 23%
+[12:04:07]   rate/R16000/q0/r1: sent 400001 recv [1375] lost [398626] p50 n/a p99 n/a ms gen-host CPU 17%
+[12:04:16] rate: rep 2/3 (restarting emqx)
+[12:05:22]   rate/R500/q2/r2: sent 12501 recv [12501] lost [0] p50 7.18 p99 12.57 ms gen-host CPU 10%
+[12:05:59]   rate/R500/q0/r2: sent 12500 recv [12500] lost [0] p50 5.60 p99 10.70 ms gen-host CPU 6%
+[12:06:37]   rate/R500/q1/r2: sent 12500 recv [12500] lost [0] p50 6.17 p99 10.87 ms gen-host CPU 5%
+[12:07:14]   rate/R1000/q0/r2: sent 25001 recv [25001] lost [0] p50 6.98 p99 12.80 ms gen-host CPU 8%
+[12:07:52]   rate/R1000/q1/r2: sent 25000 recv [25000] lost [0] p50 7.54 p99 53.97 ms gen-host CPU 11%
+[12:08:30]   rate/R1000/q2/r2: sent 25000 recv [25000] lost [0] p50 10.99 p99 26.15 ms gen-host CPU 17%
+[12:09:08]   rate/R2000/q1/r2: sent 50000 recv [50000] lost [0] p50 10.44 p99 27.36 ms gen-host CPU 17%
+[12:09:47]   rate/R2000/q0/r2: sent 50001 recv [50001] lost [0] p50 8.53 p99 16.41 ms gen-host CPU 11%
+[12:10:39]   rate/R2000/q2/r2: sent 50001 recv [20174] lost [29827] p50 1205.73 p99 2232.01 ms gen-host CPU 13%
+[12:11:33]   rate/R4000/q2/r2: sent 100001 recv [2664] lost [97337] p50 14259.06 p99 23111.07 ms gen-host CPU 18%
+[12:12:27]   rate/R4000/q1/r2: sent 100000 recv [32695] lost [67305] p50 768.38 p99 1580.07 ms gen-host CPU 15%
+[12:13:20]   rate/R4000/q0/r2: sent 100000 recv [1737] lost [98263] p50 n/a p99 n/a ms gen-host CPU 8%
+[12:14:16]   rate/R8000/q2/r2: sent 200000 recv [1999] lost [198001] p50 28402.55 p99 31667.80 ms gen-host CPU 20%
+[12:14:59]   rate/R8000/q0/r2: sent 200001 recv [200001] lost [0] p50 703.12 p99 2574.87 ms gen-host CPU 23%
+[12:15:56]   rate/R8000/q1/r2: sent 200001 recv [808] lost [199193] p50 n/a p99 n/a ms gen-host CPU 15%
+[12:16:47]   rate/R16000/q2/r2: sent 400000 recv [1921] lost [398079] p50 n/a p99 n/a ms gen-host CPU 23%
+[12:17:38]   rate/R16000/q0/r2: sent 400000 recv [12011] lost [387989] p50 n/a p99 n/a ms gen-host CPU 16%
+[12:18:29]   rate/R16000/q1/r2: sent 400001 recv [4093] lost [395908] p50 22835.26 p99 28228.12 ms gen-host CPU 23%
+[12:18:38] rate: rep 3/3 (restarting emqx)
+[12:19:49]   rate/R500/q2/r3: sent 12500 recv [12500] lost [0] p50 7.24 p99 13.30 ms gen-host CPU 16%
+[12:20:26]   rate/R500/q0/r3: sent 12500 recv [12500] lost [0] p50 5.54 p99 10.38 ms gen-host CPU 15%
+[12:21:04]   rate/R500/q1/r3: sent 12500 recv [12500] lost [0] p50 6.40 p99 11.26 ms gen-host CPU 7%
+[12:21:41]   rate/R1000/q0/r3: sent 25001 recv [25001] lost [0] p50 7.13 p99 13.13 ms gen-host CPU 12%
+[12:22:19]   rate/R1000/q1/r3: sent 25001 recv [25001] lost [0] p50 7.59 p99 13.86 ms gen-host CPU 13%
+[12:22:58]   rate/R1000/q2/r3: sent 25001 recv [25001] lost [0] p50 12.35 p99 257.55 ms gen-host CPU 15%
+[12:23:36]   rate/R2000/q1/r3: sent 50001 recv [50001] lost [0] p50 10.33 p99 19.83 ms gen-host CPU 17%
+[12:24:14]   rate/R2000/q0/r3: sent 50001 recv [50001] lost [0] p50 8.68 p99 16.66 ms gen-host CPU 12%
+[12:25:07]   rate/R2000/q2/r3: sent 50000 recv [17160] lost [32840] p50 1245.78 p99 3122.85 ms gen-host CPU 12%
+[12:26:01]   rate/R4000/q1/r3: sent 100000 recv [29266] lost [70734] p50 832.05 p99 1785.23 ms gen-host CPU 13%
+[12:26:55]   rate/R4000/q2/r3: sent 100001 recv [2628] lost [97373] p50 14240.11 p99 22780.47 ms gen-host CPU 16%
+[12:27:34]   rate/R4000/q0/r3: sent 100001 recv [100001] lost [0] p50 14.25 p99 37.98 ms gen-host CPU 17%
+[12:28:31]   rate/R8000/q1/r3: sent 200000 recv [4653] lost [195347] p50 11525.70 p99 13669.30 ms gen-host CPU 16%
+[12:29:27]   rate/R8000/q2/r3: sent 200001 recv [2240] lost [197761] p50 28115.69 p99 31242.31 ms gen-host CPU 21%
+[12:30:22]   rate/R8000/q0/r3: sent 200001 recv [3015] lost [196986] p50 n/a p99 n/a ms gen-host CPU 14%
+[12:31:13]   rate/R16000/q0/r3: sent 400000 recv [1525] lost [398475] p50 n/a p99 n/a ms gen-host CPU 16%
+[12:32:05]   rate/R16000/q2/r3: sent 400001 recv [2094] lost [397907] p50 n/a p99 n/a ms gen-host CPU 24%
+[12:32:57]   rate/R16000/q1/r3: sent 400000 recv [3952] lost [396048] p50 23028.02 p99 28078.78 ms gen-host CPU 22%
+[12:33:07] finished. Now run:  python3 run.py package
+[12:40:22] starting phases: loopback
+[12:40:22] === phase loopback
+[12:40:26] loopback: rep 1 (restarting emqx)
+[12:41:01] loopback: broker container at 172.17.0.2
+[12:41:36]   loopback/R1000/q1/r1: sent 25001 recv [25001] lost [0] p50 0.94 p99 1.90 ms host CPU 21%
+[12:42:11]   loopback/R1000/q2/r1: sent 25000 recv [25000] lost [0] p50 0.84 p99 1.97 ms host CPU 39%
+[12:42:45]   loopback/R1000/q0/r1: sent 25000 recv [25000] lost [0] p50 0.91 p99 2.09 ms host CPU 14%
+[12:43:20]   loopback/R2000/q0/r1: sent 50000 recv [50000] lost [0] p50 0.74 p99 2.14 ms host CPU 29%
+[12:43:55]   loopback/R2000/q2/r1: sent 50001 recv [50001] lost [0] p50 0.92 p99 7.01 ms host CPU 78%
+[12:44:30]   loopback/R2000/q1/r1: sent 50000 recv [50000] lost [0] p50 0.59 p99 2.22 ms host CPU 52%
+[12:45:05]   loopback/R4000/q0/r1: sent 100001 recv [100001] lost [0] p50 0.60 p99 2.21 ms host CPU 62%
+[12:45:53]   loopback/R4000/q1/r1: sent 100001 recv [76947] lost [23054] p50 325.66 p99 380.74 ms host CPU 57%
+[12:46:42]   loopback/R4000/q2/r1: sent 100000 recv [36449] lost [63551] p50 681.37 p99 862.24 ms host CPU 62%
+[12:47:17]   loopback/R8000/q0/r1: sent 200001 recv [200001] lost [0] p50 1.29 p99 26.22 ms host CPU 90%
+[12:48:06]   loopback/R8000/q2/r1: sent 200001 recv [101] lost [199900] p50 n/a p99 n/a ms host CPU 65%
+[12:48:55]   loopback/R8000/q1/r1: sent 200001 recv [202] lost [199799] p50 n/a p99 n/a ms host CPU 59%
+[12:48:58] loopback: rep 2 (restarting emqx)
+[12:49:32] loopback: broker container at 172.17.0.2
+[12:50:08]   loopback/R1000/q0/r2: sent 25001 recv [25001] lost [0] p50 0.92 p99 2.08 ms host CPU 18%
+[12:50:43]   loopback/R1000/q2/r2: sent 25000 recv [25000] lost [0] p50 0.84 p99 1.95 ms host CPU 38%
+[12:51:17]   loopback/R1000/q1/r2: sent 25000 recv [25000] lost [0] p50 0.93 p99 1.91 ms host CPU 22%
+[12:51:52]   loopback/R2000/q2/r2: sent 50001 recv [50001] lost [0] p50 0.91 p99 7.08 ms host CPU 78%
+[12:52:27]   loopback/R2000/q0/r2: sent 50000 recv [50000] lost [0] p50 0.72 p99 2.08 ms host CPU 29%
+[12:53:02]   loopback/R2000/q1/r2: sent 50000 recv [50000] lost [0] p50 0.60 p99 2.17 ms host CPU 51%
+[12:53:51]   loopback/R4000/q1/r2: sent 100000 recv [80329] lost [19671] p50 325.82 p99 372.32 ms host CPU 57%
+[12:54:26]   loopback/R4000/q0/r2: sent 100001 recv [100001] lost [0] p50 0.60 p99 2.39 ms host CPU 63%
+[12:55:15]   loopback/R4000/q2/r2: sent 100000 recv [36983] lost [63017] p50 691.56 p99 808.78 ms host CPU 62%
+[12:56:04]   loopback/R8000/q2/r2: sent 200001 recv [101] lost [199900] p50 n/a p99 n/a ms host CPU 65%
+[12:56:52]   loopback/R8000/q1/r2: sent 200000 recv [101] lost [199899] p50 n/a p99 n/a ms host CPU 59%
+[12:57:28]   loopback/R8000/q0/r2: sent 200000 recv [200000] lost [0] p50 1.27 p99 29.15 ms host CPU 90%
+[12:57:31] loopback: rep 3 (restarting emqx)
+[12:58:06] loopback: broker container at 172.17.0.2
+[12:58:42]   loopback/R1000/q0/r3: sent 25000 recv [25000] lost [0] p50 0.91 p99 2.03 ms host CPU 15%
+[12:59:16]   loopback/R1000/q2/r3: sent 25001 recv [25001] lost [0] p50 0.84 p99 1.94 ms host CPU 42%
+[12:59:51]   loopback/R1000/q1/r3: sent 25000 recv [25000] lost [0] p50 0.94 p99 1.89 ms host CPU 22%
+[13:00:26]   loopback/R2000/q0/r3: sent 50000 recv [50000] lost [0] p50 0.73 p99 2.19 ms host CPU 38%
+[13:01:01]   loopback/R2000/q2/r3: sent 50000 recv [50000] lost [0] p50 0.95 p99 5.26 ms host CPU 79%
+[13:01:35]   loopback/R2000/q1/r3: sent 50001 recv [50001] lost [0] p50 0.60 p99 2.23 ms host CPU 49%
+[13:02:10]   loopback/R4000/q0/r3: sent 100001 recv [100001] lost [0] p50 0.62 p99 2.74 ms host CPU 67%
+[13:02:58]   loopback/R4000/q1/r3: sent 100001 recv [79726] lost [20275] p50 325.72 p99 377.80 ms host CPU 57%
+[13:03:50]   loopback/R4000/q2/r3: sent 100000 recv [36090] lost [63910] p50 707.24 p99 837.86 ms host CPU 62%
+[13:04:40]   loopback/R8000/q1/r3: sent 200000 recv [101] lost [199899] p50 n/a p99 n/a ms host CPU 59%
+[13:05:29]   loopback/R8000/q2/r3: sent 200000 recv [96] lost [199904] p50 n/a p99 n/a ms host CPU 66%
+[13:06:04]   loopback/R8000/q0/r3: sent 200001 recv [200001] lost [0] p50 1.24 p99 32.33 ms host CPU 90%
+[13:06:07] loopback burst: rep 1 (restarting emqx)
+[13:06:41] loopback: broker container at 172.17.0.2
+[13:07:14]   loopback/burst/q1/r1: sent 10010 recv [1064] lost [8946] p50 1644.27 p99 1708.56 ms host CPU 11%
+[13:07:45]   loopback/burst/q2/r1: sent 10010 recv [101] lost [9909] p50 263.85 p99 1950.26 ms host CPU 14%
+[13:08:17]   loopback/burst/q0/r1: sent 10010 recv [10010] lost [0] p50 77.53 p99 95.97 ms host CPU 7%
+[13:08:20] loopback burst: rep 2 (restarting emqx)
+[13:08:55] loopback: broker container at 172.17.0.2
+[13:09:28]   loopback/burst/q1/r2: sent 10010 recv [101] lost [9909] p50 89.29 p99 1188.50 ms host CPU 10%
+[13:09:59]   loopback/burst/q2/r2: sent 10010 recv [1038] lost [8972] p50 2220.00 p99 2342.18 ms host CPU 15%
+[13:10:31]   loopback/burst/q0/r2: sent 10010 recv [5920] lost [4090] p50 76.83 p99 168.50 ms host CPU 6%
+[13:10:34] loopback burst: rep 3 (restarting emqx)
+[13:11:08] loopback: broker container at 172.17.0.2
+[13:11:41]   loopback/burst/q1/r3: sent 10010 recv [1278] lost [8732] p50 1561.08 p99 1677.47 ms host CPU 12%
+[13:12:13]   loopback/burst/q2/r3: sent 10010 recv [1186] lost [8824] p50 2074.63 p99 2216.99 ms host CPU 16%
+[13:12:44]   loopback/burst/q0/r3: sent 10010 recv [699] lost [9311] p50 147.97 p99 289.15 ms host CPU 7%
+[13:12:47] loopback burst: rep 4 (restarting emqx)
+[13:13:22] loopback: broker container at 172.17.0.2
+[13:13:55]   loopback/burst/q2/r4: sent 10010 recv [1158] lost [8852] p50 2176.21 p99 2332.24 ms host CPU 17%
+[13:14:26]   loopback/burst/q1/r4: sent 10010 recv [1065] lost [8945] p50 1530.72 p99 1609.92 ms host CPU 14%
+[13:14:58]   loopback/burst/q0/r4: sent 10010 recv [10010] lost [0] p50 81.05 p99 199.10 ms host CPU 10%
+[13:15:01] loopback burst: rep 5 (restarting emqx)
+[13:15:35] loopback: broker container at 172.17.0.2
+[13:16:08]   loopback/burst/q0/r5: sent 10010 recv [107] lost [9903] p50 185.76 p99 185.99 ms host CPU 7%
+[13:16:40]   loopback/burst/q1/r5: sent 10010 recv [498] lost [9512] p50 90.57 p99 1305.16 ms host CPU 11%
+[13:17:11]   loopback/burst/q2/r5: sent 10010 recv [1049] lost [8961] p50 2285.29 p99 2434.59 ms host CPU 16%
+[13:17:16] finished. Now run:  python3 run.py package
+[13:17:38] starting phases: loopback
+[13:17:38] === phase loopback
+[13:17:43] finished. Now run:  python3 run.py package
+[13:56:20] starting phases: rate_window burst_raisedfs brokers_board
+[13:56:20] === phase rate_window
+[13:56:20] rate_window: rep 1/3 (restarting emqx)
+[13:57:38]   rate_window/R2000/q0/r1: sent 50000 recv [50000] lost [0] p50 8.31 p99 17.51 ms gen-host CPU 13%
+[13:58:30]   rate_window/R2000/q1/r1: sent 50000 recv [312] lost [49688] p50 n/a p99 n/a ms gen-host CPU 8%
+[13:59:23]   rate_window/R2000/q2/r1: sent 50001 recv [26037] lost [23964] p50 1065.27 p99 1278.12 ms gen-host CPU 12%
+[14:00:17]   rate_window/R4000/q1/r1: sent 100000 recv [41819] lost [58181] p50 704.70 p99 832.87 ms gen-host CPU 15%
+[14:00:57]   rate_window/R4000/q0/r1: sent 100000 recv [100000] lost [0] p50 10.84 p99 20.56 ms gen-host CPU 18%
+[14:01:51]   rate_window/R4000/q2/r1: sent 100001 recv [6788] lost [93213] p50 7986.90 p99 9983.72 ms gen-host CPU 15%
+[14:02:47]   rate_window/R8000/q1/r1: sent 200000 recv [2339] lost [197661] p50 n/a p99 n/a ms gen-host CPU 16%
+[14:03:43]   rate_window/R8000/q2/r1: sent 200001 recv [7284] lost [192717] p50 19393.28 p99 26111.22 ms gen-host CPU 20%
+[14:04:39]   rate_window/R8000/q0/r1: sent 200000 recv [50295] lost [149705] p50 4982.06 p99 5694.36 ms gen-host CPU 13%
+[14:04:47] rate_window: rep 2/3 (restarting emqx)
+[14:06:05]   rate_window/R2000/q0/r2: sent 50001 recv [50001] lost [0] p50 8.21 p99 15.93 ms gen-host CPU 12%
+[14:06:43]   rate_window/R2000/q1/r2: sent 50000 recv [50000] lost [0] p50 9.77 p99 18.67 ms gen-host CPU 16%
+[14:07:36]   rate_window/R2000/q2/r2: sent 50001 recv [26676] lost [23325] p50 1052.31 p99 1112.58 ms gen-host CPU 13%
+[14:08:30]   rate_window/R4000/q2/r2: sent 100000 recv [6969] lost [93031] p50 7756.42 p99 9856.14 ms gen-host CPU 15%
+[14:09:24]   rate_window/R4000/q1/r2: sent 100001 recv [42288] lost [57713] p50 683.35 p99 804.40 ms gen-host CPU 14%
+[14:10:04]   rate_window/R4000/q0/r2: sent 100001 recv [100001] lost [0] p50 11.03 p99 22.16 ms gen-host CPU 19%
+[14:11:00]   rate_window/R8000/q0/r2: sent 200001 recv [76791] lost [123210] p50 3409.65 p99 4728.07 ms gen-host CPU 14%
+[14:11:56]   rate_window/R8000/q1/r2: sent 200001 recv [311] lost [199690] p50 n/a p99 n/a ms gen-host CPU 16%
+[14:12:52]   rate_window/R8000/q2/r2: sent 200000 recv [7279] lost [192721] p50 19853.52 p99 26228.26 ms gen-host CPU 20%
+[14:13:01] rate_window: rep 3/3 (restarting emqx)
+[14:14:32]   rate_window/R2000/q2/r3: sent 50000 recv [308] lost [49692] p50 n/a p99 n/a ms gen-host CPU 10%
+[14:15:10]   rate_window/R2000/q0/r3: sent 50000 recv [50000] lost [0] p50 8.25 p99 15.07 ms gen-host CPU 11%
+[14:15:49]   rate_window/R2000/q1/r3: sent 50001 recv [50001] lost [0] p50 9.80 p99 17.97 ms gen-host CPU 17%
+[14:16:28]   rate_window/R4000/q0/r3: sent 100001 recv [100001] lost [0] p50 12.67 p99 28.10 ms gen-host CPU 16%
+[14:17:22]   rate_window/R4000/q2/r3: sent 100001 recv [7102] lost [92899] p50 7878.01 p99 9930.95 ms gen-host CPU 15%
+[14:18:16]   rate_window/R4000/q1/r3: sent 100000 recv [43408] lost [56592] p50 673.09 p99 767.15 ms gen-host CPU 14%
+[14:19:13]   rate_window/R8000/q2/r3: sent 200000 recv [7228] lost [192772] p50 18863.40 p99 25670.78 ms gen-host CPU 21%
+[14:20:09]   rate_window/R8000/q1/r3: sent 200001 recv [202] lost [199799] p50 n/a p99 n/a ms gen-host CPU 15%
+[14:20:51]   rate_window/R8000/q0/r3: sent 200001 recv [200001] lost [0] p50 1392.83 p99 2380.38 ms gen-host CPU 23%
+[14:21:01] === phase burst_raisedfs
+[14:21:01] burst_raisedfs: rep 1/20 (restarting emqx)
+[14:22:19]   burst_raisedfs/raisedfs/q0/r1: sent 10010 recv [10010] lost [0] p50 968.68 p99 1560.45 ms gen-host CPU 2%
+[14:22:57]   burst_raisedfs/raisedfs/q1/r1: sent 10010 recv [10010] lost [0] p50 2275.64 p99 3071.47 ms gen-host CPU 4%
+[14:23:36]   burst_raisedfs/raisedfs/q2/r1: sent 10010 recv [10010] lost [0] p50 4590.06 p99 5869.69 ms gen-host CPU 8%
+[14:23:44] burst_raisedfs: rep 2/20 (restarting emqx)
+[14:25:02]   burst_raisedfs/raisedfs/q2/r2: sent 10010 recv [10010] lost [0] p50 4221.29 p99 5692.09 ms gen-host CPU 6%
+[14:25:40]   burst_raisedfs/raisedfs/q1/r2: sent 10010 recv [10010] lost [0] p50 2317.17 p99 3284.47 ms gen-host CPU 4%
+[14:26:18]   burst_raisedfs/raisedfs/q0/r2: sent 10010 recv [10010] lost [0] p50 868.82 p99 1620.02 ms gen-host CPU 2%
+[14:26:27] burst_raisedfs: rep 3/20 (restarting emqx)
+[14:27:45]   burst_raisedfs/raisedfs/q0/r3: sent 10010 recv [10010] lost [0] p50 660.80 p99 1211.92 ms gen-host CPU 2%
+[14:28:23]   burst_raisedfs/raisedfs/q2/r3: sent 10010 recv [10010] lost [0] p50 3963.44 p99 5563.23 ms gen-host CPU 6%
+[14:29:02]   burst_raisedfs/raisedfs/q1/r3: sent 10010 recv [10010] lost [0] p50 2380.95 p99 3287.28 ms gen-host CPU 4%
+[14:29:10] burst_raisedfs: rep 4/20 (restarting emqx)
+[14:30:28]   burst_raisedfs/raisedfs/q1/r4: sent 10010 recv [10010] lost [0] p50 2429.73 p99 3098.99 ms gen-host CPU 4%
+[14:31:06]   burst_raisedfs/raisedfs/q2/r4: sent 10010 recv [10010] lost [0] p50 5094.68 p99 6343.28 ms gen-host CPU 7%
+[14:31:44]   burst_raisedfs/raisedfs/q0/r4: sent 10010 recv [10010] lost [0] p50 814.42 p99 1537.97 ms gen-host CPU 2%
+[14:31:52] burst_raisedfs: rep 5/20 (restarting emqx)
+[14:33:11]   burst_raisedfs/raisedfs/q2/r5: sent 10010 recv [10010] lost [0] p50 4401.25 p99 5610.84 ms gen-host CPU 6%
+[14:33:50]   burst_raisedfs/raisedfs/q0/r5: sent 10010 recv [10010] lost [0] p50 745.53 p99 1307.24 ms gen-host CPU 3%
+[14:34:28]   burst_raisedfs/raisedfs/q1/r5: sent 10010 recv [10010] lost [0] p50 2306.90 p99 3135.06 ms gen-host CPU 4%
+[14:34:36] burst_raisedfs: rep 6/20 (restarting emqx)
+[14:35:55]   burst_raisedfs/raisedfs/q0/r6: sent 10010 recv [10010] lost [0] p50 885.29 p99 1527.26 ms gen-host CPU 2%
+[14:36:33]   burst_raisedfs/raisedfs/q1/r6: sent 10010 recv [10010] lost [0] p50 2310.62 p99 3359.98 ms gen-host CPU 4%
+[14:37:11]   burst_raisedfs/raisedfs/q2/r6: sent 10010 recv [10010] lost [0] p50 3693.28 p99 5271.70 ms gen-host CPU 6%
+[14:37:19] burst_raisedfs: rep 7/20 (restarting emqx)
+[14:38:38]   burst_raisedfs/raisedfs/q1/r7: sent 10010 recv [10010] lost [0] p50 2094.21 p99 3156.29 ms gen-host CPU 4%
+[14:39:16]   burst_raisedfs/raisedfs/q0/r7: sent 10010 recv [10010] lost [0] p50 761.00 p99 1314.45 ms gen-host CPU 2%
+[14:39:54]   burst_raisedfs/raisedfs/q2/r7: sent 10010 recv [10010] lost [0] p50 4241.38 p99 5613.60 ms gen-host CPU 6%
+[14:40:03] burst_raisedfs: rep 8/20 (restarting emqx)
+[14:41:21]   burst_raisedfs/raisedfs/q2/r8: sent 10010 recv [10010] lost [0] p50 4418.61 p99 5976.18 ms gen-host CPU 6%
+[14:41:59]   burst_raisedfs/raisedfs/q0/r8: sent 10010 recv [10010] lost [0] p50 664.77 p99 1207.30 ms gen-host CPU 2%
+[14:42:37]   burst_raisedfs/raisedfs/q1/r8: sent 10010 recv [10010] lost [0] p50 2392.64 p99 3195.09 ms gen-host CPU 4%
+[14:42:46] burst_raisedfs: rep 9/20 (restarting emqx)
+[14:44:04]   burst_raisedfs/raisedfs/q1/r9: sent 10010 recv [10010] lost [0] p50 2348.35 p99 3155.24 ms gen-host CPU 4%
+[14:44:42]   burst_raisedfs/raisedfs/q2/r9: sent 10010 recv [10010] lost [0] p50 3681.00 p99 5014.83 ms gen-host CPU 6%
+[14:45:20]   burst_raisedfs/raisedfs/q0/r9: sent 10010 recv [10010] lost [0] p50 904.97 p99 1434.56 ms gen-host CPU 2%
+[14:45:28] burst_raisedfs: rep 10/20 (restarting emqx)
+[14:46:47]   burst_raisedfs/raisedfs/q1/r10: sent 10010 recv [10010] lost [0] p50 2162.48 p99 3006.17 ms gen-host CPU 6%
+[14:47:25]   burst_raisedfs/raisedfs/q0/r10: sent 10010 recv [10010] lost [0] p50 628.92 p99 1230.07 ms gen-host CPU 2%
+[14:48:03]   burst_raisedfs/raisedfs/q2/r10: sent 10010 recv [10010] lost [0] p50 4271.96 p99 6088.89 ms gen-host CPU 7%
+[14:48:11] burst_raisedfs: rep 11/20 (restarting emqx)
+[14:49:29]   burst_raisedfs/raisedfs/q1/r11: sent 10010 recv [10010] lost [0] p50 2352.45 p99 3442.96 ms gen-host CPU 4%
+[14:50:07]   burst_raisedfs/raisedfs/q2/r11: sent 10010 recv [10010] lost [0] p50 4050.08 p99 5691.38 ms gen-host CPU 7%
+[14:50:46]   burst_raisedfs/raisedfs/q0/r11: sent 10010 recv [10010] lost [0] p50 739.03 p99 1282.71 ms gen-host CPU 2%
+[14:50:54] burst_raisedfs: rep 12/20 (restarting emqx)
+[14:52:13]   burst_raisedfs/raisedfs/q0/r12: sent 10010 recv [10010] lost [0] p50 873.75 p99 1508.92 ms gen-host CPU 2%
+[14:52:51]   burst_raisedfs/raisedfs/q2/r12: sent 10010 recv [10010] lost [0] p50 6526.09 p99 8149.21 ms gen-host CPU 7%
+[14:53:29]   burst_raisedfs/raisedfs/q1/r12: sent 10010 recv [10010] lost [0] p50 2054.02 p99 2750.89 ms gen-host CPU 3%
+[14:53:37] burst_raisedfs: rep 13/20 (restarting emqx)
+[14:54:55]   burst_raisedfs/raisedfs/q0/r13: sent 10010 recv [10010] lost [0] p50 748.05 p99 1292.27 ms gen-host CPU 2%
+[14:55:33]   burst_raisedfs/raisedfs/q2/r13: sent 10010 recv [10010] lost [0] p50 4695.69 p99 6175.52 ms gen-host CPU 7%
+[14:56:12]   burst_raisedfs/raisedfs/q1/r13: sent 10010 recv [10010] lost [0] p50 2355.76 p99 3183.45 ms gen-host CPU 4%
+[14:56:20] burst_raisedfs: rep 14/20 (restarting emqx)
+[14:57:38]   burst_raisedfs/raisedfs/q2/r14: sent 10010 recv [10010] lost [0] p50 4130.24 p99 5760.32 ms gen-host CPU 6%
+[14:58:17]   burst_raisedfs/raisedfs/q1/r14: sent 10010 recv [10010] lost [0] p50 2321.67 p99 3153.44 ms gen-host CPU 3%
+[14:58:55]   burst_raisedfs/raisedfs/q0/r14: sent 10010 recv [10010] lost [0] p50 881.45 p99 1557.19 ms gen-host CPU 2%
+[14:59:03] burst_raisedfs: rep 15/20 (restarting emqx)
+[15:00:22]   burst_raisedfs/raisedfs/q1/r15: sent 10010 recv [10010] lost [0] p50 2169.84 p99 2952.82 ms gen-host CPU 4%
+[15:01:00]   burst_raisedfs/raisedfs/q2/r15: sent 10010 recv [10010] lost [0] p50 3942.58 p99 5556.76 ms gen-host CPU 7%
+[15:01:38]   burst_raisedfs/raisedfs/q0/r15: sent 10010 recv [10010] lost [0] p50 769.75 p99 1337.10 ms gen-host CPU 2%
+[15:01:47] burst_raisedfs: rep 16/20 (restarting emqx)
+[15:03:05]   burst_raisedfs/raisedfs/q2/r16: sent 10010 recv [10010] lost [0] p50 3958.24 p99 5334.66 ms gen-host CPU 6%
+[15:03:43]   burst_raisedfs/raisedfs/q1/r16: sent 10010 recv [10010] lost [0] p50 2146.02 p99 3338.62 ms gen-host CPU 4%
+[15:04:21]   burst_raisedfs/raisedfs/q0/r16: sent 10010 recv [10010] lost [0] p50 755.48 p99 1354.20 ms gen-host CPU 2%
+[15:04:30] burst_raisedfs: rep 17/20 (restarting emqx)
+[15:05:48]   burst_raisedfs/raisedfs/q0/r17: sent 10010 recv [10010] lost [0] p50 885.45 p99 1425.43 ms gen-host CPU 2%
+[15:06:27]   burst_raisedfs/raisedfs/q1/r17: sent 10010 recv [10010] lost [0] p50 2251.06 p99 3005.58 ms gen-host CPU 4%
+[15:07:05]   burst_raisedfs/raisedfs/q2/r17: sent 10010 recv [10010] lost [0] p50 3795.74 p99 5366.70 ms gen-host CPU 7%
+[15:07:13] burst_raisedfs: rep 18/20 (restarting emqx)
+[15:08:32]   burst_raisedfs/raisedfs/q1/r18: sent 10010 recv [10010] lost [0] p50 2262.76 p99 3028.27 ms gen-host CPU 4%
+[15:09:10]   burst_raisedfs/raisedfs/q2/r18: sent 10010 recv [10010] lost [0] p50 3943.26 p99 5724.79 ms gen-host CPU 7%
+[15:09:48]   burst_raisedfs/raisedfs/q0/r18: sent 10010 recv [10010] lost [0] p50 923.99 p99 1359.23 ms gen-host CPU 2%
+[15:09:57] burst_raisedfs: rep 19/20 (restarting emqx)
+[15:11:15]   burst_raisedfs/raisedfs/q0/r19: sent 10010 recv [10010] lost [0] p50 740.49 p99 1348.80 ms gen-host CPU 2%
+[15:11:53]   burst_raisedfs/raisedfs/q1/r19: sent 10010 recv [10010] lost [0] p50 2114.44 p99 2951.99 ms gen-host CPU 4%
+[15:12:31]   burst_raisedfs/raisedfs/q2/r19: sent 10010 recv [10010] lost [0] p50 4303.41 p99 5721.99 ms gen-host CPU 7%
+[15:12:40] burst_raisedfs: rep 20/20 (restarting emqx)
+[15:13:58]   burst_raisedfs/raisedfs/q1/r20: sent 10010 recv [10010] lost [0] p50 2590.02 p99 3504.18 ms gen-host CPU 4%
+[15:14:37]   burst_raisedfs/raisedfs/q0/r20: sent 10010 recv [10010] lost [0] p50 682.77 p99 1270.63 ms gen-host CPU 2%
+[15:15:15]   burst_raisedfs/raisedfs/q2/r20: sent 10010 recv [10010] lost [0] p50 4394.36 p99 5784.89 ms gen-host CPU 7%
+[15:15:25] === phase brokers_board
+[15:15:25] brokers/mosquitto: rep 1/3 (restarting mosquitto)
+[15:16:04]   brokers/mosquitto/R1000/q1/r1: sent 25000 recv [25000] lost [0] p50 9.11 p99 16.83 ms gen-host CPU 9%
+[15:16:41]   brokers/mosquitto/R1000/q0/r1: sent 25000 recv [25000] lost [0] p50 9.20 p99 16.58 ms gen-host CPU 10%
+[15:17:31]   brokers/mosquitto/R1000/q2/r1: sent 25000 recv [19715] lost [5285] p50 1364.30 p99 1405.71 ms gen-host CPU 8%
+[15:18:08]   brokers/mosquitto/R4000/q0/r1: sent 100000 recv [100000] lost [0] p50 12.18 p99 25.17 ms gen-host CPU 14%
+[15:18:59]   brokers/mosquitto/R4000/q2/r1: sent 100001 recv [3861] lost [96140] p50 8224.44 p99 9145.15 ms gen-host CPU 15%
+[15:19:49]   brokers/mosquitto/R4000/q1/r1: sent 100001 recv [29856] lost [70145] p50 879.95 p99 1020.18 ms gen-host CPU 12%
+[15:20:41]   brokers/mosquitto/R16000/q0/r1: sent 400000 recv [86833] lost [313167] p50 1928.01 p99 3746.73 ms gen-host CPU 16%
+[15:21:32]   brokers/mosquitto/R16000/q1/r1: sent 400000 recv [5087] lost [394913] p50 6476.35 p99 6616.95 ms gen-host CPU 16%
+[15:22:24]   brokers/mosquitto/R16000/q2/r1: sent 400000 recv [5083] lost [394917] p50 9265.41 p99 10990.27 ms gen-host CPU 18%
+[15:23:01]   brokers/mosquitto/burst/q1/r1: sent 10010 recv [1614] lost [8396] p50 1688.21 p99 1981.01 ms gen-host CPU 3%
+[15:23:38]   brokers/mosquitto/burst/q2/r1: sent 10010 recv [1366] lost [8644] p50 2732.16 p99 3270.60 ms gen-host CPU 4%
+[15:24:15]   brokers/mosquitto/burst/q0/r1: sent 10010 recv [6329] lost [3681] p50 616.57 p99 1232.97 ms gen-host CPU 2%
+[15:24:23] brokers/mosquitto: rep 2/3 (restarting mosquitto)
+[15:25:16]   brokers/mosquitto/R1000/q2/r2: sent 25001 recv [19716] lost [5285] p50 1362.38 p99 1439.88 ms gen-host CPU 8%
+[15:25:53]   brokers/mosquitto/R1000/q0/r2: sent 25000 recv [25000] lost [0] p50 9.27 p99 16.16 ms gen-host CPU 10%
+[15:26:29]   brokers/mosquitto/R1000/q1/r2: sent 25000 recv [25000] lost [0] p50 9.03 p99 16.48 ms gen-host CPU 9%
+[15:27:20]   brokers/mosquitto/R4000/q2/r2: sent 100001 recv [3858] lost [96143] p50 8798.99 p99 9298.51 ms gen-host CPU 14%
+[15:28:10]   brokers/mosquitto/R4000/q1/r2: sent 100000 recv [30375] lost [69625] p50 881.54 p99 954.95 ms gen-host CPU 13%
+[15:28:47]   brokers/mosquitto/R4000/q0/r2: sent 100001 recv [100001] lost [0] p50 11.89 p99 25.55 ms gen-host CPU 14%
+[15:29:39]   brokers/mosquitto/R16000/q0/r2: sent 400000 recv [84963] lost [315037] p50 1818.44 p99 6887.29 ms gen-host CPU 16%
+[15:30:30]   brokers/mosquitto/R16000/q1/r2: sent 400001 recv [5121] lost [394880] p50 6460.05 p99 6649.85 ms gen-host CPU 16%
+[15:31:21]   brokers/mosquitto/R16000/q2/r2: sent 400000 recv [5099] lost [394901] p50 10721.03 p99 12475.36 ms gen-host CPU 19%
+[15:31:58]   brokers/mosquitto/burst/q1/r2: sent 10010 recv [1685] lost [8325] p50 1700.55 p99 2066.31 ms gen-host CPU 2%
+[15:32:37]   brokers/mosquitto/burst/q2/r2: sent 10010 recv [2231] lost [7779] p50 2882.41 p99 3546.98 ms gen-host CPU 4%
+[15:33:14]   brokers/mosquitto/burst/q0/r2: sent 10010 recv [4411] lost [5599] p50 712.43 p99 1288.15 ms gen-host CPU 2%
+[15:33:22] brokers/mosquitto: rep 3/3 (restarting mosquitto)
+[15:34:15]   brokers/mosquitto/R1000/q2/r3: sent 25000 recv [19100] lost [5900] p50 1394.89 p99 1677.00 ms gen-host CPU 8%
+[15:34:52]   brokers/mosquitto/R1000/q1/r3: sent 25000 recv [25000] lost [0] p50 9.09 p99 17.05 ms gen-host CPU 10%
+[15:35:29]   brokers/mosquitto/R1000/q0/r3: sent 25000 recv [25000] lost [0] p50 9.30 p99 17.17 ms gen-host CPU 10%
+[15:36:19]   brokers/mosquitto/R4000/q1/r3: sent 100001 recv [30093] lost [69908] p50 890.55 p99 949.11 ms gen-host CPU 13%
+[15:37:10]   brokers/mosquitto/R4000/q2/r3: sent 100000 recv [3780] lost [96220] p50 9074.61 p99 10092.80 ms gen-host CPU 14%
+[15:37:47]   brokers/mosquitto/R4000/q0/r3: sent 100000 recv [100000] lost [0] p50 11.05 p99 26.39 ms gen-host CPU 14%
+[15:38:38]   brokers/mosquitto/R16000/q2/r3: sent 400000 recv [5106] lost [394894] p50 10429.68 p99 12457.21 ms gen-host CPU 19%
+[15:39:29]   brokers/mosquitto/R16000/q1/r3: sent 400000 recv [5116] lost [394884] p50 6439.60 p99 6569.16 ms gen-host CPU 16%
+[15:40:21]   brokers/mosquitto/R16000/q0/r3: sent 400000 recv [71610] lost [328390] p50 2620.00 p99 3856.41 ms gen-host CPU 16%
+[15:40:58]   brokers/mosquitto/burst/q1/r3: sent 10010 recv [1305] lost [8705] p50 1915.32 p99 2097.48 ms gen-host CPU 3%
+[15:41:35]   brokers/mosquitto/burst/q0/r3: sent 10010 recv [5804] lost [4206] p50 656.39 p99 1261.74 ms gen-host CPU 2%
+[15:42:13]   brokers/mosquitto/burst/q2/r3: sent 10010 recv [1822] lost [8188] p50 2907.70 p99 3591.63 ms gen-host CPU 3%
+[15:42:23] brokers/nanomq: rep 1/3 (restarting nanomq)
+[15:43:01]   brokers/nanomq/R1000/q1/r1: sent 25000 recv [25000] lost [0] p50 7.38 p99 13.63 ms gen-host CPU 10%
+[15:43:38]   brokers/nanomq/R1000/q0/r1: sent 25000 recv [25000] lost [0] p50 6.87 p99 12.70 ms gen-host CPU 10%
+[15:44:15]   brokers/nanomq/R1000/q2/r1: sent 25000 recv [25000] lost [0] p50 11.68 p99 20.69 ms gen-host CPU 17%
+[15:45:06]   brokers/nanomq/R4000/q2/r1: sent 100000 recv [69507] lost [30493] p50 6802.90 p99 11867.43 ms gen-host CPU 17%
+[15:45:42]   brokers/nanomq/R4000/q0/r1: sent 100001 recv [100001] lost [0] p50 216.54 p99 510.63 ms gen-host CPU 17%
+[15:46:19]   brokers/nanomq/R4000/q1/r1: sent 100001 recv [100001] lost [0] p50 195.81 p99 460.13 ms gen-host CPU 23%
+[15:47:10]   brokers/nanomq/R16000/q2/r1: sent 400000 recv [87541] lost [312459] p50 25472.20 p99 32076.83 ms gen-host CPU 23%
+[15:48:07]   brokers/nanomq/R16000/q0/r1: sent 400001 recv [130334] lost [269667] p50 15368.25 p99 25961.79 ms gen-host CPU 17%
+[15:48:58]   brokers/nanomq/R16000/q1/r1: sent 400001 recv [138635] lost [261366] p50 17697.22 p99 26199.20 ms gen-host CPU 24%
+[15:49:37]   brokers/nanomq/burst/q1/r1: sent 10010 recv [6341] lost [3669] p50 1746.78 p99 2519.88 ms gen-host CPU 3%
+[15:50:14]   brokers/nanomq/burst/q2/r1: sent 10010 recv [4856] lost [5154] p50 2881.60 p99 3465.31 ms gen-host CPU 5%
+[15:50:51]   brokers/nanomq/burst/q0/r1: sent 10010 recv [7876] lost [2134] p50 900.84 p99 1594.45 ms gen-host CPU 2%
+[15:51:00] brokers/nanomq: rep 2/3 (restarting nanomq)
+[15:51:39]   brokers/nanomq/R1000/q0/r2: sent 25000 recv [25000] lost [0] p50 6.48 p99 11.50 ms gen-host CPU 10%
+[15:52:16]   brokers/nanomq/R1000/q2/r2: sent 25001 recv [25001] lost [0] p50 9.55 p99 16.14 ms gen-host CPU 19%
+[15:52:53]   brokers/nanomq/R1000/q1/r2: sent 25000 recv [25000] lost [0] p50 6.87 p99 12.36 ms gen-host CPU 12%
+[15:53:30]   brokers/nanomq/R4000/q1/r2: sent 100000 recv [100000] lost [0] p50 198.05 p99 461.67 ms gen-host CPU 23%
+[15:54:07]   brokers/nanomq/R4000/q0/r2: sent 100001 recv [100001] lost [0] p50 197.32 p99 450.83 ms gen-host CPU 19%
+[15:54:58]   brokers/nanomq/R4000/q2/r2: sent 100000 recv [79047] lost [20953] p50 3104.46 p99 9607.12 ms gen-host CPU 16%
+[15:55:49]   brokers/nanomq/R16000/q1/r2: sent 400000 recv [131599] lost [268401] p50 19085.73 p99 25302.08 ms gen-host CPU 24%
+[15:56:45]   brokers/nanomq/R16000/q0/r2: sent 400000 recv [129079] lost [270921] p50 15013.71 p99 25314.75 ms gen-host CPU 18%
+[15:57:36]   brokers/nanomq/R16000/q2/r2: sent 400001 recv [63510] lost [336491] p50 26469.62 p99 32084.20 ms gen-host CPU 25%
+[15:58:13]   brokers/nanomq/burst/q2/r2: sent 10010 recv [10010] lost [0] p50 1835.69 p99 3411.04 ms gen-host CPU 5%
+[15:58:50]   brokers/nanomq/burst/q0/r2: sent 10010 recv [6822] lost [3188] p50 936.67 p99 1258.30 ms gen-host CPU 2%
+[15:59:27]   brokers/nanomq/burst/q1/r2: sent 10010 recv [7194] lost [2816] p50 1607.07 p99 2408.24 ms gen-host CPU 3%
+[15:59:35] brokers/nanomq: rep 3/3 (restarting nanomq)
+[16:00:14]   brokers/nanomq/R1000/q2/r3: sent 25001 recv [25001] lost [0] p50 9.50 p99 16.51 ms gen-host CPU 15%
+[16:00:51]   brokers/nanomq/R1000/q1/r3: sent 25000 recv [25000] lost [0] p50 6.94 p99 12.66 ms gen-host CPU 10%
+[16:01:28]   brokers/nanomq/R1000/q0/r3: sent 25000 recv [25000] lost [0] p50 6.40 p99 11.22 ms gen-host CPU 9%
+[16:02:05]   brokers/nanomq/R4000/q1/r3: sent 100000 recv [100000] lost [0] p50 212.90 p99 501.63 ms gen-host CPU 23%
+[16:02:55]   brokers/nanomq/R4000/q2/r3: sent 100000 recv [56442] lost [43558] p50 4443.44 p99 7996.87 ms gen-host CPU 15%
+[16:03:32]   brokers/nanomq/R4000/q0/r3: sent 100001 recv [100001] lost [0] p50 201.51 p99 450.51 ms gen-host CPU 17%
+[16:04:23]   brokers/nanomq/R16000/q1/r3: sent 400000 recv [138423] lost [261577] p50 17043.20 p99 25617.45 ms gen-host CPU 23%
+[16:05:19]   brokers/nanomq/R16000/q0/r3: sent 400001 recv [118150] lost [281851] p50 15905.31 p99 26010.79 ms gen-host CPU 18%
+[16:06:10]   brokers/nanomq/R16000/q2/r3: sent 400000 recv [80862] lost [319138] p50 27658.50 p99 32499.30 ms gen-host CPU 24%
+[16:06:47]   brokers/nanomq/burst/q0/r3: sent 10010 recv [7847] lost [2163] p50 903.91 p99 1579.66 ms gen-host CPU 2%
+[16:07:24]   brokers/nanomq/burst/q2/r3: sent 10010 recv [3943] lost [6067] p50 3585.34 p99 3755.08 ms gen-host CPU 4%
+[16:08:01]   brokers/nanomq/burst/q1/r3: sent 10010 recv [4853] lost [5157] p50 2046.12 p99 2518.88 ms gen-host CPU 4%
+[16:08:12] finished. Now run:  python3 run.py package
+[16:58:44] starting phases: endurance
+[16:58:44] === phase endurance
+[16:58:44] endurance: rep 1/1 (restarting emqx)
+[17:20:10]   endurance/cap/q2/r1: sent 605000 recv [605000] lost [0] p50 7.12 p99 12.65 ms gen-host CPU 12%
+[17:42:09]   endurance/cap/q1/r1: sent 2420001 recv [2279833] lost [140168] p50 10.03 p99 406.67 ms gen-host CPU 18%
+[18:03:52]   endurance/cap/q0/r1: sent 2420001 recv [2420001] lost [0] p50 8.17 p99 16.00 ms gen-host CPU 13%
+[18:04:03] finished. Now run:  python3 run.py package
+[18:09:25] starting phases: wifi_bg_ext
+[18:09:25] === phase wifi_bg_ext
+[18:09:25] wifi_bg/bg0: rep 1/3 (restarting emqx)
+[18:10:54]   wifi_bg/bg0/R1000/q2/r1: sent 25000 recv [23955] lost [1045] p50 10.98 p99 444.00 ms gen-host CPU 10%
+[18:11:31]   wifi_bg/bg0/R1000/q0/r1: sent 25001 recv [25001] lost [0] p50 6.94 p99 12.72 ms gen-host CPU 9%
+[18:12:09]   wifi_bg/bg0/R1000/q1/r1: sent 25000 recv [25000] lost [0] p50 7.36 p99 13.01 ms gen-host CPU 12%
+[18:13:02]   wifi_bg/bg0/R2000/q2/r1: sent 50000 recv [22056] lost [27944] p50 1159.55 p99 1365.25 ms gen-host CPU 14%
+[18:13:40]   wifi_bg/bg0/R2000/q1/r1: sent 50001 recv [50001] lost [0] p50 10.40 p99 32.75 ms gen-host CPU 19%
+[18:14:18]   wifi_bg/bg0/R2000/q0/r1: sent 50001 recv [50001] lost [0] p50 8.34 p99 16.23 ms gen-host CPU 13%
+[18:14:57]   wifi_bg/bg0/burst/q2/r1: sent 10010 recv [1818] lost [8192] p50 3706.83 p99 4556.55 ms gen-host CPU 7%
+[18:15:36]   wifi_bg/bg0/burst/q1/r1: sent 10010 recv [1174] lost [8836] p50 2123.17 p99 2292.09 ms gen-host CPU 5%
+[18:16:14]   wifi_bg/bg0/burst/q0/r1: sent 10010 recv [7818] lost [2192] p50 643.96 p99 1278.97 ms gen-host CPU 2%
+[18:16:22] wifi_bg/bg0: rep 2/3 (restarting emqx)
+[18:17:28]   wifi_bg/bg0/R1000/q0/r2: sent 25000 recv [25000] lost [0] p50 6.87 p99 12.04 ms gen-host CPU 11%
+[18:18:06]   wifi_bg/bg0/R1000/q1/r2: sent 25001 recv [25001] lost [0] p50 7.28 p99 12.86 ms gen-host CPU 12%
+[18:18:44]   wifi_bg/bg0/R1000/q2/r2: sent 25000 recv [25000] lost [0] p50 10.84 p99 45.66 ms gen-host CPU 15%
+[18:19:22]   wifi_bg/bg0/R2000/q0/r2: sent 50000 recv [50000] lost [0] p50 8.34 p99 17.08 ms gen-host CPU 12%
+[18:20:01]   wifi_bg/bg0/R2000/q1/r2: sent 50000 recv [50000] lost [0] p50 9.88 p99 19.74 ms gen-host CPU 18%
+[18:20:53]   wifi_bg/bg0/R2000/q2/r2: sent 50000 recv [22344] lost [27656] p50 1155.47 p99 1251.57 ms gen-host CPU 14%
+[18:21:31]   wifi_bg/bg0/burst/q0/r2: sent 10010 recv [10010] lost [0] p50 819.59 p99 1370.45 ms gen-host CPU 2%
+[18:22:10]   wifi_bg/bg0/burst/q1/r2: sent 10010 recv [1848] lost [8162] p50 2158.76 p99 3283.74 ms gen-host CPU 4%
+[18:22:48]   wifi_bg/bg0/burst/q2/r2: sent 10010 recv [1768] lost [8242] p50 3561.18 p99 4254.56 ms gen-host CPU 5%
+[18:22:57] wifi_bg/bg0: rep 3/3 (restarting emqx)
+[18:24:03]   wifi_bg/bg0/R1000/q1/r3: sent 25001 recv [25001] lost [0] p50 7.39 p99 13.34 ms gen-host CPU 13%
+[18:24:41]   wifi_bg/bg0/R1000/q2/r3: sent 25001 recv [25001] lost [0] p50 10.50 p99 18.50 ms gen-host CPU 17%
+[18:25:19]   wifi_bg/bg0/R1000/q0/r3: sent 25001 recv [25001] lost [0] p50 6.97 p99 12.25 ms gen-host CPU 12%
+[18:26:11]   wifi_bg/bg0/R2000/q2/r3: sent 50000 recv [22370] lost [27630] p50 1174.12 p99 1246.67 ms gen-host CPU 14%
+[18:26:49]   wifi_bg/bg0/R2000/q0/r3: sent 50000 recv [50000] lost [0] p50 8.38 p99 15.29 ms gen-host CPU 12%
+[18:27:28]   wifi_bg/bg0/R2000/q1/r3: sent 50000 recv [50000] lost [0] p50 9.94 p99 19.02 ms gen-host CPU 18%
+[18:28:07]   wifi_bg/bg0/burst/q1/r3: sent 10010 recv [1218] lost [8792] p50 1708.98 p99 2222.42 ms gen-host CPU 4%
+[18:28:45]   wifi_bg/bg0/burst/q2/r3: sent 10010 recv [1666] lost [8344] p50 3684.58 p99 4229.99 ms gen-host CPU 5%
+[18:29:23]   wifi_bg/bg0/burst/q0/r3: sent 10010 recv [6727] lost [3283] p50 727.66 p99 1256.74 ms gen-host CPU 2%
+[18:29:33] finished. Now run:  python3 run.py package
+[18:30:26] starting phases: wifi_bg_ext
+[18:30:26] === phase wifi_bg_ext
+[18:30:26] wifi_bg/bg8: rep 1/3 (restarting emqx)
+[18:31:32]   wifi_bg/bg8/R1000/q0/r1: sent 25000 recv [25000] lost [0] p50 10.51 p99 21.60 ms gen-host CPU 13%
+[18:32:24]   wifi_bg/bg8/R1000/q2/r1: sent 25000 recv [16213] lost [8787] p50 1603.33 p99 1709.50 ms gen-host CPU 11%
+[18:33:02]   wifi_bg/bg8/R1000/q1/r1: sent 25001 recv [25001] lost [0] p50 11.54 p99 23.59 ms gen-host CPU 12%
+[18:33:55]   wifi_bg/bg8/R2000/q1/r1: sent 50000 recv [38291] lost [11709] p50 667.87 p99 797.77 ms gen-host CPU 11%
+[18:34:33]   wifi_bg/bg8/R2000/q0/r1: sent 50001 recv [50001] lost [0] p50 13.69 p99 29.58 ms gen-host CPU 12%
+[18:35:26]   wifi_bg/bg8/R2000/q2/r1: sent 50000 recv [2160] lost [47840] p50 9477.49 p99 20384.74 ms gen-host CPU 13%
+[18:36:08]   wifi_bg/bg8/burst/q0/r1: sent 10010 recv [10010] lost [0] p50 979.53 p99 1683.17 ms gen-host CPU 4%
+[18:36:49]   wifi_bg/bg8/burst/q1/r1: sent 10010 recv [1635] lost [8375] p50 2770.97 p99 3741.57 ms gen-host CPU 5%
+[18:37:30]   wifi_bg/bg8/burst/q2/r1: sent 10010 recv [1148] lost [8862] p50 4895.82 p99 5236.92 ms gen-host CPU 7%
+[18:37:39] wifi_bg/bg8: rep 2/3 (restarting emqx)
+[18:39:00]   wifi_bg/bg8/R1000/q2/r2: sent 25001 recv [16448] lost [8553] p50 1613.99 p99 1999.37 ms gen-host CPU 10%
+[18:39:37]   wifi_bg/bg8/R1000/q0/r2: sent 25001 recv [25001] lost [0] p50 10.36 p99 21.63 ms gen-host CPU 10%
+[18:40:15]   wifi_bg/bg8/R1000/q1/r2: sent 25000 recv [25000] lost [0] p50 12.15 p99 30.92 ms gen-host CPU 14%
+[18:41:08]   wifi_bg/bg8/R2000/q2/r2: sent 50001 recv [2247] lost [47754] p50 9873.39 p99 20382.78 ms gen-host CPU 12%
+[18:41:46]   wifi_bg/bg8/R2000/q0/r2: sent 50000 recv [50000] lost [0] p50 13.71 p99 30.08 ms gen-host CPU 11%
+[18:42:39]   wifi_bg/bg8/R2000/q1/r2: sent 50001 recv [39432] lost [10569] p50 648.25 p99 745.37 ms gen-host CPU 12%
+[18:43:27]   wifi_bg/bg8/burst/q2/r2: sent 10010 recv [1276] lost [8734] p50 4907.62 p99 7103.41 ms gen-host CPU 7%
+[18:44:08]   wifi_bg/bg8/burst/q0/r2: sent 10010 recv [10010] lost [0] p50 1145.07 p99 1636.01 ms gen-host CPU 5%
+[18:44:49]   wifi_bg/bg8/burst/q1/r2: sent 10010 recv [2211] lost [7799] p50 2659.61 p99 3220.67 ms gen-host CPU 5%
+[18:44:58] wifi_bg/bg8: rep 3/3 (restarting emqx)
+[18:46:06]   wifi_bg/bg8/R1000/q1/r3: sent 25000 recv [25000] lost [0] p50 11.40 p99 23.61 ms gen-host CPU 12%
+[18:46:44]   wifi_bg/bg8/R1000/q0/r3: sent 25001 recv [25001] lost [0] p50 10.51 p99 23.11 ms gen-host CPU 12%
+[18:47:36]   wifi_bg/bg8/R1000/q2/r3: sent 25001 recv [16623] lost [8378] p50 1604.79 p99 1690.85 ms gen-host CPU 10%
+[18:48:14]   wifi_bg/bg8/R2000/q0/r3: sent 50001 recv [50001] lost [0] p50 13.70 p99 28.83 ms gen-host CPU 14%
+[18:49:07]   wifi_bg/bg8/R2000/q2/r3: sent 50001 recv [2242] lost [47759] p50 11836.90 p99 20287.12 ms gen-host CPU 12%
+[18:50:00]   wifi_bg/bg8/R2000/q1/r3: sent 50000 recv [38782] lost [11218] p50 653.03 p99 734.33 ms gen-host CPU 11%
+[18:50:41]   wifi_bg/bg8/burst/q2/r3: sent 10010 recv [1426] lost [8584] p50 4822.71 p99 7048.91 ms gen-host CPU 7%
+[18:51:23]   wifi_bg/bg8/burst/q1/r3: sent 10010 recv [97] lost [9913] p50 937.89 p99 1826.30 ms gen-host CPU 5%
+[18:52:04]   wifi_bg/bg8/burst/q0/r3: sent 10010 recv [10010] lost [0] p50 1057.77 p99 1580.96 ms gen-host CPU 5%
+[18:52:14] finished. Now run:  python3 run.py package
+[18:53:32] starting phases: wifi_bg_ext
+[18:53:32] === phase wifi_bg_ext
+[18:53:32] wifi_bg/bg16: rep 1/3 (restarting emqx)
+[18:54:39]   wifi_bg/bg16/R1000/q0/r1: sent 25001 recv [25001] lost [0] p50 20.01 p99 77.76 ms gen-host CPU 12%
+[18:55:31]   wifi_bg/bg16/R1000/q2/r1: sent 25000 recv [2664] lost [22336] p50 10623.66 p99 18057.35 ms gen-host CPU 9%
+[18:56:24]   wifi_bg/bg16/R1000/q1/r1: sent 25001 recv [22732] lost [2269] p50 1072.91 p99 1484.58 ms gen-host CPU 9%
+[18:57:17]   wifi_bg/bg16/R2000/q2/r1: sent 50001 recv [2101] lost [47900] p50 12141.04 p99 24432.83 ms gen-host CPU 10%
+[18:57:57]   wifi_bg/bg16/R2000/q0/r1: sent 50001 recv [50001] lost [0] p50 366.22 p99 796.44 ms gen-host CPU 12%
+[18:58:50]   wifi_bg/bg16/R2000/q1/r1: sent 50000 recv [6209] lost [43791] p50 3977.04 p99 5621.91 ms gen-host CPU 10%
+[18:59:39]   wifi_bg/bg16/burst/q2/r1: sent 10010 recv [1795] lost [8215] p50 6713.29 p99 7835.97 ms gen-host CPU 8%
+[19:00:28]   wifi_bg/bg16/burst/q0/r1: sent 10010 recv [6222] lost [3788] p50 1916.40 p99 2267.82 ms gen-host CPU 5%
+[19:01:17]   wifi_bg/bg16/burst/q1/r1: sent 10010 recv [1833] lost [8177] p50 3645.93 p99 4173.53 ms gen-host CPU 7%
+[19:01:25] wifi_bg/bg16: rep 2/3 (restarting emqx)
+[19:02:47]   wifi_bg/bg16/R1000/q1/r2: sent 25000 recv [22347] lost [2653] p50 1132.38 p99 1722.92 ms gen-host CPU 8%
+[19:03:39]   wifi_bg/bg16/R1000/q2/r2: sent 25000 recv [2350] lost [22650] p50 10625.06 p99 19652.75 ms gen-host CPU 9%
+[19:04:18]   wifi_bg/bg16/R1000/q0/r2: sent 25000 recv [25000] lost [0] p50 20.01 p99 116.35 ms gen-host CPU 10%
+[19:05:11]   wifi_bg/bg16/R2000/q1/r2: sent 50000 recv [7501] lost [42499] p50 3569.41 p99 4796.46 ms gen-host CPU 11%
+[19:06:04]   wifi_bg/bg16/R2000/q2/r2: sent 50000 recv [2033] lost [47967] p50 12319.94 p99 23222.30 ms gen-host CPU 10%
+[19:06:44]   wifi_bg/bg16/R2000/q0/r2: sent 50000 recv [50000] lost [0] p50 376.11 p99 863.86 ms gen-host CPU 11%
+[19:07:33]   wifi_bg/bg16/burst/q2/r2: sent 10010 recv [2186] lost [7824] p50 6288.66 p99 8408.49 ms gen-host CPU 8%
+[19:08:21]   wifi_bg/bg16/burst/q1/r2: sent 10010 recv [1301] lost [8709] p50 4174.99 p99 4418.59 ms gen-host CPU 7%
+[19:09:11]   wifi_bg/bg16/burst/q0/r2: sent 10010 recv [6163] lost [3847] p50 1804.89 p99 2208.66 ms gen-host CPU 5%
+[19:09:20] wifi_bg/bg16: rep 3/3 (restarting emqx)
+[19:10:41]   wifi_bg/bg16/R1000/q1/r3: sent 25001 recv [23466] lost [1535] p50 1059.60 p99 1336.73 ms gen-host CPU 10%
+[19:11:34]   wifi_bg/bg16/R1000/q2/r3: sent 25001 recv [2568] lost [22433] p50 13785.72 p99 18112.65 ms gen-host CPU 10%
+[19:12:13]   wifi_bg/bg16/R1000/q0/r3: sent 25001 recv [25001] lost [0] p50 19.09 p99 50.48 ms gen-host CPU 10%
+[19:12:52]   wifi_bg/bg16/R2000/q0/r3: sent 50000 recv [50000] lost [0] p50 348.76 p99 799.18 ms gen-host CPU 11%
+[19:13:46]   wifi_bg/bg16/R2000/q1/r3: sent 50000 recv [8271] lost [41729] p50 3299.72 p99 4397.14 ms gen-host CPU 11%
+[19:14:39]   wifi_bg/bg16/R2000/q2/r3: sent 50001 recv [1979] lost [48022] p50 15058.70 p99 26138.06 ms gen-host CPU 10%
+[19:15:28]   wifi_bg/bg16/burst/q2/r3: sent 10010 recv [1945] lost [8065] p50 6416.91 p99 7645.42 ms gen-host CPU 7%
+[19:16:17]   wifi_bg/bg16/burst/q0/r3: sent 10010 recv [5286] lost [4724] p50 1377.58 p99 2155.12 ms gen-host CPU 5%
+[19:17:05]   wifi_bg/bg16/burst/q1/r3: sent 10010 recv [1090] lost [8920] p50 5534.24 p99 5810.53 ms gen-host CPU 7%
+[19:17:16] finished. Now run:  python3 run.py package
+[19:17:50] starting phases: pera_record coloc_pera
+[19:17:50] === phase pera_record
+[19:21:00] pera_record: PeraSwarm clients connected after 70 s: 11 ['client_378.5686689141342', 'client_393.9136958509257', 'client_403.7589636696761', 'client_654.0764737398122', 'client_712.211205950735', 'client_722.7921458684447', 'client_763.0619970626498', 'client_831.7614990225769', 'client_927.6524853271294', 'client_972.1035261856103', 'server_bf65f845']
+[19:32:11] pera_record: 0 messages in 600 s (0.0 msg/s)
+[19:32:11] === phase coloc_pera
+[19:32:11] coloc_pera/none: rep 1/3 (restarting emqx)
+[19:33:17]   coloc_pera/none/paced/q1/r1: sent 25000 recv [25000] lost [0] p50 7.29 p99 13.82 ms gen-host CPU 12%
+[19:33:55]   coloc_pera/none/paced/q0/r1: sent 25001 recv [25001] lost [0] p50 6.88 p99 13.32 ms gen-host CPU 11%
+[19:34:33]   coloc_pera/none/paced/q2/r1: sent 25001 recv [25001] lost [0] p50 10.65 p99 19.40 ms gen-host CPU 16%
+[19:35:11]   coloc_pera/none/burst/q2/r1: sent 10010 recv [1896] lost [8114] p50 3523.42 p99 4140.33 ms gen-host CPU 6%
+[19:35:49]   coloc_pera/none/burst/q1/r1: sent 10010 recv [1296] lost [8714] p50 2223.88 p99 2379.47 ms gen-host CPU 4%
+[19:36:28]   coloc_pera/none/burst/q0/r1: sent 10010 recv [10010] lost [0] p50 775.98 p99 1326.22 ms gen-host CPU 3%
+[19:36:36] coloc_pera/none: rep 2/3 (restarting emqx)
+[19:37:43]   coloc_pera/none/paced/q1/r2: sent 25000 recv [25000] lost [0] p50 7.26 p99 13.08 ms gen-host CPU 15%
+[19:38:21]   coloc_pera/none/paced/q0/r2: sent 25001 recv [25001] lost [0] p50 6.89 p99 14.77 ms gen-host CPU 10%
+[19:38:59]   coloc_pera/none/paced/q2/r2: sent 25001 recv [25001] lost [0] p50 11.77 p99 205.54 ms gen-host CPU 15%
+[19:39:37]   coloc_pera/none/burst/q2/r2: sent 10010 recv [2036] lost [7974] p50 3368.60 p99 4111.68 ms gen-host CPU 6%
+[19:40:15]   coloc_pera/none/burst/q1/r2: sent 10010 recv [1225] lost [8785] p50 2218.12 p99 2365.26 ms gen-host CPU 3%
+[19:40:53]   coloc_pera/none/burst/q0/r2: sent 10010 recv [5441] lost [4569] p50 644.51 p99 1279.21 ms gen-host CPU 2%
+[19:41:02] coloc_pera/none: rep 3/3 (restarting emqx)
+[19:42:09]   coloc_pera/none/paced/q1/r3: sent 25001 recv [25001] lost [0] p50 7.29 p99 13.29 ms gen-host CPU 12%
+[19:42:47]   coloc_pera/none/paced/q2/r3: sent 25000 recv [25000] lost [0] p50 10.61 p99 19.07 ms gen-host CPU 16%
+[19:43:24]   coloc_pera/none/paced/q0/r3: sent 25000 recv [25000] lost [0] p50 6.92 p99 12.57 ms gen-host CPU 10%
+[19:44:03]   coloc_pera/none/burst/q0/r3: sent 10010 recv [5472] lost [4538] p50 819.23 p99 1279.07 ms gen-host CPU 2%
+[19:44:41]   coloc_pera/none/burst/q1/r3: sent 10010 recv [1067] lost [8943] p50 2790.29 p99 2924.91 ms gen-host CPU 5%
+[19:45:19]   coloc_pera/none/burst/q2/r3: sent 10010 recv [1450] lost [8560] p50 3706.12 p99 3998.26 ms gen-host CPU 5%
+[19:45:31] coloc_pera/peraswarm: rep 1/3 (restarting emqx)
+[19:47:24] coloc_pera/peraswarm/r1: PeraSwarm clients connected after 61 s: 11 ['client_168.47599975850315', 'client_185.39576195460606', 'client_307.2832601063423', 'client_42.29227936121971', 'client_441.59094960624446', 'client_460.95951599106576', 'client_621.9187535259033', 'client_694.7069757169303', 'client_773.1026573920702', 'client_822.044558091152', 'server_e13f4c4d']
+[19:48:58]   coloc_pera/peraswarm/paced/q1/r1: sent 25000 recv [25000] lost [0] p50 7.70 p99 16.71 ms gen-host CPU 12%
+[19:49:36]   coloc_pera/peraswarm/paced/q0/r1: sent 25000 recv [25000] lost [0] p50 7.10 p99 12.62 ms gen-host CPU 11%
+[19:50:14]   coloc_pera/peraswarm/paced/q2/r1: sent 25001 recv [25001] lost [0] p50 10.98 p99 19.67 ms gen-host CPU 15%
+[19:50:53]   coloc_pera/peraswarm/burst/q1/r1: sent 10010 recv [1271] lost [8739] p50 2104.66 p99 2370.81 ms gen-host CPU 3%
+[19:51:32]   coloc_pera/peraswarm/burst/q2/r1: sent 10010 recv [1716] lost [8294] p50 3537.14 p99 4031.14 ms gen-host CPU 5%
+[19:52:10]   coloc_pera/peraswarm/burst/q0/r1: sent 10010 recv [4038] lost [5972] p50 816.28 p99 1215.68 ms gen-host CPU 2%
+[19:52:21] coloc_pera/peraswarm: rep 2/3 (restarting emqx)
+[19:54:16] coloc_pera/peraswarm/r2: PeraSwarm clients connected after 60 s: 11 ['client_14.544394420641371', 'client_203.45385391882564', 'client_218.28171100370852', 'client_349.65699426212126', 'client_565.133378471839', 'client_744.1600782967464', 'client_775.7833064994309', 'client_835.4594545475165', 'client_965.0813433565204', 'client_97.58008147882002', 'server_7952b7ad']
+[19:55:49]   coloc_pera/peraswarm/paced/q1/r2: sent 25000 recv [25000] lost [0] p50 7.51 p99 13.44 ms gen-host CPU 12%
+[19:56:27]   coloc_pera/peraswarm/paced/q2/r2: sent 25000 recv [25000] lost [0] p50 11.06 p99 40.75 ms gen-host CPU 15%
+[19:57:05]   coloc_pera/peraswarm/paced/q0/r2: sent 25001 recv [25001] lost [0] p50 7.08 p99 12.31 ms gen-host CPU 10%
+[19:57:43]   coloc_pera/peraswarm/burst/q0/r2: sent 10010 recv [5335] lost [4675] p50 932.39 p99 1240.89 ms gen-host CPU 3%
+[19:58:22]   coloc_pera/peraswarm/burst/q2/r2: sent 10010 recv [1620] lost [8390] p50 3775.54 p99 4071.93 ms gen-host CPU 6%
+[19:59:01]   coloc_pera/peraswarm/burst/q1/r2: sent 10010 recv [1239] lost [8771] p50 2302.69 p99 2705.93 ms gen-host CPU 3%
+[19:59:12] coloc_pera/peraswarm: rep 3/3 (restarting emqx)
+[20:01:07] coloc_pera/peraswarm/r3: PeraSwarm clients connected after 61 s: 11 ['client_127.70773756561582', 'client_144.42003781929324', 'client_164.1584813469231', 'client_172.69236059591532', 'client_269.4987178899838', 'client_335.27645183143164', 'client_349.85538067263946', 'client_443.39731549764025', 'client_503.8807180179666', 'client_878.4374711425017', 'server_e9741b49']
+[20:02:41]   coloc_pera/peraswarm/paced/q1/r3: sent 25001 recv [25001] lost [0] p50 7.58 p99 13.05 ms gen-host CPU 11%
+[20:03:19]   coloc_pera/peraswarm/paced/q2/r3: sent 25000 recv [25000] lost [0] p50 11.32 p99 57.18 ms gen-host CPU 15%
+[20:03:57]   coloc_pera/peraswarm/paced/q0/r3: sent 25000 recv [25000] lost [0] p50 7.11 p99 12.76 ms gen-host CPU 11%
+[20:04:36]   coloc_pera/peraswarm/burst/q1/r3: sent 10010 recv [1248] lost [8762] p50 2242.13 p99 2721.07 ms gen-host CPU 3%
+[20:05:15]   coloc_pera/peraswarm/burst/q0/r3: sent 10010 recv [5919] lost [4091] p50 720.96 p99 1310.62 ms gen-host CPU 2%
+[20:05:53]   coloc_pera/peraswarm/burst/q2/r3: sent 10010 recv [1504] lost [8506] p50 3848.80 p99 4556.42 ms gen-host CPU 6%
+[20:06:07] finished. Now run:  python3 run.py package

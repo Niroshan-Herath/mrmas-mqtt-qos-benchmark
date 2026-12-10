@@ -1,0 +1,55 @@
+{
+ "key": "brokers/nanomq/burst/q1/r2",
+ "started": 1796831935.4103358,
+ "broker_kind": "nanomq",
+ "broker_limits": "default",
+ "clock": {
+  "offset_ms": 587.256908416748,
+  "bound_ms": 592.3631191253662
+ },
+ "tcp_client_before": {
+  "InSegs": 23696235,
+  "OutSegs": 25512594,
+  "RetransSegs": 1241706
+ },
+ "tcp_broker_before": {
+  "InSegs": 6716084,
+  "OutSegs": 7747240,
+  "RetransSegs": 1676
+ },
+ "metrics_before": {},
+ "events": [
+  [
+   "release",
+   "1796831949884574956"
+  ],
+  [
+   "burst",
+   "0",
+   "0",
+   "1796831949884574956"
+  ],
+  [
+   "publish_end",
+   "1796831950799399961"
+  ],
+  [
+   "done",
+   "1796831965825458682"
+  ]
+ ],
+ "metrics_after": {},
+ "tcp_broker_after": {
+  "InSegs": 6716115,
+  "OutSegs": 7747270,
+  "RetransSegs": 1676
+ },
+ "tcp_client_after": {
+  "InSegs": 23714294,
+  "OutSegs": 25533526,
+  "RetransSegs": 1246401
+ },
+ "finished": 1796831967.3903012,
+ "returncode": 0,
+ "stderr": ""
+}

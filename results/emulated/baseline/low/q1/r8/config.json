@@ -1,0 +1,27 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 1,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 1,
+   "rate": 100,
+   "warmup_s": 0,
+   "duration_s": 0,
+   "start_s": 0.0,
+   "total": 100
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "clean_session": true,
+ "out_dir": "labresults/baseline/low/q1/r8",
+ "run_id": "baselinelowq1r8fa6b2"
+}

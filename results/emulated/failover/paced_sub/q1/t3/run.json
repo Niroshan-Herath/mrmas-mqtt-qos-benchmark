@@ -1,0 +1,27 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 1,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 1001,
+   "rate": 1001,
+   "warmup_s": 0,
+   "duration_s": 30,
+   "start_s": 0.0
+  }
+ ],
+ "clean_session": false,
+ "reconnect": true,
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "out_dir": "labresults/failover/paced_sub/q1/t3",
+ "run_id": "failoverpaced_subq1t31e6f1"
+}

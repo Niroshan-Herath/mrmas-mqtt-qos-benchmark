@@ -1,0 +1,28 @@
+{
+ "broker": "192.168.1.14:1883",
+ "bind_ip": "192.168.1.20",
+ "qos": 1,
+ "clean_session": true,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 1001,
+   "rate": 1001.0,
+   "warmup_s": 0,
+   "duration_s": 10,
+   "start_s": 0.0,
+   "total": 10010
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/home/orangepi/mqbench-results/paced_burst/spread10s/q1/r6",
+ "run_id": "pacedburstspread10sq1r6e0fd66"
+}

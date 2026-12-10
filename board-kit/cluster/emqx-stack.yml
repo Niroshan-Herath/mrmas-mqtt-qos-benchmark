@@ -1,0 +1,47 @@
+# Fallback two-node EMQX cluster for the failover phase, used only if the
+# Docker Swarm service named CLUSTER_SERVICE (config.env) does not exist.
+# If you already have the cluster from the original study, keep using it.
+# Deployed by run.py with:  docker stack deploy -c emqx-stack.yml mqb
+version: "3.8"
+services:
+  emqx:
+    image: emqx/emqx:5.8.0
+    entrypoint: ["/bin/sh", "-c"]
+    # Node name = this task's address on the overlay network, so that DNS
+    # discovery through tasks.emqx returns names the nodes actually use.
+    command:
+      - |
+        for i in $(seq 1 30); do
+          for ip in $(hostname -i); do
+            if getent ahostsv4 tasks.emqx | grep -q "^$$ip "; then export EMQX_HOST=$$ip; fi
+          done
+          [ -n "$$EMQX_HOST" ] && break; sleep 1
+        done
+        exec /usr/bin/docker-entrypoint.sh /opt/emqx/bin/emqx foreground
+    environment:
+      EMQX_NODE__COOKIE: mqbench-cluster-cookie
+      EMQX_CLUSTER__DISCOVERY_STRATEGY: dns
+      EMQX_CLUSTER__DNS__NAME: tasks.emqx
+      EMQX_CLUSTER__DNS__RECORD_TYPE: a
+      EMQX_API_KEY__BOOTSTRAP_FILE: /opt/emqx/etc/mqb_api_key.conf
+    configs:
+      - source: mqb_api_key
+        target: /opt/emqx/etc/mqb_api_key.conf
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+    networks: [emqxnet]
+    deploy:
+      replicas: 2
+      placement:
+        max_replicas_per_node: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+configs:
+  mqb_api_key:
+    file: ./api_key.conf
+networks:
+  emqxnet:
+    driver: overlay
+    attachable: true

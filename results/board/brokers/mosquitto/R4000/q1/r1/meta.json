@@ -1,0 +1,49 @@
+{
+ "key": "brokers/mosquitto/R4000/q1/r1",
+ "started": 1796829544.4713185,
+ "broker_kind": "mosquitto",
+ "broker_limits": "default",
+ "clock": {
+  "offset_ms": 524.5146751403809,
+  "bound_ms": 529.8417806625366
+ },
+ "tcp_client_before": {
+  "InSegs": 18860343,
+  "OutSegs": 19876824,
+  "RetransSegs": 1145599
+ },
+ "tcp_broker_before": {
+  "InSegs": 6709471,
+  "OutSegs": 7741176,
+  "RetransSegs": 1674
+ },
+ "metrics_before": {},
+ "events": [
+  [
+   "release",
+   "1796829548416082181"
+  ],
+  [
+   "publish_end",
+   "1796829573416614676"
+  ],
+  [
+   "done",
+   "1796829588447883892"
+  ]
+ ],
+ "metrics_after": {},
+ "tcp_broker_after": {
+  "InSegs": 6709505,
+  "OutSegs": 7741209,
+  "RetransSegs": 1674
+ },
+ "tcp_client_after": {
+  "InSegs": 18966043,
+  "OutSegs": 19987281,
+  "RetransSegs": 1145708
+ },
+ "finished": 1796829589.9570858,
+ "returncode": 0,
+ "stderr": ""
+}

@@ -1,0 +1,75 @@
+[07:54:12] starting phases: failover_board
+[07:54:12] === phase failover_board
+[07:55:03] failover_board: failover/paced/q0/t1: fresh cluster ready after 49 s
+[07:56:27]   failover/paced/q0/t1: sent 15000 recv [14989] lost [11] p50 5.74 p99 113.19 ms gen-host CPU 2%
+[07:57:28] failover_board: failover/paced/q0/t2: fresh cluster ready after 51 s
+[07:58:46]   failover/paced/q0/t2: sent 15001 recv [14739] lost [262] p50 6.56 p99 1072.63 ms gen-host CPU 2%
+[07:59:46] failover_board: failover/paced/q0/t3: fresh cluster ready after 50 s
+[08:01:00]   failover/paced/q0/t3: sent 15001 recv [14991] lost [10] p50 6.27 p99 1084.97 ms gen-host CPU 1%
+[08:02:01] failover_board: failover/paced/q0/t4: fresh cluster ready after 50 s
+[08:03:15]   failover/paced/q0/t4: sent 15000 recv [14739] lost [261] p50 6.43 p99 1093.22 ms gen-host CPU 2%
+[08:04:15] failover_board: failover/paced/q0/t5: fresh cluster ready after 50 s
+[08:05:29]   failover/paced/q0/t5: sent 15001 recv [14985] lost [16] p50 6.20 p99 941.19 ms gen-host CPU 2%
+[08:06:29] failover_board: failover/paced/q0/t6: fresh cluster ready after 50 s
+[08:07:41]   failover/paced/q0/t6: sent 15000 recv [14739] lost [261] p50 8.11 p99 1118.38 ms gen-host CPU 2%
+[08:08:42] failover_board: failover/paced/q1/t1: fresh cluster ready after 50 s
+[08:09:54]   failover/paced/q1/t1: sent 15001 recv [15001] lost [0] p50 7.33 p99 1136.33 ms gen-host CPU 3%
+[08:10:54] failover_board: failover/paced/q1/t2: fresh cluster ready after 50 s
+[08:12:07]   failover/paced/q1/t2: sent 15000 recv [14749] lost [251] p50 7.59 p99 1271.84 ms gen-host CPU 3%
+[08:13:03] failover_board: failover/paced/q1/t3: fresh cluster ready after 46 s
+[08:14:16]   failover/paced/q1/t3: sent 15001 recv [15001] lost [0] p50 6.82 p99 94.01 ms gen-host CPU 3%
+[08:15:16] failover_board: failover/paced/q1/t4: fresh cluster ready after 51 s
+[08:16:29]   failover/paced/q1/t4: sent 15001 recv [14752] lost [249] p50 6.89 p99 81.68 ms gen-host CPU 2%
+[08:17:30] failover_board: failover/paced/q1/t5: fresh cluster ready after 51 s
+[08:18:41]   failover/paced/q1/t5: sent 15001 recv [15001] lost [0] p50 7.35 p99 1348.83 ms gen-host CPU 2%
+[08:19:42] failover_board: failover/paced/q1/t6: fresh cluster ready after 51 s
+[08:20:54]   failover/paced/q1/t6: sent 15000 recv [14766] lost [234] p50 8.08 p99 1306.91 ms gen-host CPU 3%
+[08:21:49] failover_board: failover/paced/q2/t1: fresh cluster ready after 44 s
+[08:23:02]   failover/paced/q2/t1: sent 15001 recv [15001] lost [0] p50 8.44 p99 1303.35 ms gen-host CPU 3%
+[08:24:01] failover_board: failover/paced/q2/t2: fresh cluster ready after 49 s
+[08:25:14]   failover/paced/q2/t2: sent 15000 recv [14755] lost [245] p50 8.88 p99 1845.39 ms gen-host CPU 4%
+[08:26:14] failover_board: failover/paced/q2/t3: fresh cluster ready after 50 s
+[08:27:27]   failover/paced/q2/t3: sent 15000 recv [15000] lost [0] p50 8.64 p99 1508.89 ms gen-host CPU 4%
+[08:28:23] failover_board: failover/paced/q2/t4: fresh cluster ready after 46 s
+[08:29:34]   failover/paced/q2/t4: sent 15001 recv [6672] lost [8329] p50 13.74 p99 476.86 ms gen-host CPU 5%
+[08:30:34] failover_board: failover/paced/q2/t5: fresh cluster ready after 49 s
+[08:31:47]   failover/paced/q2/t5: sent 15000 recv [15000] lost [0] p50 8.21 p99 1273.78 ms gen-host CPU 3%
+[08:32:47] failover_board: failover/paced/q2/t6: fresh cluster ready after 51 s
+[08:33:58]   failover/paced/q2/t6: sent 15000 recv [14768] lost [232] p50 8.45 p99 1288.34 ms gen-host CPU 4%
+[08:34:59] failover_board: failover/paced_sub/q0/t1: fresh cluster ready after 50 s
+[08:36:11]   failover/paced_sub/q0/t1: sent 15001 recv [14745] lost [256] p50 5.83 p99 1255.69 ms gen-host CPU 2%
+[08:37:10] failover_board: failover/paced_sub/q0/t2: fresh cluster ready after 49 s
+[08:38:23]   failover/paced_sub/q0/t2: sent 15000 recv [14640] lost [360] p50 5.96 p99 1231.94 ms gen-host CPU 2%
+[08:39:22] failover_board: failover/paced_sub/q0/t3: fresh cluster ready after 49 s
+[08:40:35]   failover/paced_sub/q0/t3: sent 15000 recv [14725] lost [275] p50 5.83 p99 1230.40 ms gen-host CPU 2%
+[08:41:34] failover_board: failover/paced_sub/q0/t4: fresh cluster ready after 49 s
+[08:42:51]   failover/paced_sub/q0/t4: sent 15000 recv [14490] lost [510] p50 5.80 p99 1149.13 ms gen-host CPU 3%
+[08:43:51] failover_board: failover/paced_sub/q0/t5: fresh cluster ready after 49 s
+[08:45:05]   failover/paced_sub/q0/t5: sent 15000 recv [14705] lost [295] p50 6.33 p99 1122.01 ms gen-host CPU 1%
+[08:46:04] failover_board: failover/paced_sub/q0/t6: fresh cluster ready after 49 s
+[08:47:16]   failover/paced_sub/q0/t6: sent 15001 recv [14481] lost [520] p50 5.98 p99 1103.13 ms gen-host CPU 3%
+[08:48:15] failover_board: failover/paced_sub/q1/t1: fresh cluster ready after 49 s
+[08:49:29]   failover/paced_sub/q1/t1: sent 15001 recv [14764] lost [237] p50 7.24 p99 1110.49 ms gen-host CPU 2%
+[08:50:28] failover_board: failover/paced_sub/q1/t2: fresh cluster ready after 49 s
+[08:51:41]   failover/paced_sub/q1/t2: sent 15000 recv [14264] lost [736] p50 6.83 p99 1149.76 ms gen-host CPU 3%
+[08:52:39] failover_board: failover/paced_sub/q1/t3: fresh cluster ready after 48 s
+[08:53:52]   failover/paced_sub/q1/t3: sent 15000 recv [14814] lost [186] p50 7.56 p99 1150.98 ms gen-host CPU 3%
+[08:54:52] failover_board: failover/paced_sub/q1/t4: fresh cluster ready after 49 s
+[08:56:04]   failover/paced_sub/q1/t4: sent 15001 recv [14558] lost [443] p50 7.26 p99 1038.39 ms gen-host CPU 3%
+[08:57:04] failover_board: failover/paced_sub/q1/t5: fresh cluster ready after 49 s
+[08:58:16]   failover/paced_sub/q1/t5: sent 15000 recv [14696] lost [304] p50 7.61 p99 964.72 ms gen-host CPU 3%
+[08:59:17] failover_board: failover/paced_sub/q1/t6: fresh cluster ready after 49 s
+[09:00:30]   failover/paced_sub/q1/t6: sent 15000 recv [14488] lost [512] p50 7.37 p99 880.43 ms gen-host CPU 3%
+[09:01:29] failover_board: failover/paced_sub/q2/t1: fresh cluster ready after 48 s
+[09:02:42]   failover/paced_sub/q2/t1: sent 15000 recv [14784] lost [216] p50 9.35 p99 824.89 ms gen-host CPU 4%
+[09:03:37] failover_board: failover/paced_sub/q2/t2: fresh cluster ready after 45 s
+[09:04:50]   failover/paced_sub/q2/t2: sent 15000 recv [5490] lost [9510] p50 13.45 p99 97.06 ms gen-host CPU 6%
+[09:05:49] failover_board: failover/paced_sub/q2/t3: fresh cluster ready after 48 s
+[09:07:02]   failover/paced_sub/q2/t3: sent 15001 recv [14705] lost [296] p50 9.07 p99 786.54 ms gen-host CPU 3%
+[09:08:01] failover_board: failover/paced_sub/q2/t4: fresh cluster ready after 48 s
+[09:09:13]   failover/paced_sub/q2/t4: sent 15000 recv [14472] lost [528] p50 8.90 p99 738.24 ms gen-host CPU 4%
+[09:10:12] failover_board: failover/paced_sub/q2/t5: fresh cluster ready after 49 s
+[09:11:25]   failover/paced_sub/q2/t5: sent 15001 recv [14785] lost [216] p50 9.16 p99 736.70 ms gen-host CPU 3%
+[09:12:24] failover_board: failover/paced_sub/q2/t6: fresh cluster ready after 49 s
+[09:13:38]   failover/paced_sub/q2/t6: sent 15001 recv [14515] lost [486] p50 8.89 p99 730.91 ms gen-host CPU 4%
+[09:13:50] finished. Now run:  python3 run.py package

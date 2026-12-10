@@ -1,0 +1,7 @@
+mode,qos,trials,publishers_reconnect_median_s,subscriber_reconnect_median_s,lost_mean,lost_s_of_traffic,duplicates
+paced,0,6,1.51,,136.83,0.27,0
+paced,1,6,1.42,,122.33,0.24,0
+paced,2,5,1.5,,95.4,0.19,0
+paced_sub,0,6,1.47,1.51,369.33,0.74,0
+paced_sub,1,6,1.48,1.54,403.0,0.81,0
+paced_sub,2,5,1.51,1.58,348.4,0.7,0

@@ -1,0 +1,47 @@
+{
+ "key": "brokers/mosquitto/R4000/q1/r2",
+ "started": 1796650247.803882,
+ "clock": {
+  "offset_ms": 0.0,
+  "bound_ms": 0.0
+ },
+ "broker_kind": "mosquitto",
+ "broker_limits": "default",
+ "metrics_before": {},
+ "cg_before": {
+  "cpu_edge": 1418615806537,
+  "cpu_clients": 2705158398541,
+  "mem": 3862528
+ },
+ "events": [
+  [
+   "release",
+   "1796650249190505494"
+  ],
+  [
+   "publish_end",
+   "1796650274190629706"
+  ],
+  [
+   "done",
+   "1796650275440812979"
+  ]
+ ],
+ "metrics_after": {},
+ "finished": 1796650275.5923374,
+ "returncode": 0,
+ "stderr": "",
+ "cg_after": {
+  "cpu_edge": 1419993952052,
+  "cpu_clients": 2715291218044,
+  "mem": 3862528
+ },
+ "channel": {
+  "elapsed_s": 160.0,
+  "airtime_frac": 0.3019,
+  "txops": 516260,
+  "retries": 0,
+  "frames": 1819306,
+  "mean_txop_bytes": 139
+ }
+}

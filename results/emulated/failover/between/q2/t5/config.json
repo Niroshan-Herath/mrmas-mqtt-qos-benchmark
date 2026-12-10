@@ -1,0 +1,27 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 2,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "burst",
+   "type": "burst",
+   "publishers": 1001,
+   "per_publisher": 10,
+   "interval_s": 0.1,
+   "bursts": 3,
+   "gap_s": 10
+  }
+ ],
+ "clean_session": false,
+ "reconnect": true,
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "out_dir": "labresults/failover/between/q2/t5",
+ "run_id": "failoverbetweenq2t5f2df6"
+}

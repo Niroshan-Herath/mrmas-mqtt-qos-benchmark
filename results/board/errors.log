@@ -1,0 +1,24 @@
+--- rate 2026-12-09 09:16:41.739809
+Traceback (most recent call last):
+  File "/home/orangepi/mqbench-kit/run.py", line 985, in main
+    PHASES[ph]()
+  File "/home/orangepi/mqbench-kit/run.py", line 463, in ph_rate
+    sweep("rate", cells, reps(p["reps"]),
+  File "/home/orangepi/mqbench-kit/run.py", line 421, in sweep
+    run_mqbench(key, phase_dir(phase, cname, f"q{q}", f"r{rep}"), mq, b)
+  File "/home/orangepi/mqbench-kit/run.py", line 356, in run_mqbench
+    summ = json.load(open(os.path.join(outdir, "summary.json")))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+

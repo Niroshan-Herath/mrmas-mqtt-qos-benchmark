@@ -1,0 +1,49 @@
+{
+ "key": "brokers/nanomq/R4000/q1/r2",
+ "started": 1796831578.542842,
+ "broker_kind": "nanomq",
+ "broker_limits": "default",
+ "clock": {
+  "offset_ms": 568.7341690063477,
+  "bound_ms": 574.4103193283081
+ },
+ "tcp_client_before": {
+  "InSegs": 22534282,
+  "OutSegs": 24431042,
+  "RetransSegs": 1223428
+ },
+ "tcp_broker_before": {
+  "InSegs": 6714832,
+  "OutSegs": 7746578,
+  "RetransSegs": 1676
+ },
+ "metrics_before": {},
+ "events": [
+  [
+   "release",
+   "1796831582648686023"
+  ],
+  [
+   "publish_end",
+   "1796831607648555493"
+  ],
+  [
+   "done",
+   "1796831608899407651"
+  ]
+ ],
+ "metrics_after": {},
+ "tcp_broker_after": {
+  "InSegs": 6714864,
+  "OutSegs": 7746609,
+  "RetransSegs": 1676
+ },
+ "tcp_client_after": {
+  "InSegs": 22685885,
+  "OutSegs": 24571764,
+  "RetransSegs": 1223752
+ },
+ "finished": 1796831610.3737714,
+ "returncode": 0,
+ "stderr": ""
+}

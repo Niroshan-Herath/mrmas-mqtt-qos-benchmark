@@ -1,0 +1,25 @@
+{
+ "broker": "192.168.1.14:1883",
+ "bind_ip": "192.168.1.20",
+ "qos": 2,
+ "clean_session": true,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "burst",
+   "type": "burst",
+   "publishers": 1001,
+   "per_publisher": 10,
+   "interval_s": 0.1
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/home/orangepi/mqbench-results/burst_raisedfs/raisedfs/q2/r16",
+ "run_id": "burstraisedfsraisedfsq2r16b0626f"
+}

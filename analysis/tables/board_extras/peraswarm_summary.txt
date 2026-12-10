@@ -1,0 +1,1 @@
+recorded 11265 messages in 300 s = 37.55 msg/s; QoS shares {0: np.float64(80.0), 2: np.float64(19.9), 1: np.float64(0.1)}; payload mean 49.9 B, max 89 B

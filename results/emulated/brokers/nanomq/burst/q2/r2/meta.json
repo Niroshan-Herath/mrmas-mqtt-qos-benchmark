@@ -1,0 +1,53 @@
+{
+ "key": "brokers/nanomq/burst/q2/r2",
+ "started": 1796651450.9352555,
+ "clock": {
+  "offset_ms": 0.0,
+  "bound_ms": 0.0
+ },
+ "broker_kind": "nanomq",
+ "broker_limits": "default",
+ "metrics_before": {},
+ "cg_before": {
+  "cpu_edge": 1536887807005,
+  "cpu_clients": 3084070415103,
+  "mem": 8011776
+ },
+ "events": [
+  [
+   "release",
+   "1796651458541723237"
+  ],
+  [
+   "burst",
+   "0",
+   "0",
+   "1796651458541723237"
+  ],
+  [
+   "publish_end",
+   "1796651459453381821"
+  ],
+  [
+   "done",
+   "1796651460704058220"
+  ]
+ ],
+ "metrics_after": {},
+ "finished": 1796651460.8421502,
+ "returncode": 0,
+ "stderr": "",
+ "cg_after": {
+  "cpu_edge": 1537440277563,
+  "cpu_clients": 3085409144392,
+  "mem": 18477056
+ },
+ "channel": {
+  "elapsed_s": 275.1,
+  "airtime_frac": 0.3474,
+  "txops": 895381,
+  "retries": 0,
+  "frames": 7759914,
+  "mean_txop_bytes": 468
+ }
+}

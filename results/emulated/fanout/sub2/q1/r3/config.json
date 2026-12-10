@@ -1,0 +1,27 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 1,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": false,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 100,
+   "rate": 1000,
+   "warmup_s": 5,
+   "duration_s": 20,
+   "start_s": 0.0
+  }
+ ],
+ "subscribers": 2,
+ "shared_group": "",
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "connect_rate": 200,
+ "clean_session": true,
+ "out_dir": "labresults/fanout/sub2/q1/r3",
+ "run_id": "fanoutsub2q1r3d52e8"
+}

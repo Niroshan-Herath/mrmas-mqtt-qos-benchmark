@@ -1,0 +1,28 @@
+{
+ "broker": "192.168.1.14:1883",
+ "bind_ip": "192.168.1.20",
+ "qos": 0,
+ "clean_session": true,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 1,
+   "rate": 100,
+   "warmup_s": 0,
+   "duration_s": 0,
+   "start_s": 0.0,
+   "total": 100
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/home/orangepi/mqbench-results/baseline/low/q0/r5",
+ "run_id": "baselinelowq0r541af1d"
+}
