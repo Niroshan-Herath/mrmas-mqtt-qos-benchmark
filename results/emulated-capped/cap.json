@@ -1,0 +1,8 @@
+{
+ "cfs_quota_us": 60000,
+ "cfs_period_us": 100000,
+ "cpuset": "1",
+ "memory": "4 GB",
+ "coremark_binary": "/home/claude/k13/coremark-x86_64-t1",
+ "set": "2026-12-18 11:19:44"
+}

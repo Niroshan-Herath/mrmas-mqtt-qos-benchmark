@@ -1,0 +1,3 @@
+board,docker,containerd,container_nofile_soft,container_nofile_hard
+zero2w,29.1.3,v2.2.1,1024,524288
+zero3,27.3.1,1.7.22,1048576,1048576

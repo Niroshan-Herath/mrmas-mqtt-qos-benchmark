@@ -1,0 +1,29 @@
+==== host
+orangepizero3
+6.1.31-sun50iw9
+Ubuntu 22.04.5 LTS
+==== docker
+server 27.3.1 client 27.3.1
+containerd containerd.io 1.7.22 7f7fdf5fed64eb6a7caf99b3e12efcf9d60e311c
+runc version 1.1.14
+==== systemd
+LimitNOFILE=524288
+LimitNOFILESoft=1024
+Id=docker.service
+
+LimitNOFILE=infinity
+LimitNOFILESoft=infinity
+Id=containerd.service
+==== daemon.json
+{
+  "registry-mirrors": [
+    "https://docker.mirrors.ustc.edu.cn"
+  ]
+}
+==== container
+1048576
+1048576
+==== shell
+1024
+1048576
+9223372036854775807

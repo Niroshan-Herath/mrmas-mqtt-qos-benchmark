@@ -1,0 +1,23 @@
+[03:22:39] starting phases: pyburst
+[03:22:39] === phase pyburst
+[03:22:39] pyburst/z2w: rep 1 (restarting emqx, default limits)
+[03:23:39]   pyburst/z2w/q1/r1: sent 4811 acked 4811 broker-recv 4811 queue_full 905 sub-unique 3906 dups 0 lost 905 dur 2.267 s connack-missing 0
+[03:24:05]   pyburst/z2w/q2/r1: sent 3433 acked 3433 broker-recv 3433 queue_full 683 sub-unique 2750 dups 0 lost 683 dur 2.434 s connack-missing 0
+[03:24:29]   pyburst/z2w/q0/r1: sent 2407 acked 2407 broker-recv 2407 queue_full 0 sub-unique 2407 dups 0 lost 0 dur 1.237 s connack-missing 0
+[03:24:37] pyburst/z2w: rep 2 (restarting emqx, default limits)
+[03:25:30]   pyburst/z2w/q0/r2: sent 2331 acked 2331 broker-recv 2331 queue_full 0 sub-unique 2331 dups 0 lost 0 dur 1.255 s connack-missing 0
+[03:25:57]   pyburst/z2w/q1/r2: sent 4047 acked 4047 broker-recv 4047 queue_full 639 sub-unique 3408 dups 0 lost 639 dur 1.608 s connack-missing 0
+[03:26:23]   pyburst/z2w/q2/r2: sent 4708 acked 4708 broker-recv 4708 queue_full 870 sub-unique 3838 dups 0 lost 870 dur 2.164 s connack-missing 0
+[03:26:31] pyburst/z2w: rep 3 (restarting emqx, default limits)
+[03:27:37]   pyburst/z2w/q2/r3: sent 4494 acked 4494 broker-recv 4494 queue_full 584 sub-unique 3910 dups 0 lost 584 dur 1.595 s connack-missing 0
+[03:28:07]   pyburst/z2w/q0/r3: sent 3029 acked 3029 broker-recv 3029 queue_full 0 sub-unique 3029 dups 0 lost 0 dur 1.267 s connack-missing 0
+[03:28:42]   pyburst/z2w/q1/r3: sent 4260 acked 4260 broker-recv 4260 queue_full 203 sub-unique 4057 dups 0 lost 203 dur 1.719 s connack-missing 0
+[03:28:50] pyburst/z2w: rep 4 (restarting emqx, default limits)
+[03:31:00]   pyburst/z2w/q2/r4: sent 2903 acked 2527 broker-recv 2547 queue_full 0 sub-unique 2547 dups 0 lost 356 dur 1.640 s connack-missing 0
+[03:31:37]   pyburst/z2w/q0/r4: sent 3008 acked 3008 broker-recv 3008 queue_full 0 sub-unique 3008 dups 0 lost 0 dur 1.247 s connack-missing 0
+[03:32:12]   pyburst/z2w/q1/r4: sent 3045 acked 3045 broker-recv 3045 queue_full 206 sub-unique 2839 dups 0 lost 206 dur 1.680 s connack-missing 0
+[03:32:21] pyburst/z2w: rep 5 (restarting emqx, default limits)
+[03:33:44]   pyburst/z2w/q2/r5: sent 4931 acked 4931 broker-recv 4931 queue_full 1706 sub-unique 3225 dups 0 lost 1706 dur 1.426 s connack-missing 0
+[03:34:18]   pyburst/z2w/q1/r5: sent 4461 acked 4461 broker-recv 4461 queue_full 588 sub-unique 3873 dups 0 lost 588 dur 1.446 s connack-missing 0
+[03:34:42]   pyburst/z2w/q0/r5: sent 3184 acked 3184 broker-recv 3184 queue_full 0 sub-unique 3184 dups 0 lost 0 dur 1.249 s connack-missing 0
+[03:34:52] finished. Now run:  python3 run.py package

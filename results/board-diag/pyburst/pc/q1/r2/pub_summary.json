@@ -1,0 +1,31 @@
+{
+ "role": "pub",
+ "host": "DESKTOP-45DEF2U",
+ "machine": "x86_64",
+ "python": "3.12.3",
+ "paho": "1.6.1",
+ "n": 1001,
+ "qos": 1,
+ "topic": "pyb/pc/pyburstpcq1r28c1247",
+ "budget_s": 1.0,
+ "linger_s": 15.0,
+ "connect_s": 16.94980549812317,
+ "connack_missing": 0,
+ "t0_ns": 1797568262747476556,
+ "t_end_ns": 1797568263977064320,
+ "duration_s": 1.2295880317687988,
+ "sent": 67636,
+ "onpublish": 46805,
+ "publish_rc_errors": 0,
+ "first_call_ns": 1797568262954622167,
+ "last_call_ns": 1797568263684351734,
+ "nofile": [
+  65536,
+  65536
+ ],
+ "payload_bytes": 19,
+ "linger_used_s": 15.086286306381226,
+ "select_shim": "poll",
+ "cpu_user_s": 6.624308,
+ "cpu_sys_s": 9.894947
+}

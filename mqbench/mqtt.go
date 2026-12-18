@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -317,10 +318,12 @@ func (c *Client) reconnectLoop() {
 	back := 100 * time.Millisecond
 	for !c.closed.Load() {
 		time.Sleep(back + time.Duration(now()%int64(50*time.Millisecond)))
-		if err := c.Connect(); err == nil {
+		err := c.Connect()
+		if err == nil {
 			c.event("reconnected")
 			return
 		}
+		c.event("connect_err:" + strings.NewReplacer(",", ";", "\n", " ", "\r", " ").Replace(err.Error()))
 		if back < time.Second {
 			back *= 2
 		}

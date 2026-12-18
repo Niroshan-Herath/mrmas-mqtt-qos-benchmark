@@ -1,0 +1,73 @@
+== step 14 2026-12-18T10:52:37+05:30
+-- preflight
+ok orangepizero3
+ok orangepizero2w
+
+== (a) descriptor limits (10:52)
+[10:52:48] starting phases: limits
+[10:52:48] === phase limits
+[10:52:51] limits: zero3: docker 27.3.1, containerd 1.7.22, EMQX container nofile soft/hard ('1048576', '1048576')
+[10:52:54] limits: zero2w: docker 29.1.3, containerd v2.2.1, EMQX container nofile soft/hard ('1024', '524288')
+[10:52:54] finished. Now run:  python3 run.py package
+
+== (b) Python burst: publishers on the Zero 2W, subscriber on this PC (10:52)
+[10:52:54] starting phases: pyburst_split
+[10:52:54] === phase pyburst_split
+[10:52:54] pyburst/z2wpub_pcsub: rep 1 (restarting emqx, default limits; publishers on orangepi@192.168.1.20, subscriber here)
+[10:54:25]   pyburst/z2wpub_pcsub/q0/r1: sent 3333 acked 3333 broker-recv 3333 queue_full 0 sub-unique 3333 dups 0 lost 0 dur 1.224 s connack-missing 0
+[10:55:57]   pyburst/z2wpub_pcsub/q1/r1: sent 3682 acked 3682 broker-recv 3682 queue_full 303 sub-unique 3379 dups 0 lost 303 dur 1.359 s connack-missing 0
+[10:57:25]   pyburst/z2wpub_pcsub/q2/r1: sent 4126 acked 4126 broker-recv 4126 queue_full 1757 sub-unique 2369 dups 0 lost 1757 dur 1.354 s connack-missing 0
+[10:57:32] pyburst/z2wpub_pcsub: rep 2 (restarting emqx, default limits; publishers on orangepi@192.168.1.20, subscriber here)
+[10:59:22]   pyburst/z2wpub_pcsub/q0/r2: sent 3845 acked 3845 broker-recv 3845 queue_full 0 sub-unique 3845 dups 0 lost 0 dur 1.265 s connack-missing 0
+[11:00:22]   pyburst/z2wpub_pcsub/q2/r2: sent 3365 acked 3365 broker-recv 3365 queue_full 64 sub-unique 3301 dups 0 lost 64 dur 1.352 s connack-missing 0
+[11:01:50]   pyburst/z2wpub_pcsub/q1/r2: sent 4055 acked 4055 broker-recv 4055 queue_full 124 sub-unique 3931 dups 0 lost 124 dur 1.189 s connack-missing 0
+[11:01:56] pyburst/z2wpub_pcsub: rep 3 (restarting emqx, default limits; publishers on orangepi@192.168.1.20, subscriber here)
+[11:02:46]   pyburst/z2wpub_pcsub/q1/r3: sent 4696 acked 4696 broker-recv 4696 queue_full 774 sub-unique 3922 dups 0 lost 774 dur 1.736 s connack-missing 0
+[11:03:10]   pyburst/z2wpub_pcsub/q2/r3: sent 4763 acked 4763 broker-recv 4763 queue_full 1110 sub-unique 3653 dups 0 lost 1110 dur 1.912 s connack-missing 0
+[11:03:32]   pyburst/z2wpub_pcsub/q0/r3: sent 3058 acked 3058 broker-recv 3058 queue_full 0 sub-unique 3058 dups 0 lost 0 dur 1.249 s connack-missing 0
+[11:03:37] pyburst/z2wpub_pcsub: rep 4 (restarting emqx, default limits; publishers on orangepi@192.168.1.20, subscriber here)
+[11:04:22]   pyburst/z2wpub_pcsub/q0/r4: sent 3467 acked 3467 broker-recv 3467 queue_full 0 sub-unique 3467 dups 0 lost 0 dur 1.279 s connack-missing 0
+[11:04:44]   pyburst/z2wpub_pcsub/q1/r4: sent 4799 acked 4799 broker-recv 4799 queue_full 1162 sub-unique 3637 dups 0 lost 1162 dur 2.017 s connack-missing 0
+[11:05:08]   pyburst/z2wpub_pcsub/q2/r4: sent 3673 acked 3673 broker-recv 3673 queue_full 449 sub-unique 3224 dups 0 lost 449 dur 1.669 s connack-missing 0
+[11:05:13] pyburst/z2wpub_pcsub: rep 5 (restarting emqx, default limits; publishers on orangepi@192.168.1.20, subscriber here)
+[11:05:59]   pyburst/z2wpub_pcsub/q0/r5: sent 2617 acked 2617 broker-recv 2617 queue_full 0 sub-unique 2617 dups 0 lost 0 dur 1.229 s connack-missing 0
+[11:06:23]   pyburst/z2wpub_pcsub/q2/r5: sent 4763 acked 4763 broker-recv 4763 queue_full 896 sub-unique 3867 dups 0 lost 896 dur 1.696 s connack-missing 0
+[11:06:45]   pyburst/z2wpub_pcsub/q1/r5: sent 3228 acked 3228 broker-recv 3228 queue_full 232 sub-unique 2996 dups 0 lost 232 dur 1.716 s connack-missing 0
+[11:06:52] finished. Now run:  python3 run.py package
+
+== (c) failover with the descriptor limit raised (11:06)
+[11:06:53] starting phases: failover_fix
+[11:06:53] === phase failover_fix
+[11:07:40] failover_fix: failover_fix/fix_q2/t1: fresh cluster ready after 46 s (stop, QoS 2, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:09:05]   failover_fix/fix_q2/t1: sent 15001 recv [14728] lost [273] p50 11.44 p99 3645.09 ms gen-host CPU 4%
+[11:09:58] failover_fix: failover_fix/fix_q2/t2: fresh cluster ready after 46 s (stop, QoS 2, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:12:02]   failover_fix/fix_q2/t2: sent 15000 recv [15000] lost [0] p50 10.45 p99 2506.50 ms gen-host CPU 3%
+[11:13:04] failover_fix: failover_fix/fix_q2/t3: fresh cluster ready after 50 s (stop, QoS 2, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:14:21]   failover_fix/fix_q2/t3: sent 15000 recv [15000] lost [0] p50 10.80 p99 2301.31 ms gen-host CPU 4%
+[11:15:22] failover_fix: failover_fix/fix_q1/t1: fresh cluster ready after 51 s (stop, QoS 1, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:16:36]   failover_fix/fix_q1/t1: sent 15000 recv [15000] lost [0] p50 8.12 p99 2403.44 ms gen-host CPU 3%
+[11:17:37] failover_fix: failover_fix/fix_q1/t2: fresh cluster ready after 53 s (stop, QoS 1, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:19:27]   failover_fix/fix_q1/t2: sent 15000 recv [15000] lost [0] p50 16.38 p99 3497.92 ms gen-host CPU 2%
+[11:20:31] failover_fix: failover_fix/fix_q1/t3: fresh cluster ready after 55 s (stop, QoS 1, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:23:01]   failover_fix/fix_q1/t3: sent 15000 recv [12240] lost [2760] p50 19.00 p99 9232.83 ms gen-host CPU 3%
+[11:24:10] failover_fix: failover_fix/fix_q0/t1: fresh cluster ready after 61 s (stop, QoS 0, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:26:13]   failover_fix/fix_q0/t1: sent 15000 recv [14970] lost [30] p50 52.78 p99 3439.01 ms gen-host CPU 2%
+[11:27:20] failover_fix: failover_fix/fix_q0/t2: fresh cluster ready after 59 s (stop, QoS 0, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:30:34]   failover_fix/fix_q0/t2: sent 15001 recv [14965] lost [36] p50 32.97 p99 2191.04 ms gen-host CPU 2%
+[11:31:39] failover_fix: failover_fix/fix_q0/t3: fresh cluster ready after 52 s (stop, QoS 0, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:33:52]   failover_fix/fix_q0/t3: sent 15001 recv [14994] lost [7] p50 20.66 p99 2127.81 ms gen-host CPU 2%
+[11:34:52] failover_fix: failover_fix/fixsub_q2/t1: fresh cluster ready after 51 s (stop, QoS 2, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:36:57]   failover_fix/fixsub_q2/t1: sent 15001 recv [11269] lost [3732] p50 17.00 p99 5712.64 ms gen-host CPU 2%
+[11:37:56] failover_fix: failover_fix/fixsub_q2/t2: fresh cluster ready after 51 s (stop, QoS 2, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:39:15]   failover_fix/fixsub_q2/t2: sent 15000 recv [14437] lost [563] p50 15.56 p99 2541.95 ms gen-host CPU 4%
+[11:40:13] failover_fix: failover_fix/fixsub_q1/t1: fresh cluster ready after 51 s (stop, QoS 1, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:41:27]   failover_fix/fixsub_q1/t1: sent 15001 recv [14619] lost [382] p50 8.19 p99 2367.82 ms gen-host CPU 2%
+[11:42:23] failover_fix: failover_fix/fixsub_q1/t2: fresh cluster ready after 46 s (stop, QoS 1, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:43:37]   failover_fix/fixsub_q1/t2: sent 15001 recv [14841] lost [160] p50 8.37 p99 2347.32 ms gen-host CPU 2%
+[11:44:35] failover_fix: failover_fix/fixsub_q0/t1: fresh cluster ready after 49 s (stop, QoS 0, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:47:11]   failover_fix/fixsub_q0/t1: sent 15001 recv [14342] lost [659] p50 59.22 p99 2357.33 ms gen-host CPU 1%
+[11:48:27] failover_fix: failover_fix/fixsub_q0/t2: fresh cluster ready after 60 s (stop, QoS 0, defaults, --ulimit nofile=1048576:1048576; nofile [['1048576', '1048576'], ['1048576', '1048576']])
+[11:50:22]   failover_fix/fixsub_q0/t2: sent 15000 recv [14673] lost [327] p50 42.30 p99 2451.58 ms gen-host CPU 2%
+[11:50:30] finished. Now run:  python3 run.py package
+
+== (d) collecting (11:50)

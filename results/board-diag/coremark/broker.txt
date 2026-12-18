@@ -1,0 +1,241 @@
+#### host broker (orangepi@192.168.1.14) arch aarch64
+==== uname
+Linux orangepizero3 6.1.31-sun50iw9 #1.0.2 SMP Thu Sep 28 13:55:18 CST 2023 aarch64 aarch64 aarch64 GNU/Linux
+==== lscpu
+Architecture:                    aarch64
+CPU op-mode(s):                  32-bit, 64-bit
+Byte Order:                      Little Endian
+CPU(s):                          4
+On-line CPU(s) list:             0-3
+Vendor ID:                       ARM
+Model name:                      Cortex-A53
+Model:                           4
+Thread(s) per core:              1
+Core(s) per cluster:             4
+Socket(s):                       -
+Cluster(s):                      1
+Stepping:                        r0p4
+CPU max MHz:                     1512.0000
+CPU min MHz:                     480.0000
+BogoMIPS:                        48.00
+Flags:                           fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+NUMA node(s):                    1
+NUMA node0 CPU(s):               0-3
+Vulnerability Itlb multihit:     Not affected
+Vulnerability L1tf:              Not affected
+Vulnerability Mds:               Not affected
+Vulnerability Meltdown:          Not affected
+Vulnerability Mmio stale data:   Not affected
+Vulnerability Retbleed:          Not affected
+Vulnerability Spec store bypass: Not affected
+Vulnerability Spectre v1:        Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:        Not affected
+Vulnerability Srbds:             Not affected
+Vulnerability Tsx async abort:   Not affected
+==== governor
+ondemand
+ondemand
+ondemand
+ondemand
+==== maxfreq
+1512000
+1512000
+1512000
+1512000
+==== load
+1.29 1.08 0.83 3/246 4209
+==== temp
+37889
+37727
+39266
+38456
+==== docker
+
+#### run t1 1
+==== freq_mid
+1512000
+1512000
+1512000
+1512000
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12229
+Total time (secs): 12.229000
+Iterations/Sec   : 4906.370104
+Iterations       : 60000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 -static gcc13.3 aarch64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 4906.370104 / GCC13.3.0 -O2 -static gcc13.3 aarch64 MT1 / Heap
+
+#### run t1 2
+==== freq_mid
+1512000
+1512000
+1512000
+1512000
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12227
+Total time (secs): 12.227000
+Iterations/Sec   : 4907.172651
+Iterations       : 60000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 -static gcc13.3 aarch64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 4907.172651 / GCC13.3.0 -O2 -static gcc13.3 aarch64 MT1 / Heap
+
+#### run t1 3
+==== freq_mid
+1512000
+1512000
+1512000
+1512000
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12222
+Total time (secs): 12.222000
+Iterations/Sec   : 4909.180167
+Iterations       : 60000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 -static gcc13.3 aarch64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 4909.180167 / GCC13.3.0 -O2 -static gcc13.3 aarch64 MT1 / Heap
+
+#### run t4 1
+==== freq_mid
+1512000
+1512000
+1512000
+1512000
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12170
+Total time (secs): 12.170000
+Iterations/Sec   : 19720.624486
+Iterations       : 240000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 -static gcc13.3 aarch64 MT4
+Parallel PThreads : 4
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[1]crclist       : 0xe714
+[2]crclist       : 0xe714
+[3]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[1]crcmatrix     : 0x1fd7
+[2]crcmatrix     : 0x1fd7
+[3]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[1]crcstate      : 0x8e3a
+[2]crcstate      : 0x8e3a
+[3]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+[1]crcfinal      : 0xbd59
+[2]crcfinal      : 0xbd59
+[3]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 19720.624486 / GCC13.3.0 -O2 -static gcc13.3 aarch64 MT4 / Heap / 4:PThreads
+
+#### run t4 2
+==== freq_mid
+1512000
+1512000
+1512000
+1512000
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12123
+Total time (secs): 12.123000
+Iterations/Sec   : 19797.079931
+Iterations       : 240000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 -static gcc13.3 aarch64 MT4
+Parallel PThreads : 4
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[1]crclist       : 0xe714
+[2]crclist       : 0xe714
+[3]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[1]crcmatrix     : 0x1fd7
+[2]crcmatrix     : 0x1fd7
+[3]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[1]crcstate      : 0x8e3a
+[2]crcstate      : 0x8e3a
+[3]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+[1]crcfinal      : 0xbd59
+[2]crcfinal      : 0xbd59
+[3]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 19797.079931 / GCC13.3.0 -O2 -static gcc13.3 aarch64 MT4 / Heap / 4:PThreads
+
+#### run t4 3
+==== freq_mid
+1512000
+1512000
+1512000
+1512000
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12129
+Total time (secs): 12.129000
+Iterations/Sec   : 19787.286668
+Iterations       : 240000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 -static gcc13.3 aarch64 MT4
+Parallel PThreads : 4
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[1]crclist       : 0xe714
+[2]crclist       : 0xe714
+[3]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[1]crcmatrix     : 0x1fd7
+[2]crcmatrix     : 0x1fd7
+[3]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[1]crcstate      : 0x8e3a
+[2]crcstate      : 0x8e3a
+[3]crcstate      : 0x8e3a
+[0]crcfinal      : 0xbd59
+[1]crcfinal      : 0xbd59
+[2]crcfinal      : 0xbd59
+[3]crcfinal      : 0xbd59
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 19787.286668 / GCC13.3.0 -O2 -static gcc13.3 aarch64 MT4 / Heap / 4:PThreads
+
+==== temp_after
+45989
+47366
+51902
+46313

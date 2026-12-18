@@ -1,0 +1,22 @@
+{
+ "role": "sub",
+ "host": "DESKTOP-45DEF2U",
+ "qos": 0,
+ "topic": "pyb/z2wpub_pcsub/pyburstz2wpubpcsubq0r2e02817",
+ "received": 3845,
+ "unique": 3845,
+ "duplicates": 0,
+ "malformed": 0,
+ "disconnects": [
+  [
+   1797571762696565033,
+   0
+  ]
+ ],
+ "python": "3.12.3",
+ "paho": "1.6.1",
+ "t_ready_ns": 1797571683927729326,
+ "select_shim": "poll",
+ "cpu_user_s": 0.3507,
+ "cpu_sys_s": 0.16885699999999998
+}

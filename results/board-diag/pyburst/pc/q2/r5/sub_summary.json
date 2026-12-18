@@ -1,0 +1,22 @@
+{
+ "role": "sub",
+ "host": "DESKTOP-45DEF2U",
+ "qos": 2,
+ "topic": "pyb/pc/pyburstpcq2r54e8c90",
+ "received": 8555,
+ "unique": 8555,
+ "duplicates": 0,
+ "malformed": 0,
+ "disconnects": [
+  [
+   1797568923616261054,
+   0
+  ]
+ ],
+ "python": "3.12.3",
+ "paho": "1.6.1",
+ "t_ready_ns": 1797568858529390800,
+ "select_shim": "poll",
+ "cpu_user_s": 0.8561329999999999,
+ "cpu_sys_s": 0.248413
+}

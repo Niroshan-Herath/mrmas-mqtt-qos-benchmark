@@ -1,0 +1,1 @@
+{"nodes": {"192.168.1.14": ["emqx@192.168.1.14", "emqx@192.168.1.20"], "192.168.1.20": ["emqx@192.168.1.14", "emqx@192.168.1.20"]}, "image": "emqx/emqx:5.8.0", "endpoint": "127.0.0.1:11883", "extra_env": {"EMQX_BROKER__SESSION_LOCKING_STRATEGY": "local"}, "log_level": "info", "stop_how": "stop"}

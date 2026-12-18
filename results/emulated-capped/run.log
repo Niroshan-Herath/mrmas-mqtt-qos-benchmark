@@ -1,0 +1,133 @@
+10:29:48 === capped coremark (quota 60000/100000)
+10:30:09 coremark check quota -1: Iterations/Sec   : 33123.550845
+10:30:30 coremark check quota 60000: Iterations/Sec   : 19847.833278
+10:30:30 === capped burst (quota 60000/100000)
+10:30:30 burst rep 1/10 (emqx, default, wifi)
+10:31:07   burst/default/q1/r1: sent 10010 recv 9297 lost 713 qfull 713 p50 80.46 p99 156.76 ms cliCPU 3%
+10:31:33   burst/default/q2/r1: sent 10010 recv 4232 lost 5778 qfull 5778 p50 200.55 p99 392.70 ms cliCPU 4%
+10:31:45   burst/default/q0/r1: sent 10010 recv 10010 lost 0 qfull 0 p50 42.38 p99 48.74 ms cliCPU 12%
+10:31:47 burst rep 2/10 (emqx, default, wifi)
+10:32:07   burst/default/q0/r2: sent 10010 recv 10010 lost 0 qfull 0 p50 39.36 p99 44.71 ms cliCPU 11%
+10:32:33   burst/default/q1/r2: sent 10010 recv 9523 lost 487 qfull 487 p50 77.50 p99 154.77 ms cliCPU 3%
+10:32:59   burst/default/q2/r2: sent 10010 recv 3215 lost 6795 qfull 6795 p50 292.16 p99 562.59 ms cliCPU 5%
+10:33:01 burst rep 3/10 (emqx, default, wifi)
+10:33:35   burst/default/q2/r3: sent 10010 recv 2856 lost 7154 qfull 7154 p50 296.15 p99 684.39 ms cliCPU 4%
+10:33:47   burst/default/q0/r3: sent 10010 recv 10010 lost 0 qfull 0 p50 43.90 p99 58.49 ms cliCPU 13%
+10:34:13   burst/default/q1/r3: sent 10010 recv 8112 lost 1898 qfull 1898 p50 90.77 p99 174.18 ms cliCPU 4%
+10:34:15 burst rep 4/10 (emqx, default, wifi)
+10:34:37   burst/default/q0/r4: sent 10010 recv 10010 lost 0 qfull 0 p50 41.62 p99 55.15 ms cliCPU 12%
+10:35:02   burst/default/q2/r4: sent 10010 recv 3592 lost 6418 qfull 6418 p50 283.50 p99 465.59 ms cliCPU 5%
+10:35:28   burst/default/q1/r4: sent 10010 recv 7102 lost 2908 qfull 2908 p50 107.65 p99 198.09 ms cliCPU 4%
+10:35:30 burst rep 5/10 (emqx, default, wifi)
+10:36:05   burst/default/q2/r5: sent 10010 recv 1147 lost 8863 qfull 8863 p50 1014.90 p99 1080.87 ms cliCPU 6%
+10:36:17   burst/default/q0/r5: sent 10010 recv 10010 lost 0 qfull 0 p50 42.93 p99 53.91 ms cliCPU 13%
+10:36:44   burst/default/q1/r5: sent 10010 recv 8635 lost 1375 qfull 33346 p50 88.63 p99 167.68 ms cliCPU 28%
+10:36:46 burst rep 6/10 (emqx, default, wifi)
+10:37:20   burst/default/q1/r6: sent 10010 recv 8982 lost 1028 qfull 1028 p50 83.77 p99 165.39 ms cliCPU 4%
+10:37:32   burst/default/q0/r6: sent 10010 recv 10010 lost 0 qfull 0 p50 38.92 p99 45.80 ms cliCPU 12%
+10:37:58   burst/default/q2/r6: sent 10010 recv 3304 lost 6706 qfull 6706 p50 332.29 p99 415.91 ms cliCPU 6%
+10:38:00 burst rep 7/10 (emqx, default, wifi)
+10:38:21   burst/default/q0/r7: sent 10010 recv 10010 lost 0 qfull 0 p50 47.02 p99 58.18 ms cliCPU 15%
+10:38:47   burst/default/q1/r7: sent 10010 recv 7517 lost 2493 qfull 2493 p50 99.81 p99 192.92 ms cliCPU 5%
+10:39:13   burst/default/q2/r7: sent 10010 recv 1230 lost 8780 qfull 8780 p50 1014.81 p99 1086.83 ms cliCPU 5%
+10:39:15 burst rep 8/10 (emqx, default, wifi)
+10:39:50   burst/default/q2/r8: sent 10010 recv 101 lost 9909 qfull 2324 p50 190.41 p99 483.88 ms cliCPU 5%
+10:40:16   burst/default/q1/r8: sent 10010 recv 7799 lost 2211 qfull 2211 p50 95.47 p99 191.34 ms cliCPU 7%
+10:40:28   burst/default/q0/r8: sent 10010 recv 10010 lost 0 qfull 0 p50 49.54 p99 54.69 ms cliCPU 16%
+10:40:30 burst rep 9/10 (emqx, default, wifi)
+10:41:05   burst/default/q1/r9: sent 10010 recv 7041 lost 2969 qfull 2969 p50 114.69 p99 187.31 ms cliCPU 4%
+10:41:17   burst/default/q0/r9: sent 10010 recv 10010 lost 0 qfull 0 p50 37.98 p99 58.24 ms cliCPU 12%
+10:41:42   burst/default/q2/r9: sent 10010 recv 2792 lost 7218 qfull 7218 p50 365.81 p99 665.99 ms cliCPU 5%
+10:41:44 burst rep 10/10 (emqx, default, wifi)
+10:42:19   burst/default/q1/r10: sent 10010 recv 7764 lost 2246 qfull 2246 p50 95.12 p99 189.46 ms cliCPU 5%
+10:42:44   burst/default/q2/r10: sent 10010 recv 1897 lost 8113 qfull 8113 p50 609.69 p99 1001.71 ms cliCPU 6%
+10:42:57   burst/default/q0/r10: sent 10010 recv 10010 lost 0 qfull 0 p50 39.76 p99 63.73 ms cliCPU 12%
+10:43:00 === capped paced_burst (quota 60000/100000)
+10:43:00 paced_burst rep 1/5 (emqx, default, wifi)
+10:43:30   paced_burst/spread10s/q1/r1: sent 10010 recv 10010 lost 0 qfull 0 p50 2.52 p99 4.29 ms cliCPU 14%
+10:43:51   paced_burst/spread10s/q0/r1: sent 10010 recv 10010 lost 0 qfull 0 p50 2.18 p99 3.56 ms cliCPU 13%
+10:44:13   paced_burst/spread10s/q2/r1: sent 10010 recv 10010 lost 0 qfull 0 p50 2.66 p99 4.91 ms cliCPU 16%
+10:44:15 paced_burst rep 2/5 (emqx, default, wifi)
+10:44:45   paced_burst/spread10s/q0/r2: sent 10010 recv 10010 lost 0 qfull 0 p50 2.15 p99 3.40 ms cliCPU 12%
+10:45:06   paced_burst/spread10s/q2/r2: sent 10010 recv 10010 lost 0 qfull 0 p50 2.66 p99 4.41 ms cliCPU 15%
+10:45:28   paced_burst/spread10s/q1/r2: sent 10010 recv 10010 lost 0 qfull 0 p50 2.52 p99 4.13 ms cliCPU 12%
+10:45:30 paced_burst rep 3/5 (emqx, default, wifi)
+10:46:00   paced_burst/spread10s/q2/r3: sent 10010 recv 10010 lost 0 qfull 0 p50 2.66 p99 4.59 ms cliCPU 17%
+10:46:21   paced_burst/spread10s/q0/r3: sent 10010 recv 10010 lost 0 qfull 0 p50 2.14 p99 3.39 ms cliCPU 12%
+10:46:42   paced_burst/spread10s/q1/r3: sent 10010 recv 10010 lost 0 qfull 0 p50 2.44 p99 3.80 ms cliCPU 12%
+10:46:44 paced_burst rep 4/5 (emqx, default, wifi)
+10:47:14   paced_burst/spread10s/q0/r4: sent 10010 recv 10010 lost 0 qfull 0 p50 2.10 p99 3.24 ms cliCPU 12%
+10:47:35   paced_burst/spread10s/q2/r4: sent 10010 recv 10010 lost 0 qfull 0 p50 2.58 p99 4.06 ms cliCPU 14%
+10:47:56   paced_burst/spread10s/q1/r4: sent 10010 recv 10010 lost 0 qfull 0 p50 2.43 p99 3.88 ms cliCPU 12%
+10:47:58 paced_burst rep 5/5 (emqx, default, wifi)
+10:48:28   paced_burst/spread10s/q1/r5: sent 10010 recv 10010 lost 0 qfull 0 p50 2.44 p99 3.83 ms cliCPU 11%
+10:48:49   paced_burst/spread10s/q2/r5: sent 10010 recv 10010 lost 0 qfull 0 p50 2.63 p99 4.19 ms cliCPU 15%
+10:49:10   paced_burst/spread10s/q0/r5: sent 10010 recv 10010 lost 0 qfull 0 p50 2.15 p99 3.33 ms cliCPU 12%
+10:49:13 === capped rate (quota 60000/100000)
+10:49:13 rate rep 1/3 (emqx, default, wifi)
+10:49:53   rate/R500/q0/r1: sent 12500 recv 12500 lost 0 qfull 0 p50 1.85 p99 2.81 ms cliCPU 12%
+10:50:22   rate/R500/q2/r1: sent 12500 recv 12500 lost 0 qfull 0 p50 2.14 p99 3.61 ms cliCPU 12%
+10:50:52   rate/R500/q1/r1: sent 12501 recv 12501 lost 0 qfull 0 p50 1.89 p99 2.92 ms cliCPU 10%
+10:51:22   rate/R1000/q1/r1: sent 25001 recv 25001 lost 0 qfull 0 p50 2.43 p99 4.08 ms cliCPU 13%
+10:51:52   rate/R1000/q0/r1: sent 25000 recv 25000 lost 0 qfull 0 p50 2.11 p99 3.29 ms cliCPU 12%
+10:52:22   rate/R1000/q2/r1: sent 25001 recv 25001 lost 0 qfull 0 p50 2.61 p99 4.20 ms cliCPU 16%
+10:52:52   rate/R2000/q0/r1: sent 50000 recv 50000 lost 0 qfull 0 p50 2.55 p99 3.95 ms cliCPU 15%
+10:53:22   rate/R2000/q1/r1: sent 50001 recv 50001 lost 0 qfull 0 p50 2.76 p99 4.44 ms cliCPU 18%
+10:53:52   rate/R2000/q2/r1: sent 50001 recv 50001 lost 0 qfull 0 p50 2.88 p99 4.78 ms cliCPU 21%
+10:54:22   rate/R4000/q0/r1: sent 100000 recv 100000 lost 0 qfull 0 p50 2.78 p99 9.16 ms cliCPU 21%
+10:54:52   rate/R4000/q2/r1: sent 100000 recv 100000 lost 0 qfull 0 p50 3.20 p99 27.14 ms cliCPU 29%
+10:55:23   rate/R4000/q1/r1: sent 100001 recv 100001 lost 0 qfull 0 p50 2.99 p99 13.41 ms cliCPU 24%
+10:55:53   rate/R8000/q0/r1: sent 200000 recv 200000 lost 0 qfull 0 p50 2.98 p99 5.03 ms cliCPU 25%
+10:56:22   rate/R8000/q1/r1: sent 200000 recv 200000 lost 0 qfull 0 p50 3.37 p99 31.69 ms cliCPU 31%
+10:57:06   rate/R8000/q2/r1: sent 200000 recv 105270 lost 94730 qfull 94730 p50 240.80 p99 330.12 ms cliCPU 30%
+10:57:50   rate/R16000/q2/r1: sent 400000 recv 49396 lost 350604 qfull 350604 p50 526.13 p99 801.95 ms cliCPU 41%
+10:58:34   rate/R16000/q1/r1: sent 400001 recv 200517 lost 199484 qfull 199484 p50 125.20 p99 211.62 ms cliCPU 29%
+10:59:03   rate/R16000/q0/r1: sent 400000 recv 400000 lost 0 qfull 0 p50 3.74 p99 16.83 ms cliCPU 34%
+10:59:05 rate rep 2/3 (emqx, default, wifi)
+10:59:45   rate/R500/q2/r2: sent 12500 recv 12500 lost 0 qfull 0 p50 2.17 p99 3.64 ms cliCPU 10%
+11:00:15   rate/R500/q0/r2: sent 12501 recv 12501 lost 0 qfull 0 p50 1.82 p99 2.71 ms cliCPU 8%
+11:00:44   rate/R500/q1/r2: sent 12501 recv 12501 lost 0 qfull 0 p50 1.90 p99 2.96 ms cliCPU 10%
+11:01:14   rate/R1000/q0/r2: sent 25000 recv 25000 lost 0 qfull 0 p50 2.09 p99 3.23 ms cliCPU 13%
+11:01:44   rate/R1000/q1/r2: sent 25000 recv 25000 lost 0 qfull 0 p50 2.44 p99 3.82 ms cliCPU 12%
+11:02:14   rate/R1000/q2/r2: sent 25001 recv 25001 lost 0 qfull 0 p50 2.57 p99 4.03 ms cliCPU 16%
+11:02:44   rate/R2000/q1/r2: sent 50001 recv 50001 lost 0 qfull 0 p50 2.73 p99 4.36 ms cliCPU 16%
+11:03:14   rate/R2000/q0/r2: sent 50001 recv 50001 lost 0 qfull 0 p50 2.50 p99 3.93 ms cliCPU 15%
+11:03:44   rate/R2000/q2/r2: sent 50001 recv 50001 lost 0 qfull 0 p50 2.81 p99 4.53 ms cliCPU 19%
+11:04:14   rate/R4000/q2/r2: sent 100001 recv 100001 lost 0 qfull 0 p50 3.21 p99 28.12 ms cliCPU 29%
+11:04:45   rate/R4000/q1/r2: sent 100000 recv 100000 lost 0 qfull 0 p50 3.00 p99 14.10 ms cliCPU 25%
+11:05:15   rate/R4000/q0/r2: sent 100001 recv 100001 lost 0 qfull 0 p50 2.74 p99 5.86 ms cliCPU 20%
+11:05:58   rate/R8000/q2/r2: sent 200001 recv 117432 lost 82569 qfull 82569 p50 216.31 p99 253.94 ms cliCPU 25%
+11:06:28   rate/R8000/q0/r2: sent 200000 recv 200000 lost 0 qfull 0 p50 2.95 p99 4.90 ms cliCPU 24%
+11:06:58   rate/R8000/q1/r2: sent 200000 recv 200000 lost 0 qfull 0 p50 3.34 p99 20.48 ms cliCPU 31%
+11:07:42   rate/R16000/q2/r2: sent 400001 recv 75592 lost 324409 qfull 324409 p50 314.33 p99 697.37 ms cliCPU 39%
+11:08:12   rate/R16000/q0/r2: sent 400000 recv 400000 lost 0 qfull 0 p50 3.65 p99 12.35 ms cliCPU 33%
+11:08:56   rate/R16000/q1/r2: sent 400001 recv 200802 lost 199199 qfull 199199 p50 127.78 p99 229.56 ms cliCPU 29%
+11:08:58 rate rep 3/3 (emqx, default, wifi)
+11:09:37   rate/R500/q2/r3: sent 12501 recv 12501 lost 0 qfull 0 p50 2.17 p99 3.66 ms cliCPU 11%
+11:10:07   rate/R500/q0/r3: sent 12501 recv 12501 lost 0 qfull 0 p50 1.78 p99 2.66 ms cliCPU 6%
+11:10:37   rate/R500/q1/r3: sent 12500 recv 12500 lost 0 qfull 0 p50 1.90 p99 3.00 ms cliCPU 11%
+11:11:06   rate/R1000/q0/r3: sent 25000 recv 25000 lost 0 qfull 0 p50 2.10 p99 3.27 ms cliCPU 13%
+11:11:36   rate/R1000/q1/r3: sent 25000 recv 25000 lost 0 qfull 0 p50 2.44 p99 3.88 ms cliCPU 13%
+11:12:06   rate/R1000/q2/r3: sent 25000 recv 25000 lost 0 qfull 0 p50 2.57 p99 4.07 ms cliCPU 14%
+11:12:36   rate/R2000/q1/r3: sent 50000 recv 50000 lost 0 qfull 0 p50 2.72 p99 4.35 ms cliCPU 16%
+11:13:06   rate/R2000/q0/r3: sent 50000 recv 50000 lost 0 qfull 0 p50 2.50 p99 3.90 ms cliCPU 15%
+11:13:36   rate/R2000/q2/r3: sent 50001 recv 50001 lost 0 qfull 0 p50 2.80 p99 4.55 ms cliCPU 19%
+11:14:07   rate/R4000/q1/r3: sent 100000 recv 100000 lost 0 qfull 0 p50 2.93 p99 12.22 ms cliCPU 23%
+11:14:37   rate/R4000/q2/r3: sent 100000 recv 100000 lost 0 qfull 0 p50 3.16 p99 26.00 ms cliCPU 28%
+11:15:07   rate/R4000/q0/r3: sent 100001 recv 100001 lost 0 qfull 0 p50 2.71 p99 5.30 ms cliCPU 19%
+11:15:37   rate/R8000/q1/r3: sent 200001 recv 200001 lost 0 qfull 0 p50 3.63 p99 37.78 ms cliCPU 37%
+11:16:20   rate/R8000/q2/r3: sent 200001 recv 108168 lost 91833 qfull 91833 p50 236.40 p99 282.72 ms cliCPU 29%
+11:16:50   rate/R8000/q0/r3: sent 200001 recv 200001 lost 0 qfull 0 p50 3.02 p99 5.74 ms cliCPU 27%
+11:17:20   rate/R16000/q0/r3: sent 400001 recv 400001 lost 0 qfull 0 p50 3.65 p99 15.00 ms cliCPU 33%
+11:18:04   rate/R16000/q2/r3: sent 400000 recv 83754 lost 316246 qfull 316246 p50 302.24 p99 410.66 ms cliCPU 38%
+11:18:48   rate/R16000/q1/r3: sent 400001 recv 208672 lost 191329 qfull 191329 p50 122.11 p99 202.97 ms cliCPU 27%
+11:18:51 === capped coremark (quota 60000/100000)
+11:19:06 coremark check quota -1: Iterations/Sec   : 33071.517156
+11:19:27 coremark check quota 60000: Iterations/Sec   : 19872.813990
+11:19:27 done: coremark burst paced_burst rate coremark
+11:19:36 === capped burst (quota 60000/100000)
+11:19:37 done: burst
+11:19:44 === capped burst (quota 60000/100000)
+11:19:44 burst rep 5/10 (emqx, default, wifi)
+11:20:22   burst/default/q1/r5: sent 10010 recv 8623 lost 1387 qfull 1387 p50 86.65 p99 167.32 ms cliCPU 3%
+11:20:25 done: burst

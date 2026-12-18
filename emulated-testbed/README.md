@@ -7,6 +7,10 @@
   two-node EMQX cluster inside the broker's control group (`edge`: one vCPU,
   4 GB).
 * `incg.sh`: runs a command in the clients' control group.
+* `caprun.py`: repeats the rate sweep, the burst and the paced burst with the
+  broker's vCPU limited by a CFS quota (`cpu.cfs_quota_us` of the `edge`
+  group in the `cpu` hierarchy) to the Orange Pi Zero 3's CoreMark score
+  (60 ms per 100 ms); results in `../results/emulated-capped`.
 * `decompose.py`: matches packet captures to per-message records and splits
   each latency into publisher queueing, broker residence and channel transit.
 

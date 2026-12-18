@@ -1,0 +1,11 @@
+host,cpu,threads,run,iterations_per_s,validated,freq_mid_khz
+broker,Cortex-A53,1,1,4906.370104,True,1512000
+broker,Cortex-A53,1,2,4907.172651,True,1512000
+broker,Cortex-A53,1,3,4909.180167,True,1512000
+broker,Cortex-A53,4,1,19720.624486,True,1512000
+broker,Cortex-A53,4,2,19797.079931,True,1512000
+broker,Cortex-A53,4,3,19787.286668,True,1512000
+client,13th Gen Intel(R) Core(TM) i7-13620H,1,1,22793.321557,True,2
+client,13th Gen Intel(R) Core(TM) i7-13620H,4,1,79070.916728,True,2
+node2,Cortex-A53,1,1,4904.364885,True,1512000
+node2,Cortex-A53,4,1,19834.710744,True,1512000

@@ -106,8 +106,30 @@ PLAN = {
     "loopback": {"reps": 3, "rates": [1000, 2000, 4000, 8000], "burst_reps": 5},
     "etsi_load": {"reps": 10, "rate": 2000, "publishers": 100, "warmup_s": 10, "duration_s": 600},
     "overhead": {"seconds": 120},
+    # follow-up runs of 18 Dec 2026: CPU benchmark, the preliminary measurements' Python burst, failover diagnostics
+    "coremark": {"runs_t1": 3, "runs_t4": 3, "runs_other": 1, "args": "0x0 0x0 0x66 0 7 1 2000"},
+    "pyburst": {"reps": 5, "n": 1001, "budget_s": 1.0, "linger_s": 15, "quiet_s": 3, "drain_max_s": 15},
+    "burst_pc": {"reps": 3},
+    # failover diagnostics: the Zero 3 node is stopped in every trial (the case in which publishers did not
+    # come back), the subscriber is on the Zero 2W; EMQX logs at level info, collected with each trial
+    "failover_diag": {"publishers": 1001, "duration_s": 30, "stop_at_s": 10, "rate": 500, "lb_port": 11883,
+                      "snapshot_after_s": 15,
+                      "arms": [["stop_q2", 2, "stop", {}, 5, 0], ["stop_q1", 1, "stop", {}, 3, 0],
+                               ["locklocal_q2", 2, "stop", {"EMQX_BROKER__SESSION_LOCKING_STRATEGY": "local"}, 3, 0],
+                               ["kill_q2", 2, "kill", {}, 3, 0], ["stop2w_q2", 2, "stop", {}, 2, 1]]},
+    # the failover diagnostics showed the surviving Zero 2W node running out of file
+    # descriptors (EMFILE); the same Zero 3-stop trials with the containers' descriptor limit raised
+    "failover_fix": {"publishers": 1001, "duration_s": 30, "stop_at_s": 10, "rate": 500, "lb_port": 11883,
+                     "snapshot_after_s": 15, "docker_args": "--ulimit nofile=1048576:1048576", "log_level": "warning",
+                     # arm: name, QoS, stop/kill, extra env, trials, index of the node stopped, subscriber on that node
+                     "arms": [["fix_q2", 2, "stop", {}, 3, 0], ["fix_q1", 1, "stop", {}, 3, 0], ["fix_q0", 0, "stop", {}, 3, 0],
+                              ["fixsub_q2", 2, "stop", {}, 2, 0, True], ["fixsub_q1", 1, "stop", {}, 2, 0, True],
+                              ["fixsub_q0", 0, "stop", {}, 2, 0, True]]},
+    # the Python burst with publisher and subscriber on separate hosts, as in the preliminary
+    # measurements: publishers on the Zero 2W, subscriber on this PC
+    "pyburst_split": {"reps": 5},
 }
-ORDER = ["cpubench", "loopback", "rate_window", "burst_raisedfs", "brokers_board", "wifi_bg_ext", "endurance", "pera_record", "pera_trace", "coloc_pera", "failover_board", "overhead", "baseline", "burst", "paced_burst", "burst_raised", "rate", "coloc_synth", "pubs",
+ORDER = ["limits", "pyburst_split", "failover_fix", "coremark", "pyburst", "failover_diag", "burst_pc", "cpubench", "loopback", "rate_window", "burst_raisedfs", "brokers_board", "wifi_bg_ext", "endurance", "pera_record", "pera_trace", "coloc_pera", "failover_board", "overhead", "baseline", "burst", "paced_burst", "burst_raised", "rate", "coloc_synth", "pubs",
          "payload_sweep", "fanout", "decomp", "network", "brokers", "coloc", "failover", "etsi_load"]
 
 def reps(n):
@@ -1173,11 +1195,12 @@ class ClusterBroker(Broker):
                "EMQX_CLUSTER__DISCOVERY_STRATEGY": "static", "EMQX_CLUSTER__STATIC__SEEDS": f"[{seeds}]",
                "EMQX_MQTT__MAX_INFLIGHT": lim["max_inflight"], "EMQX_MQTT__MAX_MQUEUE_LEN": lim["max_mqueue_len"],
                "EMQX_MQTT__MQUEUE_STORE_QOS0": "true", "EMQX_API_KEY__BOOTSTRAP_FILE": "/opt/emqx/etc/mqb_api_key.conf",
-               "EMQX_LOG__CONSOLE__LEVEL": "warning"}
+               "EMQX_LOG__CONSOLE__LEVEL": getattr(self, "log_level", "warning")}
+        env.update(getattr(self, "extra_env", {}))
         envs = " ".join(f"-e {shlex.quote(f'{k}={v}')}" for k, v in env.items())
         if fresh:
             ssh(s, "docker rm -f mqb-broker mqb-node >/dev/null 2>&1; true")
-            r = ssh(s, f"docker run -d --name mqb-node --network host {envs} "
+            r = ssh(s, f"docker run -d --name mqb-node --network host {getattr(self, 'docker_args', '')} {envs} "
                        f"-v $HOME/mqbench/api_key.conf:/opt/emqx/etc/mqb_api_key.conf:ro {EMQX_IMAGE}")
         else:
             r = ssh(s, "docker start mqb-node")
@@ -1324,6 +1347,362 @@ def ph_etsi_load():
     sweep("etsi_load", [(f"R{p['rate']}", p["rate"])], reps(p["reps"]),
           mk=lambda r, q: base_cfg("", q, workloads=[paced(p["publishers"], r, p["warmup_s"], p["duration_s"])]))
 
+# ---- CoreMark on every host
+def ph_coremark():
+    key = "coremark"
+    if is_done(key):
+        return
+    p = PLAN["coremark"]
+    d = phase_dir("coremark")
+    os.makedirs(d, exist_ok=True)
+    cm = os.path.join(KIT, "coremark")
+    hosts = [("broker", BROKER_SSH, p["runs_t1"], p["runs_t4"])]
+    if NODE2_SSH:
+        hosts.append(("node2", NODE2_SSH, p["runs_other"], p["runs_other"]))
+    hosts.append(("client", None, p["runs_other"], p["runs_other"]))
+    info = ("echo ==== uname; uname -a; echo ==== lscpu; lscpu; echo ==== governor; "
+            "cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor 2>/dev/null; echo ==== maxfreq; "
+            "cat /sys/devices/system/cpu/cpu*/cpufreq/cpuinfo_max_freq 2>/dev/null; echo ==== load; cat /proc/loadavg; "
+            "echo ==== temp; cat /sys/class/thermal/thermal_zone*/temp 2>/dev/null; echo ==== docker; docker ps --format '{{.Names}}' 2>/dev/null")
+    for name, h, n1, n4 in hosts:
+        arch = (sh("uname -m") if h is None else ssh(h, "uname -m")).stdout.strip()
+        suffix = {"aarch64": "arm64", "x86_64": "x86_64"}.get(arch, arch)
+        out = [f"#### host {name} ({h or 'local'}) arch {arch}"]
+        run = sh if h is None else (lambda c, h=h: ssh(h, c, timeout=900))
+        if h is not None:
+            ssh(h, "docker rm -f mqb-broker mqb-node >/dev/null 2>&1; true")
+            for t in ("t1", "t4"):
+                scp_to(h, os.path.join(cm, f"coremark-{suffix}-{t}"), f"/tmp/coremark-{t}")
+            ssh(h, "chmod +x /tmp/coremark-t1 /tmp/coremark-t4")
+            exe = "/tmp/coremark-"
+        else:
+            exe = os.path.join(cm, f"coremark-{suffix}-")
+            os.chmod(exe + "t1", 0o755); os.chmod(exe + "t4", 0o755)
+        out.append(run(info).stdout)
+        for t, n in (("t1", n1), ("t4", n4)):
+            for i in range(1, n + 1):
+                c = (f"(sleep 6; echo ==== freq_mid; cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq 2>/dev/null) & "
+                     f"echo '#### run {t} {i}'; {exe}{t} {p['args']}; wait")
+                r = run(c)
+                out.append(r.stdout + r.stderr)
+                m = re.search(r"Iterations/Sec\s*:\s*([\d.]+)", r.stdout)
+                log(f"coremark: {name} {t} run {i}: {m.group(1) if m else 'n/a'} iterations/s"
+                    f"{'' if 'Correct operation validated' in r.stdout else ' (NOT validated)'}")
+        out.append(run("echo ==== temp_after; cat /sys/class/thermal/thermal_zone*/temp 2>/dev/null").stdout)
+        open(os.path.join(d, f"{name}.txt"), "w").write("\n".join(out))
+    mark_done(key)
+    log("coremark: done")
+
+# ---- the preliminary measurements' Python burst, re-implemented (pyburst.py), with the broker's counters
+PYB = os.path.join(KIT, "pyburst.py")
+
+def pyb_run(key, outdir, q, b, arm, pub_ssh=None):
+    p = PLAN["pyburst"]
+    if is_done(key):
+        return
+    if os.path.isdir(outdir):
+        shutil.rmtree(outdir)
+    os.makedirs(outdir)
+    rid = re.sub(r"[^A-Za-z0-9]", "", key)[-24:] + format(random.getrandbits(24), "06x")
+    topic = f"pyb/{arm}/{rid}"
+    meta = {"key": key, "arm": arm, "qos": q, "topic": topic, "started": time.time(), "broker_kind": b.kind,
+            "broker_limits": b.limits, "clock": clock_probe(b.ssh_host), "plan": p, "host": platform.node(),
+            "pub_ssh": pub_ssh, "clock_pub_host": clock_probe(pub_ssh) if pub_ssh else None}
+    meta["tcp_client_before"] = tcp_counters_local()
+    meta["tcp_broker_before"] = tcp_counters_remote(b.ssh_host)
+    meta["metrics_before"] = b.metrics()
+    ready, stopf, prog = (os.path.join(outdir, x) for x in ("sub.ready", "sub.stop", "sub.progress"))
+    common = ["--host", BROKER_HOST, "--qos", str(q), "--topic", topic, "--out", outdir]
+    sub = subprocess.Popen([sys.executable, PYB, "sub"] + common + ["--ready", ready, "--stop", stopf, "--progress", prog],
+                           stdout=open(os.path.join(outdir, "sub.out"), "w"), stderr=subprocess.STDOUT)
+    t0 = time.time()
+    while not os.path.exists(ready) and time.time() - t0 < 60 and sub.poll() is None:
+        time.sleep(0.2)
+    if not os.path.exists(ready):
+        sub.kill()
+        log(f"  FAILED {key}: subscriber not ready")
+        return
+    pargs = ["--n", str(p["n"]), "--budget", str(p["budget_s"]), "--linger", str(p["linger_s"])]
+    try:
+        if pub_ssh is None:
+            r = subprocess.run([sys.executable, PYB, "pub"] + common + pargs, capture_output=True, text=True, timeout=900)
+        else:                                    # publishers on another host; its files are copied back
+            rdir = f"pyb_split/{rid}"
+            rc = ["--host", BROKER_HOST, "--qos", str(q), "--topic", topic, "--out", rdir] + pargs
+            r = ssh(pub_ssh, f"cd ~ && rm -rf {rdir} && python3 mqbench-kit/pyburst.py pub " + " ".join(shlex.quote(x) for x in rc), timeout=900)
+            for f in ("pub.csv.gz", "pub_summary.json"):
+                scp_from(pub_ssh, f"{rdir}/{f}", os.path.join(outdir, f))
+            ssh(pub_ssh, f"rm -rf ~/{rdir}")
+        meta["pub_returncode"], meta["pub_stdout"], meta["pub_stderr"] = r.returncode, r.stdout[-2000:], r.stderr[-4000:]
+    except subprocess.TimeoutExpired:
+        meta["pub_returncode"] = "timeout"
+    # drain: until the subscriber's count is unchanged for quiet_s, at most drain_max_s
+    t0, last, t_last = time.time(), -1, time.time()
+    while time.time() - t0 < p["drain_max_s"]:
+        try:
+            n = int(open(prog).read() or 0)
+        except (OSError, ValueError):
+            n = last
+        if n != last:
+            last, t_last = n, time.time()
+        elif time.time() - t_last >= p["quiet_s"]:
+            break
+        time.sleep(0.25)
+    meta["drain_s"] = time.time() - t0
+    open(stopf, "w").close()
+    try:
+        sub.wait(120)
+    except subprocess.TimeoutExpired:
+        sub.kill()
+    meta["sub_returncode"] = sub.returncode
+    meta["metrics_after"] = b.metrics()
+    meta["stats_after"] = b.stats()
+    meta["tcp_broker_after"] = tcp_counters_remote(b.ssh_host)
+    meta["tcp_client_after"] = tcp_counters_local()
+    meta["finished"] = time.time()
+    json.dump(meta, open(os.path.join(outdir, "meta.json"), "w"), indent=1)
+    try:
+        ps = json.load(open(os.path.join(outdir, "pub_summary.json")))
+        ss = json.load(open(os.path.join(outdir, "sub_summary.json")))
+    except (OSError, ValueError) as e:
+        log(f"  FAILED {key}: {e!r} {meta.get('pub_stderr', '')[-300:]}")
+        return
+    mb, ma = meta["metrics_before"], meta["metrics_after"]
+    dm = lambda k: (ma.get(k, 0) - mb.get(k, 0)) if isinstance(ma.get(k), int) and isinstance(mb.get(k), int) else "n/a"
+    log(f"  {key}: sent {ps['sent']} acked {ps['onpublish']} broker-recv {dm('messages.received')} "
+        f"queue_full {dm('delivery.dropped.queue_full')} sub-unique {ss['unique']} dups {ss['duplicates']} "
+        f"lost {ps['sent'] - ss['unique']} dur {ps['duration_s']:.3f} s connack-missing {ps['connack_missing']}")
+    mark_done(key)
+
+def ph_pyburst():
+    p = PLAN["pyburst"]
+    arm = re.sub(r"[^A-Za-z0-9_-]", "", cfg("PYB_ARM", platform.node())) or "host"
+    phase = f"pyburst/{arm}"
+    b = Broker()
+    for rep in range(1, reps(p["reps"]) + 1):
+        keys = [f"{phase}/q{q}/r{rep}" for q in (0, 1, 2)]
+        if all(is_done(k) for k in keys):
+            continue
+        log(f"{phase}: rep {rep} (restarting emqx, default limits)")
+        b.start("emqx", "default")
+        smp = Sampler(BROKER_SSH, f"pyburst_{arm}_r{rep}")
+        try:
+            for q in qos_order(zlib.crc32(f"{phase}/{rep}".encode())):
+                pyb_run(f"{phase}/q{q}/r{rep}", phase_dir(phase, f"q{q}", f"r{rep}"), q, b, arm)
+                time.sleep(5)
+        finally:
+            smp.stop(phase_dir(phase, "_sampler"))
+    b.stop()
+
+# ---- the mqbench burst, generated on this host (PC) instead of the Zero 2W
+def ph_burst_pc():
+    p = PLAN["burst"]
+    sweep("burst_pc", [("default", None)], reps(PLAN["burst_pc"]["reps"]), bind="",
+          mk=lambda _, q: base_cfg("", q, raw_logs=True, early_exit=False, workloads=[burst_wl(p["publishers"], p["per_publisher"])]))
+
+# ---- failover diagnostics (logs, endpoint byte counts, client list after the stop)
+def cluster_snapshot(cl, nodes, path):
+    snap = {"t_ns": time.time_ns(), "nodes": {}}
+    for _, h in nodes:
+        v = {}
+        cl.host, cl.token = h, None
+        try:
+            v["nodes"] = Broker.api(cl, "nodes")
+        except Exception as e:
+            v["error"] = repr(e)
+            snap["nodes"][h] = v
+            continue
+        clients, page = [], 1
+        try:
+            while page <= 20:
+                r = Broker.api(cl, f"clients?page={page}&limit=1000")
+                clients += r.get("data", [])
+                if not r.get("meta", {}).get("hasnext"):
+                    break
+                page += 1
+        except Exception as e:
+            v["clients_error"] = repr(e)
+        v["clients"] = clients
+        for k in ("stats", "metrics"):
+            try:
+                v[k] = Broker.api(cl, f"{k}?aggregate=false")
+            except Exception as e:
+                v[k + "_error"] = repr(e)
+        snap["nodes"][h] = v
+    with open(path, "w") as f:
+        json.dump(snap, f)
+
+def ph_failover_diag():
+    failover_arms("failover_diag", PLAN["failover_diag"], "info", "")
+
+def ph_failover_fix():
+    p = PLAN["failover_fix"]
+    failover_arms("failover_fix", p, p["log_level"], p["docker_args"])
+
+def failover_arms(phase, p, log_level, docker_args):
+    if not NODE2_SSH:
+        log(f"{phase}: SKIPPED (NODE2_SSH not set)")
+        return
+    nodes = [(BROKER_SSH, BROKER_HOST), (NODE2_SSH, NODE2_SSH.split("@")[-1])]
+    ssh_of = {f"emqx@{h}": s for s, h in nodes}
+    keyfile = os.path.join(RES, "api_key.conf")
+    os.makedirs(RES, exist_ok=True)
+    open(keyfile, "w").write(f"{API_KEY}:{API_SECRET}\n")
+    for s, _ in nodes:
+        ssh(s, f"mkdir -p {REMOTE_DIR}/out")
+        scp_to(s, keyfile, f"{REMOTE_DIR}/api_key.conf")
+        scp_to(s, os.path.join(KIT, "remote", "sampler.py"), f"{REMOTE_DIR}/sampler.py")
+        ssh(s, f"docker image inspect {EMQX_IMAGE} >/dev/null 2>&1 || docker pull -q {EMQX_IMAGE}", timeout=1800)
+        ssh(s, "docker rm -f mqb-broker mqb-node >/dev/null 2>&1; true")
+    lb_addr = f"127.0.0.1:{p['lb_port']}"
+    for arm, q, how, extra, ntr, stop_idx, *opt in p["arms"]:
+        sub_on_stopped = bool(opt and opt[0])
+        failed_starts = 0
+        for t in range(1, ntr + 1):
+            key = f"{phase}/{arm}/t{t}"
+            if is_done(key):
+                continue
+            d = phase_dir(phase, arm, f"t{t}")
+            os.makedirs(d, exist_ok=True)
+            cl = ClusterBroker(nodes)
+            cl.log_level, cl.extra_env = log_level, dict({"EMQX_LOG__CONSOLE__ENABLE": "true"}, **extra)
+            cl.docker_args = docker_args
+            t_start = time.time()
+            try:
+                cl.start()
+            except RuntimeError as e:
+                log(f"{phase}: {key}: {e}; skipping trial")
+                for s, h in nodes:
+                    open(os.path.join(d, f"startfail_{h}.log"), "w").write(ssh(s, "docker logs --timestamps mqb-node 2>&1 | tail -400").stdout)
+                failed_starts += 1
+                if failed_starts >= 1 and t == 1:
+                    log(f"{phase}: {arm}: first cluster start failed; skipping this arm")
+                    break
+                continue
+            limits = {h: ssh(s, "docker exec mqb-node sh -c 'ulimit -n; ulimit -Hn; grep -i \"open files\" /proc/1/limits'").stdout.split()
+                      for s, h in nodes}
+            log(f"{phase}: {key}: fresh cluster ready after {time.time() - t_start:.0f} s ({how}, QoS {q}, "
+                f"{extra or 'defaults'}{', ' + docker_args if docker_args else ''}; nofile {[v[:2] for v in limits.values()]})")
+            json.dump({"nodes": {h: cl.own_view(h) for _, h in nodes}, "image": EMQX_IMAGE, "endpoint": lb_addr,
+                       "extra_env": extra, "log_level": log_level, "stop_how": how, "docker_args": docker_args,
+                       "container_nofile": limits},
+                      open(os.path.join(d, "cluster.json"), "w"))
+            first = stop_idx if sub_on_stopped else 1 - stop_idx   # the subscriber's node (first connection)
+            lb = subprocess.Popen([sys.executable, os.path.join(KIT, "lb_diag.py"), str(p["lb_port"]), str(first),
+                                   os.path.join(d, "lb.log")] + [f"{h}:1883" for _, h in nodes])
+            smps = [Sampler(s, f"fdiag_{arm}_t{t}_{h.replace('.', '_')}") for s, h in nodes]
+            time.sleep(1)
+            stop = {"arm": arm, "how": how, "lb_first": nodes[first][1], "sub_on_stopped": sub_on_stopped}
+
+            def on_event(ev, meta, stop=stop, how=how, stop_idx=stop_idx, d=d):
+                if stop.get("planned") or ev[0] != "release":
+                    return
+                at = int(ev[1]) / 1e9 + p["stop_at_s"]
+                stop["planned"] = at
+
+                def do_stop():
+                    time.sleep(max(0, at - time.time()))
+                    try:
+                        sub = cl.api(f"clients/sub-{meta.get('run_id', '')}-0")
+                        stop["sub_node"] = sub.get("node") if isinstance(sub, dict) else None
+                    except Exception:
+                        stop["sub_node"] = None
+                    tgt = f"emqx@{nodes[stop_idx][1]}"
+                    stop["target"], stop["container"] = tgt, "mqb-node"
+                    stop["issued_ns"] = time.time_ns()
+                    cmd = "docker stop -t 10 mqb-node" if how == "stop" else "docker kill mqb-node"
+                    r = ssh(ssh_of[tgt], f"date +%s%N; {cmd} >/dev/null; date +%s%N")
+                    stop["returned_ns"] = time.time_ns()
+                    stop["remote_ns"] = r.stdout.split()
+                    time.sleep(max(0, at + p["snapshot_after_s"] - time.time()))
+                    try:
+                        cluster_snapshot(cl, nodes, os.path.join(d, "snapshot_stop+%ds.json" % p["snapshot_after_s"]))
+                        stop["snapshot_ns"] = time.time_ns()
+                    except Exception as e:
+                        stop["snapshot_error"] = repr(e)
+                threading.Thread(target=do_stop, daemon=True).start()
+
+            wl = paced(p["publishers"], p["rate"], 0, p["duration_s"])
+            mq = base_cfg(lb_addr, q, bind_ip="", raw_logs=True, early_exit=False,
+                          clean_session=False, reconnect=True, drain_s=PLAN["drain_s"], workloads=[wl])
+
+            def pre(meta, mq=mq):
+                meta["run_id"] = mq["run_id"]
+                meta["clock_nodes"] = {h: clock_probe(s) for s, h in nodes}
+
+            try:
+                run_mqbench(key, os.path.join(d, "run"), mq, cl, on_event=on_event,   # run_mqbench empties its folder
+                            hooks={"pre": pre, "post": lambda meta, stop=stop: meta.update({"stop": stop})})
+            finally:
+                lb.terminate()
+                lb.wait()
+                try:
+                    cluster_snapshot(cl, nodes, os.path.join(d, "snapshot_end.json"))
+                except Exception as e:
+                    log(f"{phase}: {key}: end snapshot failed: {e!r}")
+                for smp in smps:
+                    try:
+                        smp.stop(d)
+                    except Exception:
+                        pass
+                for s, h in nodes:
+                    open(os.path.join(d, f"emqx_{h}.log"), "w").write(
+                        ssh(s, "docker logs --timestamps mqb-node 2>&1", timeout=300).stdout)
+                    open(os.path.join(d, f"state_{h}.txt"), "w").write(
+                        ssh(s, "docker inspect --format '{{json .State}} restarts={{.RestartCount}}' mqb-node 2>&1; "
+                               "date +%s%N; uptime; free -m; cat /proc/loadavg").stdout)
+                cl.stop()
+            time.sleep(5)
+
+# ---- descriptor limits of the brokers' containers, and the Docker versions behind them
+def ph_limits():
+    key = "limits"
+    if is_done(key):
+        return
+    d = phase_dir("limits")
+    os.makedirs(d, exist_ok=True)
+    c = ("echo ==== host; hostname; uname -r; . /etc/os-release; echo $PRETTY_NAME; echo ==== docker; "
+         "docker version --format 'server {{.Server.Version}} client {{.Client.Version}}' 2>&1; "
+         "containerd --version 2>&1; runc --version 2>&1 | head -1; "
+         "echo ==== systemd; systemctl show docker containerd -p Id -p LimitNOFILE -p LimitNOFILESoft 2>&1; "
+         "echo ==== daemon.json; cat /etc/docker/daemon.json 2>&1; "
+         f"echo ==== container; docker run --rm --entrypoint sh {EMQX_IMAGE} -c 'ulimit -n; ulimit -Hn' 2>&1; "
+         "echo ==== shell; ulimit -n; ulimit -Hn; cat /proc/sys/fs/file-max")
+    for name, h in (("zero3", BROKER_SSH), ("zero2w", NODE2_SSH)):
+        if not h:
+            continue
+        out = ssh(h, c, timeout=300).stdout
+        open(os.path.join(d, f"{name}.txt"), "w").write(out)
+        m = re.search(r"==== container\n(\S+)\n(\S+)", out)
+        v = re.search(r"server (\S+)", out)
+        cd = re.search(r"containerd \S+ (v?[\d.]+)", out)
+        log(f"limits: {name}: docker {v.group(1) if v else '?'}, containerd {cd.group(1) if cd else '?'}, "
+            f"EMQX container nofile soft/hard {m.groups() if m else '?'}")
+    mark_done(key)
+
+def ph_pyburst_split():
+    if not NODE2_SSH:
+        log("pyburst_split: SKIPPED (NODE2_SSH not set)")
+        return
+    arm = "z2wpub_pcsub"
+    phase = f"pyburst/{arm}"
+    b = Broker()
+    ssh(NODE2_SSH, "docker rm -f mqb-node >/dev/null 2>&1; mkdir -p ~/pyb_split; true")
+    for rep in range(1, reps(PLAN["pyburst_split"]["reps"]) + 1):
+        keys = [f"{phase}/q{q}/r{rep}" for q in (0, 1, 2)]
+        if all(is_done(k) for k in keys):
+            continue
+        log(f"{phase}: rep {rep} (restarting emqx, default limits; publishers on {NODE2_SSH}, subscriber here)")
+        b.start("emqx", "default")
+        smp = Sampler(BROKER_SSH, f"pyburst_{arm}_r{rep}")
+        try:
+            for q in qos_order(zlib.crc32(f"{phase}/{rep}".encode())):
+                pyb_run(f"{phase}/q{q}/r{rep}", phase_dir(phase, f"q{q}", f"r{rep}"), q, b, arm, pub_ssh=NODE2_SSH)
+                time.sleep(5)
+        finally:
+            smp.stop(phase_dir(phase, "_sampler"))
+    b.stop()
+
 PHASES = {k: globals()["ph_" + k] for k in ORDER}
 
 # ---------------------------------------------------------------- check / testbed
@@ -1438,6 +1817,13 @@ def estimate():
     t["endurance"] = 60 + 3 * (p["endurance"]["duration_s"] + p["endurance"]["warmup_s"] + 40)
     t["loopback"] = reps(p["loopback"]["reps"]) * (60 + len(p["loopback"]["rates"]) * 3 * 45) + p["loopback"]["burst_reps"] * (60 + 3 * 40)
     t["etsi_load"] = reps(p["etsi_load"]["reps"]) * (60 + 3 * 660)
+    t["coremark"] = 300
+    t["pyburst"] = reps(p["pyburst"]["reps"]) * (60 + 3 * 50)
+    t["burst_pc"] = reps(p["burst_pc"]["reps"]) * (60 + 3 * 55)
+    t["failover_diag"] = sum(a[4] for a in p["failover_diag"]["arms"]) * 130
+    t["failover_fix"] = sum(a[4] for a in p["failover_fix"]["arms"]) * 130
+    t["pyburst_split"] = reps(p["pyburst_split"]["reps"]) * (60 + 3 * 55)
+    t["limits"] = 60
     return t
 
 # ---------------------------------------------------------------- package

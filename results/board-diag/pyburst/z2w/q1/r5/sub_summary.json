@@ -1,0 +1,22 @@
+{
+ "role": "sub",
+ "host": "orangepizero2w",
+ "qos": 1,
+ "topic": "pyb/z2w/pyburstz2wq1r5642242",
+ "received": 3873,
+ "unique": 3873,
+ "duplicates": 0,
+ "malformed": 0,
+ "disconnects": [
+  [
+   1797564856780049529,
+   0
+  ]
+ ],
+ "python": "3.12.3",
+ "paho": "1.6.1",
+ "t_ready_ns": 1797564832160025755,
+ "select_shim": "poll",
+ "cpu_user_s": 1.40701,
+ "cpu_sys_s": 0.351757
+}

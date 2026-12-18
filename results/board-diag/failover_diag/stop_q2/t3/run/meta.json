@@ -1,0 +1,178 @@
+{
+ "key": "failover_diag/stop_q2/t3",
+ "started": 1797565332.314273,
+ "broker_kind": "cluster",
+ "broker_limits": "default",
+ "clock": {
+  "offset_ms": 1572.1328258514404,
+  "bound_ms": 100.07238388061523
+ },
+ "tcp_client_before": {
+  "InSegs": 638984,
+  "OutSegs": 665897,
+  "RetransSegs": 4967
+ },
+ "tcp_broker_before": {
+  "InSegs": 80618,
+  "OutSegs": 69958,
+  "RetransSegs": 264
+ },
+ "metrics_before": {
+  "packets.pubcomp.missed": 0,
+  "packets.auth.received": 0,
+  "packets.unsubscribe.received": 0,
+  "client.connack": 0,
+  "packets.pubrel.sent": 0,
+  "authorization.matched.deny": 0,
+  "authorization.cache_hit": 0,
+  "overload_protection.gc": 0,
+  "packets.disconnect.received": 0,
+  "session.discarded": 0,
+  "packets.pubcomp.received": 0,
+  "packets.sent": 0,
+  "packets.received": 0,
+  "packets.subscribe.received": 0,
+  "packets.subscribe.auth_error": 0,
+  "packets.puback.inuse": 0,
+  "delivery.dropped.expired": 0,
+  "packets.puback.sent": 0,
+  "session.created": 0,
+  "messages.forward": 0,
+  "delivery.dropped.qos0_msg": 0,
+  "authorization.matched.allow": 0,
+  "bytes.received": 0,
+  "packets.unsuback.sent": 0,
+  "session.takenover": 0,
+  "session.resumed": 0,
+  "messages.qos0.sent": 0,
+  "packets.suback.sent": 0,
+  "overload_protection.delay.timeout": 0,
+  "client.connect": 0,
+  "messages.qos1.received": 0,
+  "packets.puback.received": 0,
+  "packets.unsubscribe.error": 0,
+  "delivery.dropped.no_local": 0,
+  "packets.disconnect.sent": 0,
+  "packets.publish.auth_error": 0,
+  "bytes.sent": 0,
+  "packets.pubcomp.sent": 0,
+  "messages.dropped.await_pubrel_timeout": 0,
+  "messages.persisted": 0,
+  "delivery.dropped": 0,
+  "client.authenticate": 0,
+  "overload_protection.hibernation": 0,
+  "overload_protection.new_conn": 0,
+  "messages.validation_succeeded": 0,
+  "client.disconnected": 0,
+  "packets.connack.auth_error": 0,
+  "messages.qos2.received": 0,
+  "packets.publish.sent": 0,
+  "messages.delayed": 0,
+  "packets.publish.error": 0,
+  "packets.auth.sent": 0,
+  "client.authorize": 0,
+  "messages.validation_failed": 0,
+  "client.auth.anonymous": 0,
+  "delivery.dropped.queue_full": 0,
+  "messages.publish": 0,
+  "messages.transformation_failed": 0,
+  "messages.transformation_succeeded": 0,
+  "messages.sent": 0,
+  "packets.publish.dropped": 0,
+  "packets.connack.error": 0,
+  "authorization.superuser": 0,
+  "packets.publish.inuse": 0,
+  "packets.pubrel.missed": 0,
+  "packets.connack.sent": 0,
+  "messages.acked": 0,
+  "packets.puback.missed": 0,
+  "packets.pubrec.sent": 0,
+  "packets.publish.received": 0,
+  "delivery.dropped.too_large": 0,
+  "packets.pubrec.missed": 0,
+  "client.subscribe": 0,
+  "authentication.success": 0,
+  "authorization.cache_miss": 0,
+  "packets.connect.received": 0,
+  "messages.qos2.sent": 0,
+  "packets.pubrel.received": 0,
+  "messages.delivered": 0,
+  "session.terminated": 0,
+  "packets.pingreq.received": 0,
+  "packets.pubrec.inuse": 0,
+  "authorization.deny": 0,
+  "messages.dropped": 0,
+  "messages.qos0.received": 0,
+  "messages.qos1.sent": 0,
+  "authorization.allow": 0,
+  "messages.dropped.no_subscribers": 0,
+  "overload_protection.delay.ok": 0,
+  "authentication.failure": 0,
+  "authentication.success.anonymous": 0,
+  "authorization.nomatch": 0,
+  "packets.pubcomp.inuse": 0,
+  "client.connected": 0,
+  "packets.subscribe.error": 0,
+  "packets.pubrec.received": 0,
+  "messages.received": 0,
+  "client.unsubscribe": 0,
+  "packets.pingresp.sent": 0
+ },
+ "run_id": "failoverdiagstopq2t30dd93c",
+ "clock_nodes": {
+  "192.168.1.14": {
+   "offset_ms": 1505.833625793457,
+   "bound_ms": 18.822908401489258
+  },
+  "192.168.1.20": {
+   "offset_ms": 1506.0052871704102,
+   "bound_ms": 16.721487045288086
+  }
+ },
+ "events": [
+  [
+   "release",
+   "1797565461046060088"
+  ],
+  [
+   "publish_end",
+   "1797565491046824702"
+  ],
+  [
+   "done",
+   "1797565506081500184"
+  ]
+ ],
+ "stop": {
+  "arm": "stop_q2",
+  "how": "stop",
+  "lb_first": "192.168.1.20",
+  "planned": 1797565471.04606,
+  "sub_node": "emqx@192.168.1.20",
+  "target": "emqx@192.168.1.14",
+  "container": "mqb-node",
+  "issued_ns": 1797565471090795546,
+  "returned_ns": 1797565475677009342,
+  "remote_ns": [
+   "1797565473162989766",
+   "1797565477665420280"
+  ],
+  "snapshot_ns": 1797565488176476658
+ },
+ "metrics_after": {
+  "error": "<urlopen error [Errno 111] Connection refused>"
+ },
+ "tcp_broker_after": {
+  "InSegs": 121303,
+  "OutSegs": 105081,
+  "RetransSegs": 473
+ },
+ "tcp_client_after": {
+  "InSegs": 949767,
+  "OutSegs": 985318,
+  "RetransSegs": 6994
+ },
+ "finished": 1797565506.3218796,
+ "returncode": 0,
+ "stderr": ""
+}

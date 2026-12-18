@@ -1,0 +1,76 @@
+#### check quota -1 2026-12-18 10:30:09
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 18114
+Total time (secs): 18.114000
+Iterations/Sec   : 33123.550845
+Iterations       : 600000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 gcc13.3 x86_64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xa14c
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 33123.550845 / GCC13.3.0 -O2 gcc13.3 x86_64 MT1 / Heap
+
+#### check quota 60000 2026-12-18 10:30:30
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 15115
+Total time (secs): 15.115000
+Iterations/Sec   : 19847.833278
+Iterations       : 300000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 gcc13.3 x86_64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xcc42
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 19847.833278 / GCC13.3.0 -O2 gcc13.3 x86_64 MT1 / Heap
+
+#### check quota -1 2026-12-18 11:19:06
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 12095
+Total time (secs): 12.095000
+Iterations/Sec   : 33071.517156
+Iterations       : 400000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 gcc13.3 x86_64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0x65c5
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 33071.517156 / GCC13.3.0 -O2 gcc13.3 x86_64 MT1 / Heap
+
+#### check quota 60000 2026-12-18 11:19:27
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 15096
+Total time (secs): 15.096000
+Iterations/Sec   : 19872.813990
+Iterations       : 300000
+Compiler version : GCC13.3.0
+Compiler flags   : -O2 gcc13.3 x86_64 MT1
+Memory location  : Please put data memory location here
+			(e.g. code in flash, data on heap etc)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xcc42
+Correct operation validated. See README.md for run and reporting rules.
+CoreMark 1.0 : 19872.813990 / GCC13.3.0 -O2 gcc13.3 x86_64 MT1 / Heap
+

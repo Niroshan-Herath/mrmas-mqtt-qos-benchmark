@@ -33,7 +33,7 @@ All on one 2.4 GHz 802.11n access point.
 
 ## Phases used in the paper
 
-    python3 run.py cpubench burst rate coloc_synth burst_raised baseline paced_burst
+    python3 run.py cpubench burst rate coloc_synth burst_raised baseline paced_burst   # cpubench: superseded by coremark
     python3 run.py loopback rate_window burst_raisedfs brokers_board
     python3 run.py endurance
     BG_LABEL=bg0 python3 run.py wifi_bg_ext     # also bg8, bg16 (see below)
@@ -54,6 +54,40 @@ All on one 2.4 GHz 802.11n access point.
   two-node cluster (one EMQX node per board, host networking, static seeds),
   starts `lb.py` (one endpoint that gives each new connection to the next
   reachable node), and stops one node with `docker stop` 10 s into the run.
+
+## Follow-up runs (18 Dec 2026)
+
+Results in `../results/board-diag/`; analysis in `../analysis/board_diag.py`.
+
+    # on the PC (config.env with BROKER_SSH, NODE2_SSH, SSH_KEY, SSH_CONTROL=1):
+    python3 run.py coremark              # CoreMark, 1 and 4 threads, on both boards and the PC
+    python3 run.py limits                # Docker/containerd versions and the EMQX container's open-file limit
+    python3 run.py failover_diag         # 16 Zero 3/Zero 2W stops with EMQX logs at level info (lb_diag.py)
+    python3 run.py failover_fix          # 15 Zero 3 stops with --ulimit nofile=1048576 on both nodes
+    PYB_ARM=pc python3 run.py pyburst    # the preliminary Python burst, generated on the PC
+    python3 run.py pyburst_split         # the same, publishers on the Zero 2W, subscriber on the PC
+    python3 run.py burst_pc              # the mqbench burst, generated on the PC
+    # on the client board:
+    PYB_ARM=z2w python3 run.py pyburst   # the preliminary Python burst, generated on the Zero 2W
+
+* `pyburst.py` re-implements the Python generator of the preliminary
+  measurements: 1001 paho-mqtt 1.6.1 clients in one process, each with its own
+  network thread, released by one barrier and publishing as fast as they can
+  for 1 s (19-byte payload carrying the send time, publisher index and
+  sequence number). paho-mqtt 1.6.1 waits on its sockets with `select()`,
+  which cannot watch file descriptors above 1023, and 1001 threaded clients
+  hold about 3000; the script therefore answers that one call with `poll()`
+  (`PYB_NO_POLL=1` restores `select()`, with which only about 340 clients
+  connect). Install it with `pip install paho-mqtt==1.6.1`.
+* `lb_diag.py` is `lb.py` with a log line for every closed connection
+  (duration and bytes in each direction), so that a connection the broker
+  never answered (no CONNACK) can be told apart from one it closed.
+* mqbench 1.0.2 adds a `connect_err:<reason>` event for every failed
+  reconnection attempt.
+* CoreMark (EEMBC, `github.com/eembc/coremark`, POSIX port) was built with GCC
+  13.3, `-O2 -DPERFORMANCE_RUN=1 -DITERATIONS=0` (and `-DMULTITHREAD=4
+  -DUSE_PTHREAD` for four threads), statically for arm64; `run.py coremark`
+  expects the binaries as `coremark/coremark-<arm64|x86_64>-<t1|t4>`.
 
 Other phases in `run.py` (e.g. `overhead`, `network`, `coloc` with trace
 replay, `failover` through Docker Swarm, `etsi_load`) were written for the

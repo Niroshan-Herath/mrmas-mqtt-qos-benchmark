@@ -1,0 +1,28 @@
+{
+ "broker": "127.0.0.1:11883",
+ "bind_ip": "",
+ "qos": 2,
+ "clean_session": false,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "drain_s": 15,
+ "early_exit": false,
+ "raw_logs": true,
+ "reconnect": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 1001,
+   "rate": 500,
+   "warmup_s": 0,
+   "duration_s": 30,
+   "start_s": 0.0
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "out_dir": "/root/mqbench-results-13/failover_diag/stop2w_q2/t2/run",
+ "run_id": "failoverdiagstop2wq2t27645da"
+}

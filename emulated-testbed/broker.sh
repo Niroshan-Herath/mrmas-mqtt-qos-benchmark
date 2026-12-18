@@ -1,7 +1,7 @@
 #!/bin/bash
-# Start/stop the broker under test inside the "edge" cgroups (CPU 1 only, 4 GB).
+# Start/stop the broker under test inside the "edge" cgroups (CPU 1 only, 4 GB; optional CPU quota).
 # usage: broker.sh start emqx|mosquitto|nanomq [default|raised] ; broker.sh stop
-CG="/sys/fs/cgroup/memory/edge /sys/fs/cgroup/cpuset/edge /sys/fs/cgroup/cpuacct/edge"
+CG="/sys/fs/cgroup/memory/edge /sys/fs/cgroup/cpuset/edge /sys/fs/cgroup/cpuacct/edge /sys/fs/cgroup/cpu/edge"   # cpu/edge: optional CFS quota (cap.sh)
 stop() {
   pkill -9 -f "/opt/emqx1/" 2>/dev/null; pkill -9 -f "/opt/emqx2/" 2>/dev/null; pkill -9 -x mosquitto 2>/dev/null; pkill -9 -f "nanomq start" 2>/dev/null
   pkill -9 -f "epmd" 2>/dev/null

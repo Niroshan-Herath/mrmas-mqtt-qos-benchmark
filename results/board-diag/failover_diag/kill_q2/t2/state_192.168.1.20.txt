@@ -1,0 +1,7 @@
+{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":1,"Error":"","StartedAt":"2026-12-18T04:10:37.614931383Z","FinishedAt":"2026-12-18T04:14:04.661200766Z"} restarts=0
+1797567247232539971
+ 04:14:07 up  1:10,  3 users,  load average: 2.04, 1.63, 1.62
+               total        used        free      shared  buff/cache   available
+Mem:            3930         349        3184           7         546        3581
+Swap:           1965           0        1965
+2.04 1.63 1.62 1/169 43842

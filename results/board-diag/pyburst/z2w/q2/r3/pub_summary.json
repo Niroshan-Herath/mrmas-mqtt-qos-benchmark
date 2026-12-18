@@ -1,0 +1,31 @@
+{
+ "role": "pub",
+ "host": "orangepizero2w",
+ "machine": "aarch64",
+ "python": "3.12.3",
+ "paho": "1.6.1",
+ "n": 1001,
+ "qos": 2,
+ "topic": "pyb/z2w/pyburstz2wq2r3cf3d17",
+ "budget_s": 1.0,
+ "linger_s": 15.0,
+ "connect_s": 13.759859561920166,
+ "connack_missing": 0,
+ "t0_ns": 1797564446051196481,
+ "t_end_ns": 1797564447646225141,
+ "duration_s": 1.5950250625610352,
+ "sent": 4494,
+ "onpublish": 4494,
+ "publish_rc_errors": 0,
+ "first_call_ns": 1797564446634876808,
+ "last_call_ns": 1797564447051154765,
+ "nofile": [
+  1048576,
+  1048576
+ ],
+ "payload_bytes": 19,
+ "linger_used_s": 3.4314193725585938,
+ "select_shim": "poll",
+ "cpu_user_s": 5.664137,
+ "cpu_sys_s": 3.122191
+}

@@ -32,7 +32,7 @@ import (
 	"time"
 )
 
-const version = "mqbench 1.0.1"
+const version = "mqbench 1.0.2"
 const hdrLen = 17
 const magic = 0xB7
 const wStride = 100000 // publisher index = workload*wStride + i

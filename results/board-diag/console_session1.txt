@@ -1,0 +1,126 @@
+== step 13 2026-12-18T08:49:21+05:30
+-- preflight
+ok orangepizero3 Python 3.10.12 nofile-hard 1048576
+ok orangepizero2w Python 3.12.3 nofile-hard 1048576
+paho 1.6.1
+PC: Python 3.12.3, nofile 65536
+
+== (a) CoreMark (08:49)
+[08:49:52] starting phases: coremark
+[08:49:52] === phase coremark
+[08:50:07] coremark: broker t1 run 1: 4906.370104 iterations/s
+[08:50:23] coremark: broker t1 run 2: 4907.172651 iterations/s
+[08:50:36] coremark: broker t1 run 3: 4909.180167 iterations/s
+[08:50:53] coremark: broker t4 run 1: 19720.624486 iterations/s
+[08:51:07] coremark: broker t4 run 2: 19797.079931 iterations/s
+[08:51:20] coremark: broker t4 run 3: 19787.286668 iterations/s
+[08:51:37] coremark: node2 t1 run 1: 4904.364885 iterations/s
+[08:51:50] coremark: node2 t4 run 1: 19834.710744 iterations/s
+[08:52:12] coremark: client t1 run 1: 22793.321557 iterations/s
+[08:52:36] coremark: client t4 run 1: 79070.916728 iterations/s
+[08:52:36] coremark: done
+[08:52:36] finished. Now run:  python3 run.py package
+
+== (b) Python burst generated on the Zero 2W (08:52)
+[03:22:39] pyburst/z2w: rep 1 (restarting emqx, default limits)
+[03:23:39]   pyburst/z2w/q1/r1: sent 4811 acked 4811 broker-recv 4811 queue_full 905 sub-unique 3906 dups 0 lost 905 dur 2.267 s connack-missing 0
+[03:24:05]   pyburst/z2w/q2/r1: sent 3433 acked 3433 broker-recv 3433 queue_full 683 sub-unique 2750 dups 0 lost 683 dur 2.434 s connack-missing 0
+[03:24:29]   pyburst/z2w/q0/r1: sent 2407 acked 2407 broker-recv 2407 queue_full 0 sub-unique 2407 dups 0 lost 0 dur 1.237 s connack-missing 0
+[03:24:37] pyburst/z2w: rep 2 (restarting emqx, default limits)
+[03:25:30]   pyburst/z2w/q0/r2: sent 2331 acked 2331 broker-recv 2331 queue_full 0 sub-unique 2331 dups 0 lost 0 dur 1.255 s connack-missing 0
+[03:25:57]   pyburst/z2w/q1/r2: sent 4047 acked 4047 broker-recv 4047 queue_full 639 sub-unique 3408 dups 0 lost 639 dur 1.608 s connack-missing 0
+[03:26:23]   pyburst/z2w/q2/r2: sent 4708 acked 4708 broker-recv 4708 queue_full 870 sub-unique 3838 dups 0 lost 870 dur 2.164 s connack-missing 0
+[03:26:31] pyburst/z2w: rep 3 (restarting emqx, default limits)
+[03:27:37]   pyburst/z2w/q2/r3: sent 4494 acked 4494 broker-recv 4494 queue_full 584 sub-unique 3910 dups 0 lost 584 dur 1.595 s connack-missing 0
+[03:28:07]   pyburst/z2w/q0/r3: sent 3029 acked 3029 broker-recv 3029 queue_full 0 sub-unique 3029 dups 0 lost 0 dur 1.267 s connack-missing 0
+[03:28:42]   pyburst/z2w/q1/r3: sent 4260 acked 4260 broker-recv 4260 queue_full 203 sub-unique 4057 dups 0 lost 203 dur 1.719 s connack-missing 0
+[03:28:50] pyburst/z2w: rep 4 (restarting emqx, default limits)
+[03:31:00]   pyburst/z2w/q2/r4: sent 2903 acked 2527 broker-recv 2547 queue_full 0 sub-unique 2547 dups 0 lost 356 dur 1.640 s connack-missing 0
+[03:31:37]   pyburst/z2w/q0/r4: sent 3008 acked 3008 broker-recv 3008 queue_full 0 sub-unique 3008 dups 0 lost 0 dur 1.247 s connack-missing 0
+[03:32:12]   pyburst/z2w/q1/r4: sent 3045 acked 3045 broker-recv 3045 queue_full 206 sub-unique 2839 dups 0 lost 206 dur 1.680 s connack-missing 0
+[03:32:21] pyburst/z2w: rep 5 (restarting emqx, default limits)
+[03:33:44]   pyburst/z2w/q2/r5: sent 4931 acked 4931 broker-recv 4931 queue_full 1706 sub-unique 3225 dups 0 lost 1706 dur 1.426 s connack-missing 0
+[03:34:18]   pyburst/z2w/q1/r5: sent 4461 acked 4461 broker-recv 4461 queue_full 588 sub-unique 3873 dups 0 lost 588 dur 1.446 s connack-missing 0
+[03:34:42]   pyburst/z2w/q0/r5: sent 3184 acked 3184 broker-recv 3184 queue_full 0 sub-unique 3184 dups 0 lost 0 dur 1.249 s connack-missing 0
+
+== (c) failover diagnostics (09:05)
+[09:05:12] starting phases: failover_diag
+[09:05:12] === phase failover_diag
+[09:06:05] failover_diag: failover_diag/stop_q2/t1: fresh cluster ready after 52 s (stop, QoS 2, defaults)
+[09:07:57]   failover_diag/stop_q2/t1: sent 15001 recv [14748] lost [253] p50 9.56 p99 1176.93 ms gen-host CPU 5%
+[09:08:58] failover_diag: failover_diag/stop_q2/t2: fresh cluster ready after 54 s (stop, QoS 2, defaults)
+[09:11:05]   failover_diag/stop_q2/t2: sent 15000 recv [6602] lost [8398] p50 20.46 p99 1373.80 ms gen-host CPU 5%
+[09:12:10] failover_diag: failover_diag/stop_q2/t3: fresh cluster ready after 59 s (stop, QoS 2, defaults)
+[09:15:06]   failover_diag/stop_q2/t3: sent 15001 recv [6908] lost [8093] p50 20.91 p99 4206.25 ms gen-host CPU 5%
+[09:16:12] failover_diag: failover_diag/stop_q2/t4: fresh cluster ready after 56 s (stop, QoS 2, defaults)
+[09:18:40]   failover_diag/stop_q2/t4: sent 15000 recv [14753] lost [247] p50 12.05 p99 2287.64 ms gen-host CPU 4%
+[09:19:39] failover_diag: failover_diag/stop_q2/t5: fresh cluster ready after 50 s (stop, QoS 2, defaults)
+[09:20:49]   failover_diag/stop_q2/t5: sent 15000 recv [11541] lost [3459] p50 11.41 p99 2741.44 ms gen-host CPU 4%
+[09:21:46] failover_diag: failover_diag/stop_q1/t1: fresh cluster ready after 49 s (stop, QoS 1, defaults)
+[09:23:00]   failover_diag/stop_q1/t1: sent 15001 recv [14778] lost [223] p50 7.64 p99 2144.13 ms gen-host CPU 3%
+[09:23:57] failover_diag: failover_diag/stop_q1/t2: fresh cluster ready after 49 s (stop, QoS 1, defaults)
+[09:25:10]   failover_diag/stop_q1/t2: sent 15000 recv [14749] lost [251] p50 7.67 p99 2396.40 ms gen-host CPU 2%
+[09:26:10] failover_diag: failover_diag/stop_q1/t3: fresh cluster ready after 50 s (stop, QoS 1, defaults)
+[09:27:43]   failover_diag/stop_q1/t3: sent 15001 recv [14780] lost [221] p50 9.93 p99 2431.84 ms gen-host CPU 2%
+[09:28:49] failover_diag: failover_diag/locklocal_q2/t1: fresh cluster ready after 54 s (stop, QoS 2, {'EMQX_BROKER__SESSION_LOCKING_STRATEGY': 'local'})
+[09:30:46]   failover_diag/locklocal_q2/t1: sent 15001 recv [11091] lost [3910] p50 37.97 p99 3164.14 ms gen-host CPU 5%
+[09:31:46] failover_diag: failover_diag/locklocal_q2/t2: fresh cluster ready after 52 s (stop, QoS 2, {'EMQX_BROKER__SESSION_LOCKING_STRATEGY': 'local'})
+[09:33:47]   failover_diag/locklocal_q2/t2: sent 15000 recv [9660] lost [5340] p50 14.38 p99 316.71 ms gen-host CPU 5%
+[09:34:51] failover_diag: failover_diag/locklocal_q2/t3: fresh cluster ready after 57 s (stop, QoS 2, {'EMQX_BROKER__SESSION_LOCKING_STRATEGY': 'local'})
+[09:36:42]   failover_diag/locklocal_q2/t3: sent 15001 recv [12421] lost [2580] p50 11.36 p99 4063.45 ms gen-host CPU 6%
+[09:37:39] failover_diag: failover_diag/kill_q2/t1: fresh cluster ready after 49 s (kill, QoS 2, defaults)
+[09:40:21]   failover_diag/kill_q2/t1: sent 15000 recv [14758] lost [242] p50 11.95 p99 2883.99 ms gen-host CPU 4%
+[09:41:25] failover_diag: failover_diag/kill_q2/t2: fresh cluster ready after 50 s (kill, QoS 2, defaults)
+[09:44:04]   failover_diag/kill_q2/t2: sent 15001 recv [14746] lost [255] p50 30.39 p99 1788.58 ms gen-host CPU 3%
+[09:45:05] failover_diag: failover_diag/kill_q2/t3: fresh cluster ready after 54 s (kill, QoS 2, defaults)
+[09:47:07]   failover_diag/kill_q2/t3: sent 15001 recv [6790] lost [8211] p50 33.50 p99 6691.78 ms gen-host CPU 6%
+[09:48:04] failover_diag: failover_diag/stop2w_q2/t1: fresh cluster ready after 47 s (stop, QoS 2, defaults)
+[09:50:16]   failover_diag/stop2w_q2/t1: sent 15001 recv [15001] lost [0] p50 21.03 p99 2365.01 ms gen-host CPU 3%
+[09:51:20] failover_diag: failover_diag/stop2w_q2/t2: fresh cluster ready after 53 s (stop, QoS 2, defaults)
+[09:54:10]   failover_diag/stop2w_q2/t2: sent 15000 recv [15000] lost [0] p50 10.88 p99 3474.98 ms gen-host CPU 3%
+[09:54:22] finished. Now run:  python3 run.py package
+
+== (d) Python burst generated on this PC (09:54)
+[09:54:25] starting phases: pyburst
+[09:54:25] === phase pyburst
+[09:54:25] pyburst/pc: rep 1 (restarting emqx, default limits)
+[09:56:24]   pyburst/pc/q2/r1: sent 68016 acked 25945 broker-recv 26055 queue_full 17855 sub-unique 8200 dups 0 lost 59816 dur 1.099 s connack-missing 0
+[09:57:16]   pyburst/pc/q1/r1: sent 80659 acked 68909 broker-recv 68989 queue_full 44285 sub-unique 24704 dups 0 lost 55955 dur 1.352 s connack-missing 0
+[09:57:47]   pyburst/pc/q0/r1: sent 23720 acked 23720 broker-recv 23720 queue_full 0 sub-unique 23720 dups 0 lost 0 dur 1.617 s connack-missing 0
+[09:57:52] pyburst/pc: rep 2 (restarting emqx, default limits)
+[09:59:33]   pyburst/pc/q2/r2: sent 81623 acked 23185 broker-recv 23336 queue_full 16356 sub-unique 6980 dups 0 lost 74643 dur 1.206 s connack-missing 0
+[10:00:40]   pyburst/pc/q0/r2: sent 21201 acked 21201 broker-recv 21201 queue_full 0 sub-unique 21201 dups 0 lost 0 dur 1.601 s connack-missing 0
+[10:01:24]   pyburst/pc/q1/r2: sent 67636 acked 46805 broker-recv 46886 queue_full 31117 sub-unique 15769 dups 0 lost 51867 dur 1.230 s connack-missing 0
+[10:01:29] pyburst/pc: rep 3 (restarting emqx, default limits)
+[10:02:52]   pyburst/pc/q2/r3: sent 84881 acked 38177 broker-recv 38297 queue_full 25193 sub-unique 13104 dups 0 lost 71777 dur 1.136 s connack-missing 0
+[10:03:48]   pyburst/pc/q0/r3: sent 23016 acked 23016 broker-recv 23016 queue_full 0 sub-unique 23016 dups 0 lost 0 dur 1.591 s connack-missing 0
+[10:05:24]   pyburst/pc/q1/r3: sent 19055 acked 19055 broker-recv 19055 queue_full 9348 sub-unique 9707 dups 0 lost 9348 dur 1.632 s connack-missing 0
+[10:05:29] pyburst/pc: rep 4 (restarting emqx, default limits)
+[10:07:38]   pyburst/pc/q2/r4: sent 66914 acked 20702 broker-recv 20811 queue_full 13932 sub-unique 6879 dups 0 lost 60035 dur 1.109 s connack-missing 0
+[10:09:27]   pyburst/pc/q1/r4: sent 70340 acked 44782 broker-recv 44858 queue_full 27387 sub-unique 17471 dups 0 lost 52869 dur 1.188 s connack-missing 0
+[10:10:17]   pyburst/pc/q0/r4: sent 21841 acked 21841 broker-recv 21841 queue_full 0 sub-unique 21841 dups 0 lost 0 dur 1.604 s connack-missing 0
+[10:10:23] pyburst/pc: rep 5 (restarting emqx, default limits)
+[10:12:04]   pyburst/pc/q2/r5: sent 78140 acked 23851 broker-recv 23968 queue_full 15413 sub-unique 8555 dups 0 lost 69585 dur 1.192 s connack-missing 0
+[10:13:07]   pyburst/pc/q1/r5: sent 74672 acked 43510 broker-recv 43627 queue_full 30935 sub-unique 12692 dups 0 lost 61980 dur 1.457 s connack-missing 0
+[10:13:57]   pyburst/pc/q0/r5: sent 23930 acked 23930 broker-recv 23930 queue_full 0 sub-unique 8873 dups 0 lost 15057 dur 1.645 s connack-missing 0
+[10:14:07] finished. Now run:  python3 run.py package
+
+== (e) mqbench burst generated on this PC (10:14)
+[10:14:08] starting phases: burst_pc
+[10:14:08] === phase burst_pc
+[10:14:08] burst_pc: rep 1/3 (restarting emqx)
+[10:15:56]   burst_pc/default/q1/r1: sent 10010 recv [1965] lost [8045] p50 2578.93 p99 4859.94 ms gen-host CPU 1%
+[10:17:43]   burst_pc/default/q2/r1: sent 10010 recv [1957] lost [8053] p50 3139.27 p99 3918.46 ms gen-host CPU 1%
+[10:19:11]   burst_pc/default/q0/r1: sent 10010 recv [5058] lost [4952] p50 968.12 p99 1146.78 ms gen-host CPU 0%
+[10:19:17] burst_pc: rep 2/3 (restarting emqx)
+[10:21:23]   burst_pc/default/q1/r2: sent 10010 recv [1186] lost [8824] p50 2372.10 p99 3179.51 ms gen-host CPU 1%
+[10:22:39]   burst_pc/default/q0/r2: sent 10010 recv [5276] lost [4734] p50 791.66 p99 1101.39 ms gen-host CPU 0%
+[10:23:49]   burst_pc/default/q2/r2: sent 10010 recv [1077] lost [8933] p50 6346.76 p99 7115.45 ms gen-host CPU 1%
+[10:23:54] burst_pc: rep 3/3 (restarting emqx)
+[10:25:10]   burst_pc/default/q0/r3: sent 10010 recv [3761] lost [6249] p50 2517.37 p99 2683.65 ms gen-host CPU 0%
+[10:25:56]   burst_pc/default/q1/r3: sent 10010 recv [1266] lost [8744] p50 2010.72 p99 2217.37 ms gen-host CPU 1%
+[10:26:35]   burst_pc/default/q2/r3: sent 10010 recv [1833] lost [8177] p50 3252.99 p99 4053.07 ms gen-host CPU 1%
+[10:26:42] finished. Now run:  python3 run.py package
+
+== (f) collecting (10:26)
+-rw-rw-r-- 1 orangepi orangepi 1526762 Dec 18 04:56 /home/orangepi/step13_z2w.tgz

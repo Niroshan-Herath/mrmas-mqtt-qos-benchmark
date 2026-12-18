@@ -1,0 +1,26 @@
+{
+ "broker": "127.0.0.1:2883",
+ "qos": 2,
+ "drain_s": 15,
+ "early_exit": true,
+ "raw_logs": true,
+ "workloads": [
+  {
+   "name": "paced",
+   "type": "paced",
+   "publishers": 100,
+   "rate": 1000,
+   "warmup_s": 5,
+   "duration_s": 20,
+   "start_s": 0.0
+  }
+ ],
+ "client_inflight": 20,
+ "payload": 19,
+ "late_s": 5,
+ "connect_rate": 200,
+ "subscribers": 1,
+ "clean_session": true,
+ "out_dir": "/home/claude/resub/labresults_capped/rate/R1000/q2/r2",
+ "run_id": "rateR1000q2r205077"
+}
