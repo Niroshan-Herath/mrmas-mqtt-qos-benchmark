@@ -1,0 +1,3 @@
+qos,runs_capped,runs_uncapped,lost_mean_capped,lost_mean_uncapped,lost_range_capped,lost_range_uncapped,mannwhitney_p,ack_median_capped,ack_median_uncapped,delivery_rate_capped,delivery_rate_uncapped
+1,10,20,18.322,29.062,4.9-29.7,11.3-85.9,0.048,0.489,0.491,7898.863,7266.676
+2,10,20,75.658,75.618,57.7-99.0,64.8-86.7,0.725,0.511,0.511,2968.937,2604.839

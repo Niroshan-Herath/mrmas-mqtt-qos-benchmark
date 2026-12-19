@@ -1,0 +1,6 @@
+trials 33; per-trial publisher reconnection median: median 1.50 s, range 1.39-4.81 s; within 1.4-1.75 s: 28
+QoS 0, subscriber on the surviving node: median of per-trial medians 1.64 s (6 trials)
+QoS 1, subscriber on the surviving node: median of per-trial medians 1.46 s (6 trials)
+QoS 2, subscriber on the surviving node: median of per-trial medians 1.59 s (6 trials)
+subscriber's node stopped: subscriber reconnected after 1.40-3.86 s; lost 160-3732
+correlation of reconnection median with the stopping node's shutdown time (limit raised): r = 0.91

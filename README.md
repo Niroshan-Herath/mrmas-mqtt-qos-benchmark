@@ -38,7 +38,7 @@ here and the per-message records on Zenodo.
 | `wlanemu/` | The emulator of an infrastructure-mode 802.11 channel (Go), used on the emulated node. |
 | `emulated-testbed/` | Scripts that ran the emulated campaign: `labrun.py` (all phases), `broker.sh` (EMQX, Mosquitto, NanoMQ and the two-node cluster in the broker's control groups), `incg.sh`, `decompose.py` (latency decomposition from packet captures), `caprun.py` (the runs with the broker's vCPU capped). |
 | `board-kit/` | The kit that ran the board experiments (`run.py`), the single-endpoint TCP proxy for the two-board cluster (`lb.py`, and `lb_diag.py` with per-connection byte counts), the re-implemented Python burst generator (`pyburst.py`), the background-traffic generator (`bg_udp.py`) and the 1-s resource sampler. See `board-kit/README.md`. |
-| `analysis/` | `make_tables.py` (emulated node), `make_tables_board.py` (board campaign), `board_extras.py` (20-minute runs, second station, PeraSwarm, two-board failover), `board_diag.py` (CoreMark, container limits, Python burst, failover diagnostics and fix), `emulated_capped.py` (capped emulated node); their outputs in `tables/`; and the figures in `figures/`. |
+| `analysis/` | `make_tables.py` (emulated node), `make_tables_board.py` (board campaign), `board_extras.py` (20-minute runs, second station, PeraSwarm, two-board failover), `board_diag.py` (CoreMark, container limits, Python burst, failover diagnostics and fix), `emulated_capped.py` (capped emulated node), `failover_and_cap_detail.py` (reconnection, stalls and losses of the reported board failover trials; capped against uncapped burst); their outputs in `tables/`; and the figures in `figures/`. |
 | `results/` | Per-run records **without** the per-message files: `run.json` (configuration), `summary.json` (counts and latency statistics), `meta.json` (broker counters before and after, control-group counters, events, failover stop times), `events.csv` and the 1-s sampler logs (`_sampler/*.jsonl`). `results/emulated/`, `results/board/`, `results/board-failover/`, `results/board-diag/` and `results/emulated-capped/`. |
 | `data/` | How to obtain and unpack the per-message records (Zenodo). |
 
@@ -59,6 +59,7 @@ python3 analysis/make_tables_board.py results/board analysis/tables/board
 python3 analysis/board_extras.py results analysis/tables/board_extras
 python3 analysis/board_diag.py results/board-diag analysis/tables/board_diag
 python3 analysis/emulated_capped.py results/emulated-capped analysis/tables/emulated_capped
+python3 analysis/failover_and_cap_detail.py results analysis/tables
 ```
 
 Each takes seconds to a few minutes. The per-run tables (`lab_runs.csv`),
